@@ -99,6 +99,12 @@
         }
       ]
     },
-    "note": "Standalone file available. Zenodo DOI awaiting confirmation; check the existing upload before any further deposit."
+    "note": "Existing deposit; do not redeposit. Confirm version and concept DOI relationship from archive record before adding a second identifier. Local descriptive metadata is not a certified archive export.",
+    "archive_record": {
+      "doi": "10.5281/zenodo.25137584",
+      "evidence": "Zenodo record screenshot supplied by author on 12 December 2026; DOI type and public resolution not independently verified",
+      "language": "English (author reports correction of Arabic metadata; not independently verified)",
+      "license": "MIT (shown in archive screenshot)"
+    }
   }
 ]
