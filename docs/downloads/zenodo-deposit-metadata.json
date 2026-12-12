@@ -2,7 +2,7 @@
   {
     "file": "dacb-assessment-v1.0.0.html",
     "zenodo_metadata": {
-      "title": "D-A-C-B Assessment Tool (Version 1.0.0)",
+      "title": "D-A-C-B Assessment Tool: A Qualitative Framework for Dependency, Adaptation Asymmetry, Corrective Agency and Benefit–Burden Distribution",
       "upload_type": "software",
       "version": "1.0.0",
       "creators": [
@@ -27,12 +27,18 @@
         }
       ]
     },
-    "note": "Proposed metadata only. Confirm rights and software licence before publishing; check existing records and drafts to avoid duplicates. Do not claim DOI until issued."
+    "note": "Existing deposit: do not redeposit. Cite the version DOI for reproducibility. Remaining descriptive fields are local metadata, not a certified export of the archive record.",
+    "archive_record": {
+      "version_doi": "10.5281/zenodo.25136682",
+      "concept_doi": "10.5281/zenodo.25136681",
+      "publication_date": "2026-12-12",
+      "evidence": "DataCite-to-ORCID notification dated 2026-12-12; public DOI resolution not independently verified"
+    }
   },
   {
     "file": "algorithmic-colonialism-diagnostic-v1.0.0.html",
     "zenodo_metadata": {
-      "title": "Algorithmic Colonialism Diagnostic Tool (Version 1.0.0)",
+      "title": "Algorithmic Colonialism Diagnostic Tool: An Evidence-Based Framework for Assessing Asymmetric Control, Algorithmic Mediation and Identity Capture",
       "upload_type": "software",
       "version": "1.0.0",
       "creators": [
@@ -57,7 +63,13 @@
         }
       ]
     },
-    "note": "Proposed metadata only. Confirm rights and software licence before publishing; check existing records and drafts to avoid duplicates. Do not claim DOI until issued."
+    "note": "Existing deposit: do not redeposit. Cite the version DOI for reproducibility. Remaining descriptive fields are local metadata, not a certified export of the archive record.",
+    "archive_record": {
+      "version_doi": "10.5281/zenodo.25137332",
+      "concept_doi": "10.5281/zenodo.25137331",
+      "publication_date": "2026-12-12",
+      "evidence": "DataCite-to-ORCID notification dated 2026-12-12; public DOI resolution not independently verified"
+    }
   },
   {
     "file": "3gir-mecr-toolkit-v1.0.0.html",
@@ -87,6 +99,6 @@
         }
       ]
     },
-    "note": "Proposed metadata only. Confirm rights and software licence before publishing; check existing records and drafts to avoid duplicates. Do not claim DOI until issued."
+    "note": "Standalone file available. Zenodo DOI awaiting confirmation; check the existing upload before any further deposit."
   }
 ]
