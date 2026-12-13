@@ -7,6 +7,7 @@ on:
       - '.github/workflows/research-integrity.yml'
       - 'docs/api/**'
       - 'docs/downloads/citation-registry*'
+      - 'docs/downloads/external-reception*'
       - 'docs/downloads/SHA256SUMS'
       - 'docs/downloads/*v1.0.0.html'
       - 'docs/sitemap.xml'
@@ -35,13 +36,16 @@ jobs:
               expected_sitemap = get(raw+"sitemap.xml")
               expected_home = get(raw+"index.html")
               expected_hub = get(raw+"research-hub.html")
+              evidence_paths = ["external-reception.html", "citation-registry.html", "downloads/external-reception-2026-12-13.json"]
+              expected_evidence = {p: get(raw+p) for p in evidence_paths}
               for attempt in range(12):
                   try:
                       if (get(base+"api/citations.json") == expected_registry
                           and get(base+"downloads/SHA256SUMS") == expected_manifest
                           and get(base+"sitemap.xml") == expected_sitemap
                           and get(base+"index.html") == expected_home
-                          and get(base+"research-hub.html") == expected_hub):
+                          and get(base+"research-hub.html") == expected_hub
+                          and all(get(base+p) == content for p, content in expected_evidence.items())):
                           break
                   except Exception as e:
                       print("Deployment check:",e)
@@ -87,6 +91,50 @@ jobs:
               for path in sorted(project_paths):
                   assert get(base+path) == get(raw+path), "Project page differs from triggering revision: "+path
               print("Project navigation and deployed versions verified:",len(project_paths))
+
+              class EvidenceParser(HTMLParser):
+                  def __init__(self):
+                      super().__init__()
+                      self.ids = {}
+                      self.links = []
+                      self.flag_count = 0
+                  def handle_starttag(self, tag, attrs):
+                      a = dict(attrs)
+                      if "id" in a:
+                          assert a["id"] not in self.ids, "Duplicate ID: "+a["id"]
+                          self.ids[a["id"]] = a
+                      if tag == "a": self.links.append(a.get("href",""))
+                      if "country-flag" in a.get("class","").split():
+                          assert a.get("aria-hidden") == "true"
+                          self.flag_count += 1
+              supplemental = json.loads(expected_evidence[evidence_paths[2]])["records"]
+              countries = {x["country"] for x in rows if x.get("country")}
+              for record in supplemental:
+                  countries.update(record.get("countries") or ([record["country"]] if record.get("country") else []))
+              parsed = {}
+              for filename, content in [
+                  ("external-reception.html", expected_evidence["external-reception.html"]),
+                  ("citation-registry.html", expected_evidence["citation-registry.html"]),
+                  ("index.html", expected_home), ("research-hub.html", expected_hub)]:
+                  p = EvidenceParser()
+                  p.feed(content.decode("utf-8"))
+                  parsed[filename] = p
+                  assert p.flag_count >= (len({x["country"] for x in rows if x.get("country")}) if filename=="citation-registry.html" else len(countries)), "Missing country flags: "+filename
+              directory = parsed["external-reception.html"]
+              registry_page = parsed["citation-registry.html"]
+              assert {"country-directory","country-filter","category-filter","clear-filters","filter-result"}.issubset(directory.ids)
+              for x in rows:
+                  assert x["id"] in registry_page.ids, "Missing citation anchor: "+x["id"]
+                  assert "citation-registry.html#"+x["id"] in directory.links, "Missing citation directory link: "+x["id"]
+              for x in supplemental:
+                  a = directory.ids[x["id"]]
+                  names = x.get("countries") or ([x["country"]] if x.get("country") else [])
+                  assert a.get("data-countries") == "|".join(names), "Country filter metadata mismatch: "+x["id"]
+                  assert a.get("data-category") == x["type"], "Category filter metadata mismatch: "+x["id"]
+                  if names: assert "#"+x["id"] in directory.links, "Missing supplementary directory link: "+x["id"]
+              for p in [parsed["index.html"], parsed["research-hub.html"]]:
+                  assert "external-reception.html#country-directory" in p.links, "Missing country navigation"
+              print("Country evidence and anchor checks passed:",len(countries),len(rows),len(supplemental))
               tree = ET.fromstring(get(base+"sitemap.xml"))
               urls = [x.text for x in tree.findall("{*}url/{*}loc")]
               assert len(urls)==len(set(urls))
