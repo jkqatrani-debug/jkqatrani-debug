@@ -1,0 +1,108 @@
+name: Toolkit browser smoke checks
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'docs/toolkit.html'
+      - 'docs/qrvs.css'
+      - '.github/workflows/toolkit-browser-smoke.yml'
+permissions: {}
+jobs:
+  chromium-smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - name: Test exact revision in headless Chrome
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import contextlib, functools, http.server, json, os, pathlib, shutil, subprocess, tempfile, threading, time, urllib.request
+          # Limited browser smoke test; not a WCAG audit, security certification or empirical validation.
+          # All input is synthetic. No external pages are opened by the browser.
+          raw = "https://raw.githubusercontent.com/" + os.environ["GITHUB_REPOSITORY"] + "/" + os.environ["GITHUB_SHA"] + "/docs/"
+          def request(url, payload=None, method=None):
+              data = None if payload is None else json.dumps(payload).encode()
+              req = urllib.request.Request(url, data=data, method=method, headers={"Content-Type":"application/json","User-Agent":"3GIR-browser-smoke/1.0"})
+              with urllib.request.urlopen(req, timeout=40) as response:
+                  return response.read()
+          def wait_for(fn, seconds=20):
+              end = time.monotonic() + seconds
+              while time.monotonic() < end:
+                  try:
+                      result = fn()
+                      if result: return result
+                  except (OSError, ValueError): pass
+                  time.sleep(.3)
+              raise AssertionError("Timed out waiting for " + str(fn))
+          with tempfile.TemporaryDirectory() as temp:
+              root = pathlib.Path(temp)
+              downloads = root / "downloads"
+              downloads.mkdir()
+              for name in ["toolkit.html","qrvs.css"]:
+                  (root / name).write_bytes(request(raw + name))
+              handler = functools.partial(http.server.SimpleHTTPRequestHandler, directory=temp)
+              server = http.server.ThreadingHTTPServer(("127.0.0.1",0),handler)
+              threading.Thread(target=server.serve_forever,daemon=True).start()
+              driver = shutil.which("chromedriver")
+              chrome = shutil.which("google-chrome") or shutil.which("chromium")
+              assert driver and chrome, "Runner does not provide Chrome and ChromeDriver"
+              proc = subprocess.Popen([driver,"--port=9515","--allowed-ips=127.0.0.1"],stdout=subprocess.DEVNULL,stderr=subprocess.STDOUT)
+              endpoint = "http://127.0.0.1:9515"
+              sid = None
+              try:
+                  wait_for(lambda: json.loads(request(endpoint+"/status"))["value"]["ready"])
+                  capabilities = {"browserName":"chrome","goog:chromeOptions":{"binary":chrome,"args":["--headless=new","--no-sandbox","--disable-dev-shm-usage","--disable-background-networking","--no-first-run"],"prefs":{"download.default_directory":str(downloads),"download.prompt_for_download":False,"safebrowsing.enabled":True}}}
+                  sid = json.loads(request(endpoint+"/session",{"capabilities":{"alwaysMatch":capabilities}}))["value"]["sessionId"]
+                  base = endpoint+"/session/"+sid
+                  def wd(route, data=None, method=None):
+                      return json.loads(request(base+route,data,method))["value"]
+                  def js(script):
+                      return wd("/execute/sync",{"script":script,"args":[]})
+                  def element(css):
+                      return wd("/element",{"using":"css selector","value":css})["element-6066-11e4-a52e-4f735466cecf"]
+                  def click(css):
+                      wd("/element/"+element(css)+"/click",{})
+                  def report(name, result):
+                      print(name+": "+json.dumps(result,ensure_ascii=True),flush=True)
+                  for width,height in [(1280,900),(390,844)]:
+                      wd("/goog/cdp/execute",{"cmd":"Emulation.setDeviceMetricsOverride","params":{"width":width,"height":height,"deviceScaleFactor":1,"mobile":width<600}})
+                      wd("/url",{"url":"http://127.0.0.1:"+str(server.server_port)+"/toolkit.html"})
+                      wait_for(lambda: js("return document.querySelectorAll('#tools form').length===3"))
+                      result=js("""return {viewport:innerWidth,documentWidth:document.documentElement.scrollWidth,forms:document.querySelectorAll('#tools form').length,unnamedForms:[...document.querySelectorAll('#tools form')].filter(f=>!f.getAttribute('aria-label')).length,unlabelled:[...document.querySelectorAll('#tools input,#tools textarea,#tools select')].filter(e=>!e.labels||!e.labels.length).map(e=>e.id),missingDescriptions:[...document.querySelectorAll('#tools [aria-describedby]')].filter(e=>!document.getElementById(e.getAttribute('aria-describedby'))).map(e=>e.id),duplicateIDs:[...document.querySelectorAll('[id]')].map(e=>e.id).filter((id,i,a)=>a.indexOf(id)!==i),privacyHints:[...document.querySelectorAll('#tools input,#tools textarea')].every(e=>e.autocomplete==='off'&&!e.spellcheck)}""")
+                      report("Layout and form semantics "+str(width),result)
+                      assert result["forms"]==3 and result["unnamedForms"]==0 and not result["unlabelled"] and not result["missingDescriptions"] and not result["duplicateIDs"] and result["privacyHints"]
+                      assert result["viewport"]==width and result["documentWidth"]<=width+2,"Horizontal page overflow"
+                      body=element("body")
+                      wd("/element/"+body+"/value",{"text":"\ue004","value":["\ue004"]})
+                      focused=js("return {tag:document.activeElement.tagName,href:document.activeElement.getAttribute('href')}")
+                      report("Initial keyboard focus "+str(width),focused)
+                      assert focused["href"]=="#main","Initial Tab does not reach skip link"
+                      click("#dacb button[type=submit]")
+                      assert "classification withheld" in js("return document.querySelector('#dacb [role=status]').textContent")
+                      js("""for(const key of ['case','scope','period','coder','rivals','review']){const e=document.getElementById('dacb-'+key);e.value='Synthetic '+key;e.dispatchEvent(new Event('input',{bubbles:true}));}for(const key of ['D','A','C']){const e=document.getElementById('dacb-'+key);e.value='yes';e.dispatchEvent(new Event('input',{bubbles:true}));document.getElementById('dacb-'+key+'-e').value='Distinct synthetic evidence '+key;}""")
+                      click("#dacb button[type=submit]")
+                      assert "Strong cross-sectional risk: supported" in js("return document.querySelector('#dacb [role=status]').textContent")
+                      click("#test")
+                      logic=js("return document.getElementById('testresult').textContent")
+                      report("Built-in logic "+str(width),logic)
+                      assert logic.startswith("2407 synthetic logic checks passed"),logic
+                      if width==1280:
+                          wd("/goog/cdp/execute",{"cmd":"Browser.setDownloadBehavior","params":{"behavior":"allow","downloadPath":str(downloads)}})
+                          click("#dacb button:nth-of-type(2)")
+                          audit_path=downloads/"dacb-audit.json"
+                          wait_for(lambda:audit_path.exists() and audit_path.stat().st_size>0)
+                          audit=json.loads(audit_path.read_text())
+                          assert audit["tool"]=="dacb" and audit["metadata"]["case"]=="Synthetic case"
+                          assert audit["results"]["Strong cross-sectional risk"]=="supported"
+                          assert audit["implementation_revision"]==js("return document.querySelector('header .tag').textContent.match(/Web revision ([0-9.]+)/)[1]")
+                          report("JSON export",{"tool":audit["tool"],"revision":audit["implementation_revision"],"risk":audit["results"]["Strong cross-sectional risk"]})
+                  print("Browser smoke checks passed at desktop and mobile viewport; no screen reader, manual accessibility or security certification claimed.")
+              finally:
+                  if sid:
+                      with contextlib.suppress(Exception): request(endpoint+"/session/"+sid,method="DELETE")
+                  proc.terminate()
+                  with contextlib.suppress(Exception): proc.wait(timeout=5)
+                  server.shutdown()
+          PY
