@@ -38,21 +38,27 @@ jobs:
               expected_hub = get(raw+"research-hub.html")
               evidence_paths = ["external-reception.html", "citation-registry.html", "downloads/external-reception-2026-12-13.json"]
               expected_evidence = {p: get(raw+p) for p in evidence_paths}
+              project_paths = {"toolkit.html","observatory.html","qord.html","qrp.html","qpb.html","qirn.html","qrc.html","qkg.html","citation-registry.html"}
+              expected_projects = {p: get(raw+p) for p in sorted(project_paths)}
+              expected_deployment = {"api/citations.json": expected_registry, "downloads/SHA256SUMS": expected_manifest, "sitemap.xml": expected_sitemap, "index.html": expected_home, "research-hub.html": expected_hub, **expected_evidence, **expected_projects}
               for attempt in range(12):
                   try:
-                      if (get(base+"api/citations.json") == expected_registry
-                          and get(base+"downloads/SHA256SUMS") == expected_manifest
-                          and get(base+"sitemap.xml") == expected_sitemap
-                          and get(base+"index.html") == expected_home
-                          and get(base+"research-hub.html") == expected_hub
-                          and all(get(base+p) == content for p, content in expected_evidence.items())):
+                      mismatches = []
+                      for path, content in expected_deployment.items():
+                          try:
+                              if get(base+path) != content:
+                                  mismatches.append(path)
+                          except Exception as e:
+                              mismatches.append(path+": "+str(e))
+                      if not mismatches:
                           break
+                      print("Pending deployment match:", ", ".join(mismatches))
                   except Exception as e:
                       print("Deployment check:",e)
                   if attempt == 11:
-                      raise ValueError("Deployed files do not match the triggering commit")
+                      raise ValueError("Deployed files do not match the triggering commit; see pending paths above")
                   time.sleep(10)
-              print("Deployed registry, manifest, sitemap, home and hub match commit:",revision)
+              print("All required deployed pages and data match commit:",revision)
               d = json.loads(expected_registry)
               rows = d["records"]
               version = d.get("dataset_version", "1.0")
@@ -86,10 +92,7 @@ jobs:
               hub.feed(expected_hub.decode("utf-8"))
               assert "projects" in hub.ids, "Project section missing"
               assert b'href="research-hub.html#projects"' in expected_home, "Homepage project navigation missing"
-              project_paths = {"toolkit.html","observatory.html","qord.html","qrp.html","qpb.html","qirn.html","qrc.html","qkg.html","citation-registry.html"}
               assert project_paths.issubset(set(hub.links)), "Project navigation incomplete"
-              for path in sorted(project_paths):
-                  assert get(base+path) == get(raw+path), "Project page differs from triggering revision: "+path
               print("Project navigation and deployed versions verified:",len(project_paths))
 
               class EvidenceParser(HTMLParser):
