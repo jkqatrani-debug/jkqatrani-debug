@@ -13,8 +13,23 @@
       "source_locator": "Making routine processing decisions, visitor record example, steps 1–4",
       "observation": "IRCC describes automation of eligibility approval for routine visitor record applications, followed by officer review for admissibility and final decision, with power to overturn automated eligibility.",
       "limitation": "Agency description, not independent evidence of correction frequency, applicant recourse, or equitable outcomes. Other IRCC workflows may differ.",
-      "next_check": "Identify the tool-specific published impact assessment and verify applicant recourse and observed corrections before coding.",
-      "status": "candidate_uncoded"
+      "next_check": "Inspect the assessment and peer-review summary contents, distinguish eligibility automation from triage, and seek observed correction and applicant recourse data before coding.",
+      "status": "candidate_uncoded",
+      "verification": {
+        "checked": "2026-12-13",
+        "level": "Official web text and dataset catalogue inspected; assessment attachments not inspected",
+        "sources": [
+          {
+            "url": "https://www.canada.ca/en/immigration-refugees-citizenship/news/notices/automation-visitor-records.html",
+            "locator": "12 October 2022 notice; officer override and moderate impact assessment"
+          },
+          {
+            "url": "https://open.canada.ca/data/en/dataset/01396e33-2c69-47e5-9381-32e717943b96",
+            "locator": "Assessment and Shared Services Canada review summary catalogue; modified 21 February 2025",
+            "rights": "Open Government Licence - Canada, as stated on catalogue"
+          }
+        ]
+      }
     },
     {
       "candidate_id": "QORD-CAND-NZ01",
@@ -26,8 +41,18 @@
       "source_locator": "Application and commitment; Algorithm Charter Commitments, Human oversight; Review",
       "observation": "The charter commits signatory agencies to risk-guided oversight, a contact point and a route to challenge algorithm-informed decisions. The official page describes an independent charter review completed in December 2021.",
       "limitation": "Commitments and charter-level review do not establish tool-level compliance, effective remedies or independent evaluation of a specific system.",
-      "next_check": "Select a bounded signatory-agency system, retrieve its assessment and outcome evidence, and separately inspect the charter review.",
-      "status": "candidate_uncoded"
+      "next_check": "Inspect the full charter review and choose a bounded agency system with a published assessment and outcome evidence before coding.",
+      "status": "candidate_uncoded",
+      "verification": {
+        "checked": "2026-12-13",
+        "level": "Official charter web text and review description inspected; full review not assessed",
+        "sources": [
+          {
+            "url": "https://data.govt.nz/toolkit/data-ethics/government-algorithm-transparency-and-accountability/algorithm-charter",
+            "locator": "Human oversight and Review; completed December 2021"
+          }
+        ]
+      }
     }
   ]
 }
