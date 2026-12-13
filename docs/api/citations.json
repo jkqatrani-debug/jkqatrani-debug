@@ -28,13 +28,13 @@
       "authors": "Sung Hee Ru",
       "venue": "Critical Sociology",
       "published": "2026-07-07",
-      "country": "",
+      "country": "South Korea",
       "kind": "journal article",
       "citing_id": "10.1177/08969205261464047",
       "cited_id": "10.2139/ssrn.5410823",
-      "evidence_status": "index_reported",
-      "evidence_locator": "SSRN citing works list; citing article reference list not checked",
-      "source": "https://papers.ssrn.com/sol3/papers.cfm?abstract_id=5410823",
+      "evidence_status": "reference_verified",
+      "evidence_locator": "Publisher reference list: Qatrani OS (2025), Algorithmic colonialism; cited DOI matches. Author affiliation: Hankyong National University, South Korea.",
+      "source": "https://journals.sagepub.com/doi/pdf/10.1177/08969205261464047",
       "checked": "2026-12-13"
     },
     {
@@ -97,5 +97,6 @@
       "source": "https://fps-visnyk.lnu.lviv.ua/archive/62_2025/36.pdf#page=7",
       "checked": "2026-12-13"
     }
-  ]
+  ],
+  "dataset_version": "1.1"
 }

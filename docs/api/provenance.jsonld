@@ -48,6 +48,32 @@
         }
       ],
       "dct:description": "Public technical checks on 13 December 2026; no scientific validation claim."
+    },
+    {
+      "@id": "https://jkqatrani-debug.github.io/jkqatrani-debug/downloads/citation-registry-v1.1.json",
+      "@type": "prov:Entity",
+      "prov:wasRevisionOf": {
+        "@id": "https://jkqatrani-debug.github.io/jkqatrani-debug/downloads/citation-registry-v1.0.json"
+      },
+      "prov:wasDerivedFrom": {
+        "@id": "https://journals.sagepub.com/doi/pdf/10.1177/08969205261464047"
+      },
+      "dct:description": "CR-002 publisher-reference verification and affiliation correction; all other records retained."
+    },
+    {
+      "@id": "https://jkqatrani-debug.github.io/jkqatrani-debug/downloads/citation-registry-v1.1.csv",
+      "@type": "prov:Entity",
+      "prov:wasDerivedFrom": {
+        "@id": "https://jkqatrani-debug.github.io/jkqatrani-debug/downloads/citation-registry-v1.1.json"
+      }
+    },
+    {
+      "@id": "https://archive.softwareheritage.org/swh:1:rev:acaec8035b511efda6bc1c9d73d46b3208fffffb/",
+      "@type": "prov:Entity",
+      "dct:description": "Archived main revision, matches GitHub commit 2026-12-13 08:58:20 UTC.",
+      "prov:wasDerivedFrom": {
+        "@id": "https://github.com/jkqatrani-debug/jkqatrani-debug/commit/acaec8035b511efda6bc1c9d73d46b3208fffffb"
+      }
     }
   ]
 }

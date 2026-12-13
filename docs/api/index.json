@@ -11,7 +11,7 @@
     {
       "id": "selected-citations",
       "title": "Selected external citation registry",
-      "version": "1.0",
+      "version": "1.1",
       "records": 6,
       "formats": [
         {
@@ -21,22 +21,32 @@
         },
         {
           "media_type": "application/json",
-          "path": "downloads/citation-registry-v1.0.json",
+          "path": "downloads/citation-registry-v1.1.json",
           "role": "versioned snapshot"
         },
         {
           "media_type": "text/csv",
-          "path": "downloads/citation-registry-v1.0.csv",
+          "path": "downloads/citation-registry-v1.1.csv",
           "role": "versioned snapshot"
         },
         {
           "media_type": "text/html",
           "path": "citation-registry.html",
           "role": "human-readable"
+        },
+        {
+          "media_type": "application/json",
+          "path": "downloads/citation-registry-v1.0.json",
+          "role": "previous snapshot"
+        },
+        {
+          "media_type": "text/csv",
+          "path": "downloads/citation-registry-v1.0.csv",
+          "role": "previous snapshot"
         }
       ],
       "rights": "No additional reuse license is asserted by this catalogue. Check applicable rights and source terms.",
-      "limitations": "Selected evidence only. Not a complete citation count; includes one index-reported record pending direct verification."
+      "limitations": "Selected evidence only. Not a complete citation count. Five reference-list records and one in-text record; only CR-002 was newly checked for this update."
     }
   ]
 }

@@ -1,0 +1,102 @@
+{
+  "schema_version": "1.0",
+  "updated": "2026-12-13",
+  "scope": "Selected external citation evidence; not total citation count or evidence of endorsement, government adoption or empirical validation. Country denotes citing author affiliation or issuing institution when established, not nationality. Publication dates are not discovery dates. Translations and versions counted once. Source verification is based on accessible web snapshots.",
+  "author": {
+    "name": "Osama S. Qatrani",
+    "orcid": "https://orcid.org/0009-0009-1786-8571"
+  },
+  "records": [
+    {
+      "id": "CR-001",
+      "title": "Digital Colonialism and Algorithmic Power: Data Sovereignty and AI Governance in the Global South",
+      "authors": "Victor Chinonye Onuchukwu; Oghomwen Rita Ohiro",
+      "venue": "AI, Law, Politics",
+      "published": "2026-06-29",
+      "country": "Nigeria",
+      "kind": "journal article",
+      "citing_id": "10.5709/alp-02.01.2026-03",
+      "cited_id": "10.2139/ssrn.5410823",
+      "evidence_status": "reference_verified",
+      "evidence_locator": "Reference list: Qatrani, O. S. (2025), SSRN 5410823",
+      "source": "https://www.researchgate.net/publication/408569495_Digital_Colonialism_and_Algorithmic_Power_Data_Sovereignty_and_AI_Governance_in_the_Global_South",
+      "checked": "2026-12-13"
+    },
+    {
+      "id": "CR-002",
+      "title": "The AI world-system: Uneven development, socio-ecological appropriation, and emergent resistance in the longue durée of capitalism",
+      "authors": "Sung Hee Ru",
+      "venue": "Critical Sociology",
+      "published": "2026-07-07",
+      "country": "South Korea",
+      "kind": "journal article",
+      "citing_id": "10.1177/08969205261464047",
+      "cited_id": "10.2139/ssrn.5410823",
+      "evidence_status": "reference_verified",
+      "evidence_locator": "Publisher reference list: Qatrani OS (2025), Algorithmic colonialism; cited DOI matches. Author affiliation: Hankyong National University, South Korea.",
+      "source": "https://journals.sagepub.com/doi/pdf/10.1177/08969205261464047",
+      "checked": "2026-12-13"
+    },
+    {
+      "id": "CR-003",
+      "title": "Towards Cartographic Design Pluralism: Centering Non-Latin Typographic Practices in Digital Mapping",
+      "authors": "Zhaoxu Sui; M. Naser Lessani",
+      "venue": "GeoHumanities",
+      "published": "2026-06-03",
+      "country": "United States",
+      "kind": "journal article",
+      "citing_id": "10.1080/2373566X.2026.2631449",
+      "cited_id": "10.2139/ssrn.5410823",
+      "evidence_status": "in_text_verified",
+      "evidence_locator": "Literature review: Critical and Decolonial Cartography, Qatrani (2025); reference DOI not rechecked in this audit",
+      "source": "https://www.tandfonline.com/doi/full/10.1080/2373566X.2026.2631449",
+      "checked": "2026-12-13"
+    },
+    {
+      "id": "CR-004",
+      "title": "Research Ethics Committees (RECs) perspectives on large language models and AI ethics review: a South African case",
+      "authors": "Adetayo Emmanuel Obasa; Siti Kabanda",
+      "venue": "BMC Medical Ethics",
+      "published": "2026-06-30",
+      "country": "South Africa",
+      "kind": "journal article",
+      "citing_id": "10.1186/s12910-026-01471-x",
+      "cited_id": "10.2139/ssrn.5410823",
+      "evidence_status": "reference_verified",
+      "evidence_locator": "Reference 35; author initials transposed; cited DOI matches",
+      "source": "https://link.springer.com/article/10.1186/s12910-026-01471-x",
+      "checked": "2026-12-13"
+    },
+    {
+      "id": "CR-005",
+      "title": "Ukraine’s Long War: Changing Strategies and Great Power Competition",
+      "authors": "Maksym Chebotarov; Anna-Mariia Mandzii",
+      "venue": "Transatlantic Dialogue Center",
+      "published": "2025-11-07",
+      "country": "Ukraine",
+      "kind": "policy analysis",
+      "citing_id": "https://tdcenter.org/2025/11/07/ukraines-long-war-changing-strategies-and-great-power-competition/",
+      "cited_id": "https://ssrn.com/abstract=5239744",
+      "evidence_status": "reference_verified",
+      "evidence_locator": "Reference 25 in United States section; translations counted once",
+      "source": "https://tdcenter.org/2025/11/07/ukraines-long-war-changing-strategies-and-great-power-competition/",
+      "checked": "2026-12-13"
+    },
+    {
+      "id": "CR-006",
+      "title": "Public diplomacy of Donald Trump during his first presidential term (2017–2021) [English translated title]",
+      "authors": "Mykhailo Komarnytskyi; Ruslan Sahanovskyi",
+      "venue": "Visnyk of the Lviv University, Series Philos.-Political Studies",
+      "published": "2025",
+      "country": "Ukraine",
+      "kind": "journal article",
+      "citing_id": "10.30970/PPS.2025.62.35",
+      "cited_id": "https://ssrn.com/abstract=5239744",
+      "evidence_status": "reference_verified",
+      "evidence_locator": "Page 299, reference 16; Qatrani S.; cited access date 2025-08-01",
+      "source": "https://fps-visnyk.lnu.lviv.ua/archive/62_2025/36.pdf#page=7",
+      "checked": "2026-12-13"
+    }
+  ],
+  "dataset_version": "1.1"
+}

@@ -28,7 +28,10 @@ jobs:
           try:
               d = json.loads(get(base+"api/citations.json"))
               rows = d["records"]
-              c = list(csv.DictReader(io.StringIO(get(base+"downloads/citation-registry-v1.0.csv").decode())))
+              version = d.get("dataset_version", "1.0")
+              c = list(csv.DictReader(io.StringIO(get(base+"downloads/citation-registry-v"+version+".csv").decode())))
+              assert json.loads(get(base+"downloads/citation-registry-v"+version+".json")) == d, "Current and versioned JSON differ"
+              print("Deployed registry version:",version)
               assert len({x["id"] for x in rows}) == len(rows)
               assert len({x["citing_id"] for x in rows}) == len(rows)
               assert c == rows, "CSV and JSON differ"
