@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0",
   "checked": "2026-12-13",
-  "scope": "Supplementary external reception, publication, indexing and media evidence. ER-001 is also CR-007 in the main registry v1.2; ER-006 corroborates CR-001. Do not sum categories or duplicate records. Other than ER-001 and the Yale source for ER-002, evidence statuses are inherited, not newly verified in this update.",
+  "scope": "Supplementary external reception, publication, indexing and media evidence. ER-001 is also CR-007 in the main registry v1.2; ER-006 corroborates CR-001. Do not sum categories or duplicate records. ER-001 and the Yale source for ER-002 were directly rechecked during the v1.2 update; ER-009 has additional search-index evidence. Other statuses are inherited.",
   "records": [
     {
       "id": "ER-001",
@@ -160,10 +160,16 @@
           "status": "indexed_proxy_text_only",
           "translator": "Zahraa Haj Najeeb",
           "publication_date": "2026-09-15"
+        },
+        {
+          "url": "https://hcntimes.com/when-the-lights-go-out-in-libyas-cyrenaica-%C2%B7-global-voices/",
+          "role": "additional media republication",
+          "status": "indexed_text_verified",
+          "checked": "2026-12-13"
         }
       ],
       "status": "indexed_media_evidence",
-      "limitation": "Direct retrieval of Tolerance.ca, My Paper and Arabic Global Voices pages failed in this audit; search-index text supports the reported listings. One original article across copies. Not an independent scholarly citation, endorsement or evidence of government adoption."
+      "limitation": "Search-index text supports the listings, including HCNTimes; direct retrieval of HCNTimes, Tolerance.ca, US News Hour and the Global Voices original failed during the latest check. Other earlier retrieval limitations remain. One original article across copies. Not an independent scholarly citation, endorsement or evidence of government adoption."
     },
     {
       "id": "ER-010",
