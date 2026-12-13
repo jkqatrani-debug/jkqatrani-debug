@@ -1,0 +1,53 @@
+{
+  "@context": {
+    "prov": "http://www.w3.org/ns/prov#",
+    "dct": "http://purl.org/dc/terms/",
+    "xsd": "http://www.w3.org/2001/XMLSchema#"
+  },
+  "@graph": [
+    {
+      "@id": "https://jkqatrani-debug.github.io/jkqatrani-debug/downloads/citation-registry-v1.0.json",
+      "@type": "prov:Entity",
+      "dct:description": "Versioned selected citation registry snapshot; evidence statuses inherited from the portfolio record."
+    },
+    {
+      "@id": "https://jkqatrani-debug.github.io/jkqatrani-debug/downloads/citation-registry-v1.0.csv",
+      "@type": "prov:Entity",
+      "prov:wasDerivedFrom": {
+        "@id": "https://jkqatrani-debug.github.io/jkqatrani-debug/downloads/citation-registry-v1.0.json"
+      }
+    },
+    {
+      "@id": "https://archive.softwareheritage.org/swh:1:snp:3d2e0d600df657632b42ee208e9837b55a3038c7/",
+      "@type": "prov:Entity",
+      "prov:generatedAtTime": {
+        "@value": "2026-12-13T08:58:35.137Z",
+        "@type": "xsd:dateTime"
+      },
+      "prov:wasDerivedFrom": {
+        "@id": "https://github.com/jkqatrani-debug/jkqatrani-debug"
+      },
+      "dct:description": "Software Heritage full archived snapshot; does not include later repository edits."
+    },
+    {
+      "@id": "https://github.com/jkqatrani-debug/jkqatrani-debug",
+      "@type": "prov:Entity"
+    },
+    {
+      "@id": "https://github.com/jkqatrani-debug/jkqatrani-debug/actions/runs/49090470822",
+      "@type": "prov:Activity",
+      "prov:used": [
+        {
+          "@id": "https://jkqatrani-debug.github.io/jkqatrani-debug/downloads/citation-registry-v1.0.json"
+        },
+        {
+          "@id": "https://jkqatrani-debug.github.io/jkqatrani-debug/downloads/citation-registry-v1.0.csv"
+        },
+        {
+          "@id": "https://archive.softwareheritage.org/swh:1:snp:3d2e0d600df657632b42ee208e9837b55a3038c7/"
+        }
+      ],
+      "dct:description": "Public technical checks on 13 December 2026; no scientific validation claim."
+    }
+  ]
+}
