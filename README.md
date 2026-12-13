@@ -1,6 +1,6 @@
-# Osama S Qatrani
+# Osama S. Qatrani
 
-Independent researcher and founder of the **Third Generation in International Relations (3GIR)**, working across international relations, digital government, artificial intelligence, and algorithmic governance.
+Osama S. Qatrani is an independent researcher and founder of the **Third Generation in International Relations (3GIR)** research programme. His work examines how digital systems and algorithmic governance reshape power, sovereignty, and human agency.
 
 ## Research interests
 
@@ -12,16 +12,15 @@ Independent researcher and founder of the **Third Generation in International Re
 
 ## Academic background
 
-- Master of Arts in International Relations (in progress)
-- Master's degree in Digital Government
-- Computing, information technology, and design studies with The Open University
-- Doctoral research preparation
+Postgraduate study in International Relations and Digital Government. BSc (Hons) in Computing & IT and Design, The Open University.
 
 ## Research profiles
 
-- [Research portfolio and programme hub](https://jkqatrani-debug.github.io/jkqatrani-debug/)
-
+- [Research portfolio](https://jkqatrani-debug.github.io/jkqatrani-debug/) · [Publications and software citations](https://jkqatrani-debug.github.io/jkqatrani-debug/publications.html) · [الملف البحثي بالعربية](https://jkqatrani-debug.github.io/jkqatrani-debug/ar.html)
 - [ORCID](https://orcid.org/0009-0009-1786-8571)
+- [SSRN author page](https://papers.ssrn.com/sol3/cf_dev/AbsByAuth.cfm?per_id=7606342)
+- [Figshare archive](https://figshare.com/authors/Osama_S_Qatrani/21440903)
+- [OSF project record](https://osf.io/957t2/)
 - [Google Scholar](https://scholar.google.com/citations?user=8wPsOMYAAAAJ&hl=en)
 - [OpenAlex](https://openalex.org/A5117596234)
 - [Academia.edu](https://open.academia.edu/OsamaQatrani)
