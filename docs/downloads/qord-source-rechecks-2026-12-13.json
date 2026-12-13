@@ -1,0 +1,29 @@
+{
+  "schema_version": "1.0",
+  "date": "2026-12-13",
+  "parent_dataset": "qord-cases-v0.1.json",
+  "scope": "Dated source rechecks; separate from frozen training records. Not independent coding or a new case dataset.",
+  "records": [
+    {
+      "case_id": "P02",
+      "jurisdiction": "Netherlands",
+      "source_url": "https://www.uitspraken.nl/uitspraak/rechtbank-den-haag/civiel-recht/civiel-recht-overig/bodemzaak/ecli-nl-rbdha-2020-1878",
+      "official_identifier": "ECLI:NL:RBDHA:2020:1878",
+      "locator": "Paragraphs 6.7, 6.72, 6.83 and 6.86",
+      "access_route": "Reproduced English judgment text; official host not verified in this recheck",
+      "observation": "The court found that the SyRI legal framework failed the Article 8(2) ECHR test, including insufficient safeguards and transparency.",
+      "limit": "Does not establish coloniality, current practice or individual remedy rates.",
+      "classification_unchanged": "indeterminate"
+    },
+    {
+      "case_id": "P04",
+      "jurisdiction": "United Nations",
+      "source_url": "https://www.un.org/en/node/97361",
+      "locator": "e-deleGATE subsection",
+      "access_route": "Official indexed text; direct page retrieval not confirmed",
+      "observation": "Secretariat description identifies digital services for resolution sponsorship and speaker registration.",
+      "limit": "Does not establish consequential algorithmic mediation or redistribution of diplomatic authority.",
+      "classification_unchanged": "indeterminate"
+    }
+  ]
+}
