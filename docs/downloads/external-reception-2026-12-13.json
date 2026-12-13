@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0",
   "checked": "2026-12-13",
-  "scope": "Supplementary source-verified evidence pending reconciliation with citation registry v1.1. Do not sum all categories as citations. No claim of peer review, endorsement, nationality, policy adoption or completed future presentation.",
+  "scope": "Supplementary external reception, publication and indexing evidence pending reconciliation with the main citation registry. Do not sum categories as independent citations. No claim of endorsement, policy adoption, or completed conference presentation.",
   "records": [
     {
       "id": "ER-001",
@@ -61,6 +61,60 @@
       "locator": "Section I.2 and three reference entries for the same work; inconsistent cited publication years.",
       "status": "text_and_reference_verified",
       "limitation": "Non-peer-reviewed AI-assisted document; country not established. One document only; do not count three references as distinct citing works."
+    },
+    {
+      "id": "ER-005",
+      "type": "journal_publication_and_indexing",
+      "country": "Indonesia",
+      "title": "Justice, Mercy, and the Spirit of Law: Reconsidering Punishment, Accountability, Protection, and Human Dignity",
+      "institution": "LAW & PASS; PT. Multidisciplinary Press Indonesia; GARUDA",
+      "publication_date": "2026-08-31",
+      "work_doi": "10.47353/lawpass.v3i3.120",
+      "sources": [
+        "https://lawpass.org/index.php/ojs/article/view/120",
+        "https://garuda.kemdiktisaintek.go.id/author/view/11194430"
+      ],
+      "locator": "Volume 3(3), pp. 135–150; matching DOI and author record.",
+      "status": "publication_and_index_verified",
+      "limitation": "One authored publication and its index record; not an independent citation."
+    },
+    {
+      "id": "ER-006",
+      "type": "citation_index_corroboration",
+      "country": "Ukraine",
+      "title": "Open Ukrainian Citation Index record for Digital Colonialism and Algorithmic Power",
+      "source": "https://ouci.dntb.gov.ua/en/works/7WjK8AZr/",
+      "cited_doi": "10.2139/ssrn.5410823",
+      "related_citation_id": "CR-001",
+      "locator": "Reference 42",
+      "status": "index_verified",
+      "limitation": "Additional evidence of existing citing work; not an additional Ukrainian-authored citation."
+    },
+    {
+      "id": "ER-007",
+      "type": "specialist_archive_listing",
+      "country": null,
+      "title": "Philosophers Without Philosophy: Conceptual Boundary Integrity in AI-Consciousness Discourse",
+      "institution": "PhilArchive",
+      "archival_date": "2026-07-04",
+      "source": "https://philarchive.org/rec/QATPWP",
+      "status": "archive_listing_verified",
+      "limitation": "Archive listing of author's own work; no independent citation established."
+    },
+    {
+      "id": "ER-008",
+      "type": "conference_abstract_listing",
+      "country": "Austria",
+      "title": "Deconstructing AI Power: From Political Capital to Algorithmic Control",
+      "institution": "CSITY 2025 conference materials; venue Vienna",
+      "sources": [
+        "https://csity2025.org/cp/csity-cp.pdf#page=11",
+        "https://csity2025.org/cp/asoft-cp.pdf#page=11",
+        "https://csity2025.org/cp/sigpro-cp.pdf#page=11"
+      ],
+      "locator": "Page 11, author and abstract present in extracted PDF text.",
+      "status": "conference_document_text_verified",
+      "limitation": "One abstract across three conference documents; no proof of attendance, delivered presentation or peer-reviewed proceedings. Screenshot retrieval failed."
     }
   ]
 }
