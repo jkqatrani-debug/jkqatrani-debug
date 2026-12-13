@@ -1,6 +1,6 @@
 # Osama S Qatrani
 
-Independent researcher and founder of the **Third Generation Research Initiative (3GIR)**, working across international relations, digital government, artificial intelligence, and algorithmic governance.
+Independent researcher and founder of the **Third Generation in International Relations (3GIR)**, working across international relations, digital government, artificial intelligence, and algorithmic governance.
 
 ## Research interests
 
@@ -12,20 +12,22 @@ Independent researcher and founder of the **Third Generation Research Initiative
 
 ## Academic background
 
-- Master of Arts in International Relations
+- Master of Arts in International Relations (in progress)
 - Master's degree in Digital Government
 - Computing, information technology, and design studies with The Open University
 - Doctoral research preparation
 
 ## Research profiles
 
+- [Research portfolio and programme hub](https://jkqatrani-debug.github.io/jkqatrani-debug/)
+
 - [ORCID](https://orcid.org/0009-0009-1786-8571)
 - [Google Scholar](https://scholar.google.com/citations?user=8wPsOMYAAAAJ&hl=en)
-- [OpenAlex](https://openalex.org/authors/A5119566071)
+- [OpenAlex](https://openalex.org/A5117596234)
 - [Academia.edu](https://open.academia.edu/OsamaQatrani)
 - [Muck Rack](https://muckrack.com/osama-qatrani)
 - [Patreon](https://www.patreon.com/osamaqatrani)
 
 ## Current initiative
 
-**Third Generation Research Initiative (3GIR)** explores emerging transformations in international relations, digital governance, and human–AI interaction.
+**Third Generation in International Relations (3GIR)** explores emerging transformations in international relations, digital governance, and human–AI interaction.
