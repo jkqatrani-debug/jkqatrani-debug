@@ -5,6 +5,7 @@ on:
     branches: [main]
     paths:
       - 'docs/toolkit.html'
+      - 'docs/independent-review.html'
       - 'docs/qrvs.css'
       - '.github/workflows/toolkit-browser-smoke.yml'
 permissions: {}
@@ -40,7 +41,7 @@ jobs:
               root = pathlib.Path(temp)
               downloads = root / "downloads"
               downloads.mkdir()
-              for name in ["toolkit.html","qrvs.css"]:
+              for name in ["toolkit.html","qrvs.css","independent-review.html"]:
                   (root / name).write_bytes(request(raw + name))
               handler = functools.partial(http.server.SimpleHTTPRequestHandler, directory=temp)
               server = http.server.ThreadingHTTPServer(("127.0.0.1",0),handler)
@@ -128,6 +129,53 @@ jobs:
                       privacy=js("return {local:localStorage.length,session:sessionStorage.length,external:performance.getEntriesByType('resource').filter(e=>/^https?:/.test(e.name)&&!e.name.startsWith(location.origin+'/')).map(e=>e.name)}")
                       report("Limited page storage and resource check "+str(width),privacy)
                       assert privacy["local"]==0 and privacy["session"]==0 and not privacy["external"]
+                      wd("/url",{"url":"http://127.0.0.1:"+str(server.server_port)+"/independent-review.html"})
+                      wait_for(lambda: js("return document.querySelectorAll('#cases fieldset').length===40"))
+                      review=js("""return {fields:document.querySelectorAll('#cases fieldset').length,unlabelled:[...document.querySelectorAll('input,select,textarea')].filter(e=>!e.labels||!e.labels.length).map(e=>e.id),duplicateIDs:[...document.querySelectorAll('[id]')].map(e=>e.id).filter((id,i,a)=>a.indexOf(id)!==i),prefilled:[...document.querySelectorAll('#cases select')].filter(e=>e.value).length,viewport:innerWidth,documentWidth:document.documentElement.scrollWidth}""")
+                      report("Review workshop form checks "+str(width),review)
+                      assert review["fields"]==40 and not review["unlabelled"] and not review["duplicateIDs"] and review["prefilled"]==0
+                      assert review["viewport"]==width and review["documentWidth"]<=width+2
+                      click("#test")
+                      test_result=json.loads(js("return document.getElementById('tests').textContent"))
+                      assert test_result["synthetic_self_tests"]>=8 and len(test_result["passed"])==test_result["synthetic_self_tests"]
+                      if width==1280:
+                          wd("/goog/cdp/execute",{"cmd":"Browser.setDownloadBehavior","params":{"behavior":"allow","downloadPath":str(downloads)}})
+                          js("document.getElementById('code').value='TEST_A';document.getElementById('exposure').value='no';document.getElementById('S01-A04-state').value='supported';document.getElementById('S01-A04-evidence').value='E1';document.getElementById('S01-A04-rationale').value='Fictional test observation';")
+                          click("#export")
+                          first=downloads/"3gir-review-TEST_A.json"
+                          wait_for(lambda:first.exists() and first.stat().st_size>0)
+                          rows=json.loads(first.read_text())
+                          assert len(rows)==40 and sum(r["state"] is not None for r in rows)==1
+                          assert all(r["reviewer_code"]=="TEST_A" for r in rows)
+                          def make_file(name,mutate):
+                              data=json.loads(first.read_text())
+                              mutate(data)
+                              p=root/name
+                              p.write_text(json.dumps(data))
+                              return p
+                          second=make_file("test-b.json",lambda data:[r.update(reviewer_code="TEST_B") for r in data])
+                          def select_file(selector,p):
+                              # Clear selection first so repeated paths trigger a change.
+                              js("document.querySelector("+json.dumps(selector)+").value=''")
+                              wd("/element/"+element(selector)+"/value",{"text":str(p),"value":list(str(p))})
+                          def compare_result():
+                              click("#compare")
+                              return wait_for(lambda:js("return document.getElementById('save').disabled?null:document.getElementById('result').textContent"))
+                          select_file("#left",first)
+                          select_file("#right",second)
+                          result=json.loads(compare_result())
+                          assert result["paired"]==1 and result["agree"]==1 and result["missing_pairs"]==39 and result["kappa"] is None
+                          report("Workshop agreement",{"paired":result["paired"],"agree":result["agree"],"missing":result["missing_pairs"]})
+                          select_file("#right",first)
+                          assert js("return document.getElementById('save').disabled")
+                          click("#compare")
+                          wait_for(lambda:js("return document.getElementById('result').textContent.includes('distinct reviewer codes')"))
+                          invalid=make_file("invalid.json",lambda data:[r.update(reviewer_code="TEST_B",evidence_ids=["INVALID"]) for r in data])
+                          select_file("#right",invalid)
+                          click("#compare")
+                          wait_for(lambda:js("return document.getElementById('result').textContent.includes('Invalid evidence IDs')"))
+                          assert js("return document.getElementById('save').disabled")
+                          report("Workshop import safeguards",{"same_reviewer":"rejected","invalid_evidence":"rejected","stale_result":"invalidated"})
                   print("Browser smoke checks passed at desktop and mobile viewport; no screen reader, manual accessibility or security certification claimed.")
               finally:
                   if sid:
