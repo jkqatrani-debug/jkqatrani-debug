@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0",
   "checked": "2026-12-13",
-  "scope": "Supplementary external reception, publication and indexing evidence pending reconciliation with the main citation registry. Do not sum categories as independent citations. No claim of endorsement, policy adoption, or completed conference presentation.",
+  "scope": "Supplementary external reception, publication, indexing and media evidence pending reconciliation with the main citation registry. Do not sum categories as independent citations. No claim of endorsement, policy adoption, or completed conference presentation.",
   "records": [
     {
       "id": "ER-001",
@@ -115,6 +115,52 @@
       "locator": "Page 11, author and abstract present in extracted PDF text.",
       "status": "conference_document_text_verified",
       "limitation": "One abstract across three conference documents; no proof of attendance, delivered presentation or peer-reviewed proceedings. Screenshot retrieval failed."
+    },
+    {
+      "id": "ER-009",
+      "type": "media_syndication_and_translation",
+      "title": "When the lights go out in Libya’s Cyrenaica",
+      "author": "Osama S. Qatrani",
+      "original_publication": "Global Voices",
+      "publication_date": "2026-09-01",
+      "country": "Canada",
+      "country_basis": "Tolerance.ca Canadian publication context; other outlet countries not established in this check.",
+      "sources": [
+        {
+          "url": "https://www.tolerance.ca/ArticleExt.aspx?ID=610306&L=en",
+          "role": "Canadian media listing",
+          "status": "indexed_text_verified"
+        },
+        {
+          "url": "https://www.tolerance.ca/en/about-us",
+          "role": "publisher context",
+          "status": "indexed_text_verified"
+        },
+        {
+          "url": "https://usnewshour.com/when-the-lights-go-out-in-libyas-cyrenaica/",
+          "role": "republication",
+          "status": "indexed_text_verified"
+        },
+        {
+          "url": "https://mypaper.news/en/world/when-the-lights-go-out-in-libyas-cyrenaica/",
+          "role": "republication",
+          "status": "indexed_text_verified"
+        },
+        {
+          "url": "https://www.iscaninfo.com/article/33485656/When-the-lights-go-out-in-Libya%E2%80%99s-Cyrenaica",
+          "role": "aggregation",
+          "status": "indexed_text_verified"
+        },
+        {
+          "url": "https://ar.globalvoices.org/2026/09/15/99019/",
+          "role": "reported Arabic translation",
+          "status": "indexed_proxy_text_only",
+          "translator": "Zahraa Haj Najeeb",
+          "publication_date": "2026-09-15"
+        }
+      ],
+      "status": "indexed_media_evidence",
+      "limitation": "Direct retrieval of Tolerance.ca, My Paper and Arabic Global Voices pages failed in this audit; search-index text supports the reported listings. One original article across copies. Not an independent scholarly citation, endorsement or evidence of government adoption."
     }
   ]
 }
