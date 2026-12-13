@@ -12,7 +12,10 @@ Osama S. Qatrani is an independent researcher and founder of the **Third Generat
 
 ## Academic background
 
-Postgraduate study in International Relations and Digital Government. BSc (Hons) in Computing & IT and Design, The Open University.
+- Master of Arts in International Relations (in progress)
+- Master's degree in Digital Government
+- Computing, information technology, and design studies with The Open University
+- Doctoral research preparation
 
 ## Research profiles
 
