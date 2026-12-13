@@ -1,0 +1,30 @@
+{
+  "verified_at": "2026-12-13T09:26:39Z",
+  "method": "SHA-256 comparison of deposited HTML files against audited repository revision",
+  "repository_commit": "2fa8c9d22444c7c25436c280ef96ddc6a8257713",
+  "workflow_run": "https://github.com/jkqatrani-debug/jkqatrani-debug/actions/runs/49092633741",
+  "results": [
+    {
+      "record_id": "25136682",
+      "doi": "10.5281/zenodo.25136682",
+      "file": "dacb-assessment-v1.0.0.html",
+      "sha256": "a92f46bb0a78d932caac947c006e2abf92bcd33a0b7cd7a1f75d45c685bab693",
+      "match": true
+    },
+    {
+      "record_id": "25137332",
+      "doi": "10.5281/zenodo.25137332",
+      "file": "algorithmic-colonialism-diagnostic-v1.0.0.html",
+      "sha256": "585e4a1787db391b07bb0afcea303838efb461c0aa9cde71b2ec46f7d74f4859",
+      "match": true
+    },
+    {
+      "record_id": "25137584",
+      "doi": "10.5281/zenodo.25137584",
+      "file": "3gir-mecr-toolkit-v1.0.0.html",
+      "sha256": "544bccbe8460747c8c2e452c71c4d13c90498fd4cb7f135057886e51be3a29ea",
+      "match": true
+    }
+  ],
+  "limitations": "Listed HTML files and audited revision only; not empirical validity, license verification or other deposit files."
+}
