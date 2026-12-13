@@ -12,6 +12,8 @@ on:
       - 'docs/downloads/SHA256SUMS'
       - 'docs/downloads/3gir-accountability-examples-v0.1.json'
       - 'scripts/verify-accountability-examples.mjs'
+      - 'scripts/validate-accountability-record.mjs'
+      - 'scripts/test-accountability-validator.mjs'
       - 'scripts/reviewer-agreement.mjs'
       - 'docs/downloads/*v1.0.0.html'
       - 'docs/sitemap.xml'
@@ -34,6 +36,9 @@ jobs:
           curl --fail --silent --show-error --retry 3 --max-time 30 "$raw/docs/downloads/3gir-accountability-examples-v0.1.json" -o "$work/docs/downloads/3gir-accountability-examples-v0.1.json"
           node --version
           node "$work/scripts/verify-accountability-examples.mjs"
+          curl --fail --silent --show-error --retry 3 --max-time 30 "$raw/scripts/validate-accountability-record.mjs" -o "$work/scripts/validate-accountability-record.mjs"
+          curl --fail --silent --show-error --retry 3 --max-time 30 "$raw/scripts/test-accountability-validator.mjs" -o "$work/scripts/test-accountability-validator.mjs"
+          node "$work/scripts/test-accountability-validator.mjs"
   reviewer-agreement-check:
     runs-on: ubuntu-latest
     timeout-minutes: 5
