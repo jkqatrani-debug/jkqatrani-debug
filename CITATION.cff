@@ -1,0 +1,15 @@
+cff-version: 1.2.0
+message: "Cite this repository when using its resources. Cite the original publication and specific release for individual works."
+title: "Osama S. Qatrani: Research and Policy Portfolio"
+authors:
+  - family-names: Qatrani
+    given-names: "Osama S."
+    orcid: "https://orcid.org/0009-0009-1786-8571"
+repository-code: "https://github.com/jkqatrani-debug/jkqatrani-debug"
+url: "https://jkqatrani-debug.github.io/jkqatrani-debug/"
+type: software
+keywords:
+  - international relations
+  - digital sovereignty
+  - algorithmic governance
+  - research tools
