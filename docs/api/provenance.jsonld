@@ -92,6 +92,33 @@
       "prov:wasDerivedFrom": {
         "@id": "https://jkqatrani-debug.github.io/jkqatrani-debug/downloads/citation-registry-v1.2.json"
       }
+    },
+    {
+      "@id": "https://jkqatrani-debug.github.io/jkqatrani-debug/downloads/zenodo-byte-verification-2026-12-13.json",
+      "@type": "prov:Entity",
+      "prov:wasGeneratedBy": {
+        "@id": "https://github.com/jkqatrani-debug/jkqatrani-debug/actions/runs/49092633741#zenodo-file-check"
+      },
+      "dct:description": "Verified SHA-256 equality of three deposited HTML files and repository copies at the audited revision; not empirical validation."
+    },
+    {
+      "@id": "https://github.com/jkqatrani-debug/jkqatrani-debug/actions/runs/49092633741#zenodo-file-check",
+      "@type": "prov:Activity",
+      "prov:used": [
+        {
+          "@id": "https://github.com/jkqatrani-debug/jkqatrani-debug/commit/2fa8c9d22444c7c25436c280ef96ddc6a8257713"
+        },
+        {
+          "@id": "https://doi.org/10.5281/zenodo.25136682"
+        },
+        {
+          "@id": "https://doi.org/10.5281/zenodo.25137332"
+        },
+        {
+          "@id": "https://doi.org/10.5281/zenodo.25137584"
+        }
+      ],
+      "dct:description": "Read-only Zenodo byte comparison on 2026-12-13T09:26:39Z"
     }
   ]
 }
