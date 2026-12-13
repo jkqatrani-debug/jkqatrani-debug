@@ -20,8 +20,15 @@ jobs:
           origin = "https://github.com/jkqatrani-debug/jkqatrani-debug"
           url = "https://archive.softwareheritage.org/api/1/origin/save/?" + urllib.parse.urlencode({"visit_type":"git","origin_url":origin})
           headers = {"Accept":"application/json","User-Agent":"Qatrani-research-discovery/1.0"}
-          with urllib.request.urlopen(urllib.request.Request(url, headers=headers), timeout=30) as response:
-              previous = json.load(response)
+          import urllib.error
+          try:
+              with urllib.request.urlopen(urllib.request.Request(url, headers=headers), timeout=30) as response:
+                  previous = json.load(response)
+          except urllib.error.HTTPError as error:
+              if error.code != 404:
+                  raise
+              previous = []
+              print("No previous save requests found (HTTP 404).")
           if any(x.get("save_request_status") in ("accepted","pending") and x.get("save_task_status") not in ("succeeded","failed") for x in previous):
               print("Existing archival request pending; no duplicate submitted.")
           else:
@@ -33,6 +40,7 @@ jobs:
               print("Request submitted; archival completion and SWHID must be verified separately.")
           PY
   indexnow:
+    if: github.event_name != 'push'
     runs-on: ubuntu-latest
     timeout-minutes: 4
     steps:
