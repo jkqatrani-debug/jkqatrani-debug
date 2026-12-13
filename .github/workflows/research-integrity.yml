@@ -7,6 +7,7 @@ on:
       - '.github/workflows/research-integrity.yml'
       - 'docs/api/**'
       - 'docs/downloads/citation-registry*'
+      - 'docs/downloads/SHA256SUMS'
       - 'docs/sitemap.xml'
 permissions: {}
 jobs:
@@ -17,7 +18,7 @@ jobs:
       - name: Check deployed research records and external identifiers
         run: |
           python3 - <<'PY'
-          import urllib.request, json, csv, io, xml.etree.ElementTree as ET
+          import urllib.request, json, csv, io, hashlib, xml.etree.ElementTree as ET
           base = "https://jkqatrani-debug.github.io/jkqatrani-debug/"
           errors = []
           def get(url):
@@ -53,7 +54,12 @@ jobs:
               errors.append("Site integrity: "+str(e))
           try:
               a = json.loads(get("https://archive.softwareheritage.org/api/1/origin/save/2756327/"))
+              assert a.get("origin_url") == "https://github.com/jkqatrani-debug/jkqatrani-debug"
+              assert a.get("save_task_status") == "succeeded" and a.get("visit_status") == "full"
+              assert a.get("snapshot_swhid") == "swh:1:snp:3d2e0d600df657632b42ee208e9837b55a3038c7"
               print("Archive status:",json.dumps(a))
+              snapshot = json.loads(get("https://archive.softwareheritage.org/api/1/snapshot/3d2e0d600df657632b42ee208e9837b55a3038c7/"))
+              print("Archived branch targets:", json.dumps(snapshot.get("branches", {})))
           except Exception as e:
               errors.append("Archive status unavailable: "+str(e))
           for identifier in ["25136682","25137332","25137584"]:
@@ -63,6 +69,16 @@ jobs:
                   print("DOI metadata:",doi,json.dumps({"titles":record.get("titles"),"creators":record.get("creators"),"state":record.get("state")}))
               except Exception as e:
                   errors.append(doi+": "+str(e))
+          try:
+              manifest = get(base+"downloads/SHA256SUMS").decode().splitlines()
+              assert len(manifest) == 5, "Unexpected manifest length"
+              for line in manifest:
+                  digest, filename = line.split()
+                  assert "/" not in filename and filename not in (".","..")
+                  assert hashlib.sha256(get(base+"downloads/"+filename)).hexdigest() == digest, filename
+                  print("Deployed SHA-256 verified:", filename)
+          except Exception as e:
+              errors.append("Deployed file integrity: "+str(e))
           for error in errors:
               print("CHECK ISSUE:",error)
           if errors:
