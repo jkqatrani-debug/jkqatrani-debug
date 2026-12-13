@@ -32,7 +32,14 @@
       "version_doi": "10.5281/zenodo.25136682",
       "concept_doi": "10.5281/zenodo.25136681",
       "publication_date": "2026-12-12",
-      "evidence": "DataCite-to-ORCID notification dated 2026-12-12; public DOI resolution not independently verified"
+      "evidence": "DataCite-to-ORCID notification dated 2026-12-12; public DOI resolution not independently verified; subsequent DataCite findable/ORCID check and Zenodo HTML SHA-256 match on 13 December 2026. License, language and concept DOI relationships not newly audited.",
+      "byte_verification": {
+        "verified_at": "2026-12-13T09:26:39Z",
+        "sha256": "a92f46bb0a78d932caac947c006e2abf92bcd33a0b7cd7a1f75d45c685bab693",
+        "match": true,
+        "repository_commit": "2fa8c9d22444c7c25436c280ef96ddc6a8257713",
+        "workflow_run": "https://github.com/jkqatrani-debug/jkqatrani-debug/actions/runs/49092633741"
+      }
     }
   },
   {
@@ -68,7 +75,14 @@
       "version_doi": "10.5281/zenodo.25137332",
       "concept_doi": "10.5281/zenodo.25137331",
       "publication_date": "2026-12-12",
-      "evidence": "DataCite-to-ORCID notification dated 2026-12-12; public DOI resolution not independently verified"
+      "evidence": "DataCite-to-ORCID notification dated 2026-12-12; public DOI resolution not independently verified; subsequent DataCite findable/ORCID check and Zenodo HTML SHA-256 match on 13 December 2026. License, language and concept DOI relationships not newly audited.",
+      "byte_verification": {
+        "verified_at": "2026-12-13T09:26:39Z",
+        "sha256": "585e4a1787db391b07bb0afcea303838efb461c0aa9cde71b2ec46f7d74f4859",
+        "match": true,
+        "repository_commit": "2fa8c9d22444c7c25436c280ef96ddc6a8257713",
+        "workflow_run": "https://github.com/jkqatrani-debug/jkqatrani-debug/actions/runs/49092633741"
+      }
     }
   },
   {
@@ -102,9 +116,16 @@
     "note": "Existing deposit; do not redeposit. Confirm version and concept DOI relationship from archive record before adding a second identifier. Local descriptive metadata is not a certified archive export.",
     "archive_record": {
       "doi": "10.5281/zenodo.25137584",
-      "evidence": "Zenodo record screenshot supplied by author on 12 December 2026; DOI type and public resolution not independently verified",
+      "evidence": "Zenodo record screenshot supplied by author on 12 December 2026; DOI type and public resolution not independently verified; subsequent DataCite findable/ORCID check and Zenodo HTML SHA-256 match on 13 December 2026. License, language and concept DOI relationships not newly audited.",
       "language": "English (author reports correction of Arabic metadata; not independently verified)",
-      "license": "MIT (shown in archive screenshot)"
+      "license": "MIT (shown in archive screenshot)",
+      "byte_verification": {
+        "verified_at": "2026-12-13T09:26:39Z",
+        "sha256": "544bccbe8460747c8c2e452c71c4d13c90498fd4cb7f135057886e51be3a29ea",
+        "match": true,
+        "repository_commit": "2fa8c9d22444c7c25436c280ef96ddc6a8257713",
+        "workflow_run": "https://github.com/jkqatrani-debug/jkqatrani-debug/actions/runs/49092633741"
+      }
     }
   }
 ]
