@@ -1,0 +1,66 @@
+{
+  "schema_version": "1.0",
+  "checked": "2026-12-13",
+  "scope": "Supplementary source-verified evidence pending reconciliation with citation registry v1.1. Do not sum all categories as citations. No claim of peer review, endorsement, nationality, policy adoption or completed future presentation.",
+  "records": [
+    {
+      "id": "ER-001",
+      "type": "independent_reference",
+      "recommended_citation_id": "CR-007",
+      "title": "Existential challenges for Armenia as a small state amid Great power competition",
+      "author": "Norayr A. Dunamalyan",
+      "institution": "ARVAK Armenian Analytical Center; author affiliated with Russian-Armenian University",
+      "country": "Armenia",
+      "language": "ru",
+      "publication_date": "2025-11-19",
+      "cited_doi": "10.2139/ssrn.5314265",
+      "source": "https://arvak.am/ru/экзистенциальные-вызовы-для-армении/",
+      "locator": "Reference 20, matching name and DOI; author affiliation in footnote 1.",
+      "status": "reference_verified"
+    },
+    {
+      "id": "ER-002",
+      "type": "external_editorial_listing",
+      "title": "Comparative Administrative Law Scholarship Corner (August 2025)",
+      "publication_date": "2025-08-21",
+      "countries": [
+        "Brazil",
+        "United States"
+      ],
+      "institution": "FGV Law School, Rio de Janeiro (curator and assistant); Yale Journal on Regulation Notice & Comment (host)",
+      "work_doi": "10.2139/ssrn.5327192",
+      "sources": [
+        "https://www.yalejreg.com/nc/comparative-administrative-law-scholarship-corner-august-2025/",
+        "https://www.auloteca.com.br/wp-content/uploads/2025/10/25-08-CAL-Sch-Corner-August-Edition.pdf"
+      ],
+      "locator": "Entry 17; PDF pp. 2 and 10 visually checked. One listing across two copies; not a journal article published in Yale JREG.",
+      "status": "listing_verified"
+    },
+    {
+      "id": "ER-003",
+      "type": "scheduled_conference_listing",
+      "title": "Algorithmic Colonialism and Identity Capture: Digital Power, Global Inequality, and the Third Generation of International Relations",
+      "institution": "British International Studies Association",
+      "country": "United Kingdom",
+      "event_dates": "2027-01-11/2027-01-13",
+      "source": "https://indico.bisa.ac.uk/event/659/timetable/?view=standard_inline_minutes",
+      "locator": "Panel MO11, On Digital Colonialism and Authoritarian Convergences; name and abstract present in indexed official programme. Direct page retrieval unavailable during this check.",
+      "status": "official_programme_index_verified",
+      "limitation": "Future event; no claim of presentation completed."
+    },
+    {
+      "id": "ER-004",
+      "type": "external_non_peer_reviewed_discussion",
+      "title": "OmniMind Unified Analysis: Sujeito, Ritmo e Empirismo (Versão Consolidada)",
+      "author": "Fabrício da Silva & Doxiwehu OmniMind (as credited in document)",
+      "publication_date": "2026-01-09",
+      "country": null,
+      "language": "pt",
+      "cited_doi": "10.2139/ssrn.5410823",
+      "source": "https://www.academia.edu/145880814/OmniMind_Unified_Analysis_Sujeito_Ritmo_e_Empirismo_Vers%C3%A3o_Consolidada_",
+      "locator": "Section I.2 and three reference entries for the same work; inconsistent cited publication years.",
+      "status": "text_and_reference_verified",
+      "limitation": "Non-peer-reviewed AI-assisted document; country not established. One document only; do not count three references as distinct citing works."
+    }
+  ]
+}
