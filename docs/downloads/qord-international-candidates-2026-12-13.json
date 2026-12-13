@@ -17,7 +17,7 @@
       "status": "candidate_uncoded",
       "verification": {
         "checked": "2026-12-13",
-        "level": "Official web text and dataset catalogue inspected; assessment attachments not inspected",
+        "level": "Official web description and assessment catalogue checked; attempts to retrieve the assessment PDF, bilingual JSON and review summary PDF were unsuccessful on 13 December 2026",
         "sources": [
           {
             "url": "https://www.canada.ca/en/immigration-refugees-citizenship/news/notices/automation-visitor-records.html",
@@ -45,11 +45,17 @@
       "status": "candidate_uncoded",
       "verification": {
         "checked": "2026-12-13",
-        "level": "Official charter web text and review description inspected; full review not assessed",
+        "level": "Official charter and government implementation plan checked; full independent review not assessed",
         "sources": [
           {
             "url": "https://data.govt.nz/toolkit/data-ethics/government-algorithm-transparency-and-accountability/algorithm-charter",
             "locator": "Human oversight and Review; completed December 2021"
+          },
+          {
+            "url": "https://data.govt.nz/toolkit/data-ethics/government-algorithm-transparency-and-accountability/charter-implementation-plan",
+            "locator": "Introduction and phases 1–3; content last reviewed 21 December 2023",
+            "observation": "Government summary records progress alongside additional support needs and 24 improvement considerations; phased plan covers guidance, transparency and oversight.",
+            "limit": "A plan and review summary are not proof of completion or tool-level remedies."
           }
         ]
       }
