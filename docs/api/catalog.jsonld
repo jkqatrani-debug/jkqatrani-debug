@@ -16,8 +16,8 @@
     {
       "@id": "https://jkqatrani-debug.github.io/jkqatrani-debug/api/catalog.jsonld#citations",
       "@type": "dcat:Dataset",
-      "dct:title": "Selected external citation evidence, v1.2",
-      "dct:description": "Seven selected citing works: six reference-list records and one in-text record. CR-007 rechecked directly at ARVAK on 13 December 2026; earlier records retain prior verification statuses. Not a complete citation count, endorsement or proof of adoption.",
+      "dct:title": "Selected external citation evidence, v1.3",
+      "dct:description": "Thirteen selected citing works: eight records verified through references and five through in-text or footnote citations. Six entries were verified on 13 December 2026 using full text or publisher reference metadata deposited with Crossref. The register covers selected evidence of scholarly and policy reception.",
       "dct:issued": {
         "@value": "2026-12-13",
         "@type": "xsd:date"
@@ -28,10 +28,10 @@
       },
       "dcat:distribution": [
         {
-          "@id": "https://jkqatrani-debug.github.io/jkqatrani-debug/downloads/citation-registry-v1.2.json#distribution"
+          "@id": "https://jkqatrani-debug.github.io/jkqatrani-debug/downloads/citation-registry-v1.3.json#distribution"
         },
         {
-          "@id": "https://jkqatrani-debug.github.io/jkqatrani-debug/downloads/citation-registry-v1.2.csv#distribution"
+          "@id": "https://jkqatrani-debug.github.io/jkqatrani-debug/downloads/citation-registry-v1.3.csv#distribution"
         }
       ]
     },
@@ -90,6 +90,26 @@
       "@type": "dcat:Distribution",
       "dcat:downloadURL": {
         "@id": "https://jkqatrani-debug.github.io/jkqatrani-debug/downloads/citation-registry-v1.2.csv"
+      },
+      "dcat:mediaType": {
+        "@id": "https://www.iana.org/assignments/media-types/text/csv"
+      }
+    },
+    {
+      "@id": "https://jkqatrani-debug.github.io/jkqatrani-debug/downloads/citation-registry-v1.3.json#distribution",
+      "@type": "dcat:Distribution",
+      "dcat:downloadURL": {
+        "@id": "https://jkqatrani-debug.github.io/jkqatrani-debug/downloads/citation-registry-v1.3.json"
+      },
+      "dcat:mediaType": {
+        "@id": "https://www.iana.org/assignments/media-types/application/json"
+      }
+    },
+    {
+      "@id": "https://jkqatrani-debug.github.io/jkqatrani-debug/downloads/citation-registry-v1.3.csv#distribution",
+      "@type": "dcat:Distribution",
+      "dcat:downloadURL": {
+        "@id": "https://jkqatrani-debug.github.io/jkqatrani-debug/downloads/citation-registry-v1.3.csv"
       },
       "dcat:mediaType": {
         "@id": "https://www.iana.org/assignments/media-types/text/csv"

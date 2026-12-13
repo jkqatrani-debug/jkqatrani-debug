@@ -119,6 +119,41 @@
         }
       ],
       "dct:description": "Read-only Zenodo byte comparison on 2026-12-13T09:26:39Z"
+    },
+    {
+      "@id": "https://jkqatrani-debug.github.io/jkqatrani-debug/downloads/citation-registry-v1.3.json",
+      "@type": "prov:Entity",
+      "prov:wasRevisionOf": {
+        "@id": "https://jkqatrani-debug.github.io/jkqatrani-debug/downloads/citation-registry-v1.2.json"
+      },
+      "prov:wasDerivedFrom": [
+        {
+          "@id": "https://www.frontiersin.org/journals/education/articles/10.3389/feduc.2026.1922260/full"
+        },
+        {
+          "@id": "https://ejournal.uinfasbengkulu.ac.id/index.php/QIYAS/article/download/12529/6766#page=12"
+        },
+        {
+          "@id": "https://er.chdtu.edu.ua/bitstream/ChSTU/10315/1/4.pdf"
+        },
+        {
+          "@id": "https://pssperspectives.com/index.php/06/article/download/295/304/987#page=2"
+        },
+        {
+          "@id": "https://api.crossref.org/works/10.1080/14678802.2026.2730274"
+        },
+        {
+          "@id": "https://api.crossref.org/works/10.4018/979-8-3373-5530-6.ch003"
+        }
+      ],
+      "dct:description": "CR-008 through CR-013 verified in publisher or institutional full text and Crossref reference metadata. Seven earlier records retained."
+    },
+    {
+      "@id": "https://jkqatrani-debug.github.io/jkqatrani-debug/downloads/citation-registry-v1.3.csv",
+      "@type": "prov:Entity",
+      "prov:wasDerivedFrom": {
+        "@id": "https://jkqatrani-debug.github.io/jkqatrani-debug/downloads/citation-registry-v1.3.json"
+      }
     }
   ]
 }

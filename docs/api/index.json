@@ -11,8 +11,8 @@
     {
       "id": "selected-citations",
       "title": "Selected external citation registry",
-      "version": "1.2",
-      "records": 7,
+      "version": "1.3",
+      "records": 13,
       "formats": [
         {
           "media_type": "application/json",
@@ -47,16 +47,26 @@
         {
           "media_type": "application/json",
           "path": "downloads/citation-registry-v1.2.json",
-          "role": "versioned snapshot"
+          "role": "previous snapshot"
         },
         {
           "media_type": "text/csv",
           "path": "downloads/citation-registry-v1.2.csv",
+          "role": "previous snapshot"
+        },
+        {
+          "media_type": "application/json",
+          "path": "downloads/citation-registry-v1.3.json",
+          "role": "versioned snapshot"
+        },
+        {
+          "media_type": "text/csv",
+          "path": "downloads/citation-registry-v1.3.csv",
           "role": "versioned snapshot"
         }
       ],
       "rights": "No additional reuse license is asserted by this catalogue. Check applicable rights and source terms.",
-      "limitations": "Seven selected citing works: six reference-list records and one in-text record. CR-007 rechecked directly at ARVAK on 13 December 2026; earlier records retain prior verification statuses. Not a complete citation count, endorsement or proof of adoption."
+      "limitations": "Thirteen selected citing works: eight records verified through references and five through in-text or footnote citations. Six entries were verified on 13 December 2026 using full text or publisher reference metadata deposited with Crossref. The register covers selected evidence of scholarly and policy reception."
     }
   ]
 }

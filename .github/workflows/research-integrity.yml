@@ -176,6 +176,7 @@ jobs:
           try:
               manifest = get(base+"downloads/SHA256SUMS").decode().splitlines()
               expected_names = {"citation-registry-v1.0.json","citation-registry-v1.0.csv","citation-registry-v1.1.json","citation-registry-v1.1.csv","citation-registry-v1.2.json","citation-registry-v1.2.csv","dacb-assessment-v1.0.0.html","algorithmic-colonialism-diagnostic-v1.0.0.html","3gir-mecr-toolkit-v1.0.0.html"}
+              expected_names.update("citation-registry-v"+version+suffix for suffix in (".json", ".csv"))
               assert len(manifest) == len(expected_names) and {line.split()[1] for line in manifest} == expected_names, "Unexpected manifest entries"
               for line in manifest:
                   digest, filename = line.split()
