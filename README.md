@@ -36,7 +36,7 @@ Independent researcher and founder of the **Third Generation in International Re
 
 - [Citation metadata (CFF)](CITATION.cff): cite the repository; cite specific works and versions separately.
 - [Selected external citation registry](docs/citation-registry.html): selected scholarly and policy reception, with evidence-status distinctions.
-- [Static data catalogue](docs/api/index.json) and [versioned citation data v1.1](docs/downloads/citation-registry-v1.1.json) ([previous v1.0](docs/downloads/citation-registry-v1.0.json)).
+- [Static data catalogue](docs/api/index.json) and [versioned citation data v1.2](docs/downloads/citation-registry-v1.2.json) ([v1.1](docs/downloads/citation-registry-v1.1.json)) ([previous v1.0](docs/downloads/citation-registry-v1.0.json)).
 - [Machine-readable DCAT catalogue](docs/api/catalog.jsonld), [PROV provenance](docs/api/provenance.jsonld), and [SHA-256 manifest](docs/downloads/SHA256SUMS).
 - **Repository file integrity (13 December 2026):** all five files in the original SHA-256 manifest were independently recalculated from the GitHub file bytes at the pre-audit commit [`716e3f6`](https://github.com/jkqatrani-debug/jkqatrani-debug/commit/716e3f6bdc3b346a8b1ca6238b8b08a36ad89e01) and matched. To reproduce on a checkout of that commit, run `cd docs/downloads && sha256sum -c SHA256SUMS`. This checks local file integrity, not identity with Zenodo deposits or scientific validation. The current manifest also includes both v1.1 citation-registry files.
 - [Zenodo byte-equivalence audit](docs/downloads/zenodo-byte-verification-2026-12-13.json): all three deposited v1.0.0 HTML tools matched repository revision 2fa8c9d on 13 December 2026 at 09:26 UTC. [Verification log](https://github.com/jkqatrani-debug/jkqatrani-debug/actions/runs/49092633741). This is not scientific validation.
@@ -51,3 +51,5 @@ Public access does not by itself grant an open reuse license. Consult the applic
 
 - [Public corrections and version log](docs/corrections.html).
 - Archived main revision: [`swh:1:rev:acaec8035b511efda6bc1c9d73d46b3208fffffb`](https://archive.softwareheritage.org/swh:1:rev:acaec8035b511efda6bc1c9d73d46b3208fffffb/), matching [GitHub commit](https://github.com/jkqatrani-debug/jkqatrani-debug/commit/acaec8035b511efda6bc1c9d73d46b3208fffffb) at 08:58:20 UTC; archive branch target and deployed-file integrity verified in the [09:20 UTC run](https://github.com/jkqatrani-debug/jkqatrani-debug/actions/runs/49092036094). Later edits are excluded.
+
+- [International reception directory](docs/external-reception.html): supplementary evidence categories, with deduplication and source-verification limitations. Registry v1.2 includes the ARVAK reference; previous versions retained.

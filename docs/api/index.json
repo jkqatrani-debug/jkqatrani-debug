@@ -11,8 +11,8 @@
     {
       "id": "selected-citations",
       "title": "Selected external citation registry",
-      "version": "1.1",
-      "records": 6,
+      "version": "1.2",
+      "records": 7,
       "formats": [
         {
           "media_type": "application/json",
@@ -22,12 +22,12 @@
         {
           "media_type": "application/json",
           "path": "downloads/citation-registry-v1.1.json",
-          "role": "versioned snapshot"
+          "role": "previous snapshot"
         },
         {
           "media_type": "text/csv",
           "path": "downloads/citation-registry-v1.1.csv",
-          "role": "versioned snapshot"
+          "role": "previous snapshot"
         },
         {
           "media_type": "text/html",
@@ -43,10 +43,20 @@
           "media_type": "text/csv",
           "path": "downloads/citation-registry-v1.0.csv",
           "role": "previous snapshot"
+        },
+        {
+          "media_type": "application/json",
+          "path": "downloads/citation-registry-v1.2.json",
+          "role": "versioned snapshot"
+        },
+        {
+          "media_type": "text/csv",
+          "path": "downloads/citation-registry-v1.2.csv",
+          "role": "versioned snapshot"
         }
       ],
       "rights": "No additional reuse license is asserted by this catalogue. Check applicable rights and source terms.",
-      "limitations": "Selected evidence only. Not a complete citation count. Five reference-list records and one in-text record; only CR-002 was newly checked for this update."
+      "limitations": "Seven selected citing works: six reference-list records and one in-text record. CR-007 rechecked directly at ARVAK on 13 December 2026; earlier records retain prior verification statuses. Not a complete citation count, endorsement or proof of adoption."
     }
   ]
 }

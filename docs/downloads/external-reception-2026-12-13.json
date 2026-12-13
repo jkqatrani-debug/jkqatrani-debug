@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0",
   "checked": "2026-12-13",
-  "scope": "Supplementary external reception, publication, indexing and media evidence pending reconciliation with the main citation registry. Do not sum categories as independent citations. No claim of endorsement, policy adoption, or completed conference presentation.",
+  "scope": "Supplementary external reception, publication, indexing and media evidence. ER-001 is also CR-007 in the main registry v1.2; ER-006 corroborates CR-001. Do not sum categories or duplicate records. Other than ER-001 and the Yale source for ER-002, evidence statuses are inherited, not newly verified in this update.",
   "records": [
     {
       "id": "ER-001",
@@ -16,7 +16,9 @@
       "cited_doi": "10.2139/ssrn.5314265",
       "source": "https://arvak.am/ru/экзистенциальные-вызовы-для-армении/",
       "locator": "Reference 20, matching name and DOI; author affiliation in footnote 1.",
-      "status": "reference_verified"
+      "status": "reference_verified",
+      "related_citation_id": "CR-007",
+      "limitation": "Also included in main registry v1.2; do not count twice. Direct source rechecked 13 December 2026."
     },
     {
       "id": "ER-002",
@@ -34,7 +36,8 @@
         "https://www.auloteca.com.br/wp-content/uploads/2025/10/25-08-CAL-Sch-Corner-August-Edition.pdf"
       ],
       "locator": "Entry 17; PDF pp. 2 and 10 visually checked. One listing across two copies; not a journal article published in Yale JREG.",
-      "status": "listing_verified"
+      "status": "listing_verified",
+      "limitation": "Yale blog listing directly rechecked on 13 December 2026; one editorial listing across copies, not peer-reviewed publication or a new citation."
     },
     {
       "id": "ER-003",

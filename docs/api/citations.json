@@ -96,7 +96,22 @@
       "evidence_locator": "Page 299, reference 16; Qatrani S.; cited access date 2025-08-01",
       "source": "https://fps-visnyk.lnu.lviv.ua/archive/62_2025/36.pdf#page=7",
       "checked": "2026-12-13"
+    },
+    {
+      "id": "CR-007",
+      "title": "Existential challenges for Armenia as a small state amid Great power competition",
+      "authors": "Norayr A. Dunamalyan",
+      "venue": "ARVAK Armenian Analytical Center",
+      "published": "2025-11-19",
+      "country": "Armenia",
+      "kind": "policy analysis",
+      "citing_id": "https://arvak.am/ru/экзистенциальные-вызовы-для-армении/",
+      "cited_id": "10.2139/ssrn.5314265",
+      "evidence_status": "reference_verified",
+      "evidence_locator": "Reference 20: matching author and cited DOI; author affiliation in footnote 1, Russian-Armenian University. Russian-language article, Armenian publisher.",
+      "source": "https://arvak.am/ru/экзистенциальные-вызовы-для-армении/",
+      "checked": "2026-12-13"
     }
   ],
-  "dataset_version": "1.1"
+  "dataset_version": "1.2"
 }

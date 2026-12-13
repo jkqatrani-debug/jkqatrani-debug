@@ -45,6 +45,12 @@
         },
         {
           "@id": "docs/downloads/citation-registry-v1.1.csv"
+        },
+        {
+          "@id": "docs/downloads/citation-registry-v1.2.json"
+        },
+        {
+          "@id": "docs/downloads/citation-registry-v1.2.csv"
         }
       ]
     },
@@ -100,6 +106,18 @@
       "@id": "docs/downloads/citation-registry-v1.1.csv",
       "@type": "File",
       "name": "Citation evidence snapshot v1.1 (CSV)",
+      "encodingFormat": "text/csv"
+    },
+    {
+      "@id": "docs/downloads/citation-registry-v1.2.json",
+      "@type": "File",
+      "name": "Selected citation registry v1.2",
+      "encodingFormat": "application/json"
+    },
+    {
+      "@id": "docs/downloads/citation-registry-v1.2.csv",
+      "@type": "File",
+      "name": "Selected citation registry v1.2",
       "encodingFormat": "text/csv"
     }
   ]

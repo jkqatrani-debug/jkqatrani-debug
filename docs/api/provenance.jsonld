@@ -74,6 +74,24 @@
       "prov:wasDerivedFrom": {
         "@id": "https://github.com/jkqatrani-debug/jkqatrani-debug/commit/acaec8035b511efda6bc1c9d73d46b3208fffffb"
       }
+    },
+    {
+      "@id": "https://jkqatrani-debug.github.io/jkqatrani-debug/downloads/citation-registry-v1.2.json",
+      "@type": "prov:Entity",
+      "prov:wasRevisionOf": {
+        "@id": "https://jkqatrani-debug.github.io/jkqatrani-debug/downloads/citation-registry-v1.1.json"
+      },
+      "prov:wasDerivedFrom": {
+        "@id": "https://arvak.am/ru/экзистенциальные-вызовы-для-армении/"
+      },
+      "dct:description": "CR-007 independently rechecked at ARVAK; prior six records retained."
+    },
+    {
+      "@id": "https://jkqatrani-debug.github.io/jkqatrani-debug/downloads/citation-registry-v1.2.csv",
+      "@type": "prov:Entity",
+      "prov:wasDerivedFrom": {
+        "@id": "https://jkqatrani-debug.github.io/jkqatrani-debug/downloads/citation-registry-v1.2.json"
+      }
     }
   ]
 }
