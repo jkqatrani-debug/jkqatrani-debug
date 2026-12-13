@@ -1,0 +1,283 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://jkqatrani-debug.github.io/jkqatrani-debug/api/3gir-accountability-v0.1.schema.json",
+  "title": "3GIR candidate accountability evidence record v0.1",
+  "description": "Reporting structure only; no automated validity, legal conformity, or scoring claim.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "spec_version",
+    "case_id",
+    "material_type",
+    "arrangement",
+    "function",
+    "observation_window",
+    "affected_group",
+    "fields"
+  ],
+  "properties": {
+    "spec_version": {
+      "const": "0.1"
+    },
+    "case_id": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,79}$"
+    },
+    "material_type": {
+      "enum": [
+        "synthetic",
+        "documentary"
+      ]
+    },
+    "arrangement": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 4000
+    },
+    "function": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 4000
+    },
+    "observation_window": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 4000
+    },
+    "affected_group": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 4000
+    },
+    "fields": {
+      "type": "object",
+      "required": [
+        "A01",
+        "A02",
+        "A03",
+        "A04",
+        "A05",
+        "A06",
+        "A07",
+        "A08"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "A01": {
+          "$ref": "#/$defs/field"
+        },
+        "A02": {
+          "$ref": "#/$defs/field"
+        },
+        "A03": {
+          "$ref": "#/$defs/field"
+        },
+        "A04": {
+          "$ref": "#/$defs/field"
+        },
+        "A05": {
+          "$ref": "#/$defs/field"
+        },
+        "A06": {
+          "$ref": "#/$defs/field"
+        },
+        "A07": {
+          "$ref": "#/$defs/field"
+        },
+        "A08": {
+          "$ref": "#/$defs/field"
+        }
+      }
+    }
+  },
+  "$defs": {
+    "evidence": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "evidence_id",
+        "source_reference",
+        "locator",
+        "document_date",
+        "actor",
+        "observation_window",
+        "applicable_group",
+        "direction",
+        "observation"
+      ],
+      "properties": {
+        "evidence_id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,79}$"
+        },
+        "source_reference": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 4000
+        },
+        "locator": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 4000
+        },
+        "document_date": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 4000
+        },
+        "actor": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 4000
+        },
+        "observation_window": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 4000
+        },
+        "applicable_group": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 4000
+        },
+        "direction": {
+          "enum": [
+            "support",
+            "contradict",
+            "context"
+          ]
+        },
+        "observation": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 4000
+        }
+      }
+    },
+    "field": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "state",
+        "claim",
+        "rationale",
+        "evidence",
+        "rival_explanation"
+      ],
+      "properties": {
+        "state": {
+          "enum": [
+            "supported",
+            "contradicted",
+            "mixed",
+            "insufficient",
+            "not_applicable"
+          ]
+        },
+        "claim": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 4000
+        },
+        "rationale": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 4000
+        },
+        "evidence": {
+          "type": "array",
+          "maxItems": 100,
+          "items": {
+            "$ref": "#/$defs/evidence"
+          }
+        },
+        "rival_explanation": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 4000
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "state": {
+                "const": "supported"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "evidence": {
+                "contains": {
+                  "properties": {
+                    "direction": {
+                      "const": "support"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "state": {
+                "const": "contradicted"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "evidence": {
+                "contains": {
+                  "properties": {
+                    "direction": {
+                      "const": "contradict"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "state": {
+                "const": "mixed"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "evidence": {
+                "allOf": [
+                  {
+                    "contains": {
+                      "properties": {
+                        "direction": {
+                          "const": "support"
+                        }
+                      }
+                    }
+                  },
+                  {
+                    "contains": {
+                      "properties": {
+                        "direction": {
+                          "const": "contradict"
+                        }
+                      }
+                    }
+                  }
+                ]
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}
