@@ -1,0 +1,33 @@
+{
+  "schema_version": "1.0",
+  "date": "2026-12-13",
+  "scope": "Prospective source-screening candidates only. Not part of QORD v0.1, not independent evaluation, not coded cases. Policy comparators and operating arrangements must be analysed separately.",
+  "records": [
+    {
+      "candidate_id": "QORD-CAND-CA01",
+      "jurisdiction": "Canada",
+      "entry_type": "Operating arrangement candidate",
+      "name": "IRCC visitor record eligibility automation",
+      "source_url": "https://www.canada.ca/en/immigration-refugees-citizenship/corporate/transparency/digital-transparency-advanced-data-analytics/processing-applications.html",
+      "source_date": "2024-11-18",
+      "source_locator": "Making routine processing decisions, visitor record example, steps 1–4",
+      "observation": "IRCC describes automation of eligibility approval for routine visitor record applications, followed by officer review for admissibility and final decision, with power to overturn automated eligibility.",
+      "limitation": "Agency description, not independent evidence of correction frequency, applicant recourse, or equitable outcomes. Other IRCC workflows may differ.",
+      "next_check": "Identify the tool-specific published impact assessment and verify applicant recourse and observed corrections before coding.",
+      "status": "candidate_uncoded"
+    },
+    {
+      "candidate_id": "QORD-CAND-NZ01",
+      "jurisdiction": "New Zealand",
+      "entry_type": "Policy comparator",
+      "name": "Algorithm Charter for Aotearoa New Zealand",
+      "source_url": "https://data.govt.nz/toolkit/data-ethics/government-algorithm-transparency-and-accountability/algorithm-charter",
+      "source_date": "2020-07",
+      "source_locator": "Application and commitment; Algorithm Charter Commitments, Human oversight; Review",
+      "observation": "The charter commits signatory agencies to risk-guided oversight, a contact point and a route to challenge algorithm-informed decisions. The official page describes an independent charter review completed in December 2021.",
+      "limitation": "Commitments and charter-level review do not establish tool-level compliance, effective remedies or independent evaluation of a specific system.",
+      "next_check": "Select a bounded signatory-agency system, retrieve its assessment and outcome evidence, and separately inspect the charter review.",
+      "status": "candidate_uncoded"
+    }
+  ]
+}
