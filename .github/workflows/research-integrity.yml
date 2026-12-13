@@ -89,7 +89,7 @@ jobs:
               expected_evidence = {p: get(raw+p) for p in evidence_paths}
               project_paths = {"toolkit.html","observatory.html","qord.html","qrp.html","qpb.html","qirn.html","qrc.html","qkg.html","citation-registry.html"}
               expected_projects = {p: get(raw+p) for p in sorted(project_paths)}
-              qord_paths = ["downloads/qord-cases-v0.1.json", "downloads/qord-cases-v0.1.csv", "downloads/qord-source-rechecks-2026-12-13.json"]
+              qord_paths = ["downloads/qord-cases-v0.1.json", "downloads/qord-cases-v0.1.csv", "downloads/qord-source-rechecks-2026-12-13.json", "downloads/qord-international-candidates-2026-12-13.json"]
               expected_qord = {p: get(raw+p) for p in qord_paths}
               expected_deployment = {"api/citations.json": expected_registry, "downloads/SHA256SUMS": expected_manifest, "sitemap.xml": expected_sitemap, "index.html": expected_home, "research-hub.html": expected_hub, **expected_evidence, **expected_projects, **expected_qord}
               for attempt in range(12):
@@ -180,6 +180,21 @@ jobs:
                   assert qord_ids[item["case_id"]]["classification"] == item["classification_unchanged"], "QORD classification mismatch"
                   assert item["source_url"] in qord_page.links, "QORD recheck source missing from page"
               print("QORD frozen exports, page anchors and recheck supplement verified:", len(qord_rows), len(qord_rechecks))
+              candidate_register = json.loads(expected_qord[qord_paths[3]])
+              candidates = candidate_register["records"]
+              candidate_ids = [x["candidate_id"] for x in candidates]
+              assert len(candidate_ids) == len(set(candidate_ids)), "Duplicate QORD candidate IDs"
+              assert {"QORD-CAND-CA01","QORD-CAND-NZ01","QORD-CAND-FR01","QORD-CAND-SG01"}.issubset(candidate_ids), "Existing candidate missing"
+              assert set(candidate_ids).isdisjoint(qord_ids), "Candidate overlaps frozen case identifiers"
+              assert {k for k in qord_page.ids if k.startswith("QORD-CAND-")} == set(candidate_ids), "QORD candidate page anchors mismatch"
+              assert qord_paths[3] in qord_page.links and "international-candidates" in qord_page.ids, "QORD candidate navigation missing"
+              for item in candidates:
+                  assert re.fullmatch(r"QORD-CAND-[A-Z]{2}[0-9]{2}", item["candidate_id"]), "Invalid candidate ID"
+                  assert item["status"] == "candidate_uncoded", "Candidate status requires explicit promotion review"
+                  assert all(isinstance(item.get(key), str) and item[key].strip() for key in ("jurisdiction","entry_type","name","source_url","source_locator","observation","limitation","next_check")), "Incomplete candidate"
+                  assert item["source_url"].startswith("https://"), "Candidate source must be HTTPS"
+                  assert item["source_url"] in qord_page.links or any(x["url"] in qord_page.links for x in item.get("verification",{}).get("sources",[])), "No recorded candidate source linked from page"
+              print("QORD international candidate register and page verified:", len(candidates))
               supplemental = json.loads(expected_evidence[evidence_paths[2]])["records"]
               countries = {x["country"] for x in rows if x.get("country")}
               for record in supplemental:
