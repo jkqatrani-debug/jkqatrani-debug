@@ -8,6 +8,7 @@ on:
       - 'docs/api/**'
       - 'docs/downloads/citation-registry*'
       - 'docs/downloads/external-reception*'
+      - 'docs/downloads/qord-*'
       - 'docs/downloads/SHA256SUMS'
       - 'docs/downloads/3gir-accountability-examples-v0.1.json'
       - 'scripts/verify-accountability-examples.mjs'
@@ -88,7 +89,9 @@ jobs:
               expected_evidence = {p: get(raw+p) for p in evidence_paths}
               project_paths = {"toolkit.html","observatory.html","qord.html","qrp.html","qpb.html","qirn.html","qrc.html","qkg.html","citation-registry.html"}
               expected_projects = {p: get(raw+p) for p in sorted(project_paths)}
-              expected_deployment = {"api/citations.json": expected_registry, "downloads/SHA256SUMS": expected_manifest, "sitemap.xml": expected_sitemap, "index.html": expected_home, "research-hub.html": expected_hub, **expected_evidence, **expected_projects}
+              qord_paths = ["downloads/qord-cases-v0.1.json", "downloads/qord-cases-v0.1.csv", "downloads/qord-source-rechecks-2026-12-13.json"]
+              expected_qord = {p: get(raw+p) for p in qord_paths}
+              expected_deployment = {"api/citations.json": expected_registry, "downloads/SHA256SUMS": expected_manifest, "sitemap.xml": expected_sitemap, "index.html": expected_home, "research-hub.html": expected_hub, **expected_evidence, **expected_projects, **expected_qord}
               for attempt in range(12):
                   try:
                       mismatches = []
@@ -158,6 +161,25 @@ jobs:
                       if "country-flag" in a.get("class","").split():
                           assert a.get("aria-hidden") == "true"
                           self.flag_count += 1
+              qord_rows = json.loads(expected_qord[qord_paths[0]])
+              qord_csv = list(csv.DictReader(io.StringIO(expected_qord[qord_paths[1]].decode("utf-8-sig"))))
+              assert qord_rows == qord_csv, "QORD CSV/JSON mismatch"
+              qord_ids = {x["case_id"]: x for x in qord_rows}
+              assert len(qord_rows) == len(qord_ids) == 8, "Frozen QORD case count or uniqueness mismatch"
+              assert all(len(x) == 17 for x in qord_rows), "Frozen QORD field count mismatch"
+              qord_page = EvidenceParser()
+              qord_page.feed(expected_projects["qord.html"].decode("utf-8"))
+              assert {k for k in qord_page.ids if re.fullmatch(r"P[0-9]+", k)} == set(qord_ids), "QORD page case anchors mismatch"
+              qord_addendum = json.loads(expected_qord[qord_paths[2]])
+              assert qord_addendum["parent_dataset"] == "qord-cases-v0.1.json"
+              assert qord_paths[2] in qord_page.links, "QORD supplement link missing"
+              assert "source-recheck-20261213" in qord_page.ids, "QORD addendum anchor missing"
+              qord_rechecks = qord_addendum["records"]
+              assert len(qord_rechecks) == 2 and {x["case_id"] for x in qord_rechecks} == {"P02", "P04"}, "QORD recheck identity mismatch"
+              for item in qord_rechecks:
+                  assert qord_ids[item["case_id"]]["classification"] == item["classification_unchanged"], "QORD classification mismatch"
+                  assert item["source_url"] in qord_page.links, "QORD recheck source missing from page"
+              print("QORD frozen exports, page anchors and recheck supplement verified:", len(qord_rows), len(qord_rechecks))
               supplemental = json.loads(expected_evidence[evidence_paths[2]])["records"]
               countries = {x["country"] for x in rows if x.get("country")}
               for record in supplemental:
