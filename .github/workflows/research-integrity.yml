@@ -11,6 +11,7 @@ on:
       - 'docs/downloads/SHA256SUMS'
       - 'docs/downloads/3gir-accountability-examples-v0.1.json'
       - 'scripts/verify-accountability-examples.mjs'
+      - 'scripts/reviewer-agreement.mjs'
       - 'docs/downloads/*v1.0.0.html'
       - 'docs/sitemap.xml'
       - 'docs/*.html'
@@ -32,6 +33,35 @@ jobs:
           curl --fail --silent --show-error --retry 3 --max-time 30 "$raw/docs/downloads/3gir-accountability-examples-v0.1.json" -o "$work/docs/downloads/3gir-accountability-examples-v0.1.json"
           node --version
           node "$work/scripts/verify-accountability-examples.mjs"
+  reviewer-agreement-check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Verify synthetic agreement calculations and blank review template
+        shell: bash
+        run: |
+          set -euo pipefail
+          work=$(mktemp -d)
+          trap 'rm -rf "$work"' EXIT
+          raw="https://raw.githubusercontent.com/${GITHUB_REPOSITORY}/${GITHUB_SHA}"
+          curl --fail --silent --show-error --retry 3 --max-time 30 "$raw/scripts/reviewer-agreement.mjs" -o "$work/reviewer-agreement.mjs"
+          node "$work/reviewer-agreement.mjs" --self-test > "$work/test.json"
+          node "$work/reviewer-agreement.mjs" --template > "$work/template.json"
+          python3 - "$work" <<'PY'
+          import json, pathlib, sys
+          root = pathlib.Path(sys.argv[1])
+          results = json.loads((root / "test.json").read_text())
+          rows = json.loads((root / "template.json").read_text())
+          assert results["synthetic_self_tests"] >= 8
+          assert len(results["passed"]) == results["synthetic_self_tests"]
+          assert len(set(results["passed"])) == len(results["passed"])
+          assert len(rows) == 40
+          expected = {(f"S0{i}", f"A0{j}") for i in range(1,6) for j in range(1,9)}
+          assert {(r["case_id"],r["field_id"]) for r in rows} == expected
+          assert all(r["state"] is None and r["evidence_ids"] == [] and r["rationale"] == "" and r["prior_exposure"] is None for r in rows)
+          print("Synthetic agreement self-tests:", results["passed"])
+          print("Blank template: all 40 planned case-field pairs, no prefilled ratings.")
+          PY
   public-checks:
     runs-on: ubuntu-latest
     timeout-minutes: 8
