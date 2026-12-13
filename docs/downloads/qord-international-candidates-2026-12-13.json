@@ -59,6 +59,52 @@
           }
         ]
       }
+    },
+    {
+      "candidate_id": "QORD-CAND-FR01",
+      "jurisdiction": "France",
+      "entry_type": "Legal comparator",
+      "name": "Administrative algorithmic decision disclosure",
+      "source_url": "https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000033205535/2026-09-17",
+      "source_date": "2026-09-17",
+      "source_locator": "CRPA Article L311-3-1; effective since 9 October 2016",
+      "observation": "Subject to statutory exceptions, individual decisions based on algorithmic processing must notify the affected person; rules and principal implementation characteristics must be communicated upon request. Article R311-3-1-2 specifies information about the contribution, data sources, parameters and operations.",
+      "limitation": "Disclosure rights are not evidence of actual accessibility, successful correction, or compliance by a bounded system.",
+      "next_check": "Select a specific administrative decision workflow and obtain evidence of disclosure requests, challenges and implemented remedies.",
+      "status": "candidate_uncoded",
+      "verification": {
+        "checked": "2026-12-13",
+        "level": "Official statutory text retrieved",
+        "sources": [
+          {
+            "url": "https://www.legifrance.gouv.fr/codes/id/LEGISCTA000031367694",
+            "locator": "Article R311-3-1-2; protected secrets exception"
+          }
+        ]
+      }
+    },
+    {
+      "candidate_id": "QORD-CAND-SG01",
+      "jurisdiction": "Singapore",
+      "entry_type": "Technical framework comparator",
+      "name": "AI Verify Testing Framework",
+      "source_url": "https://aiverifyfoundation.sg/tools/ai-verify-testing-framework/",
+      "source_date": "2025-05-29",
+      "source_locator": "Development timeline; Process Checks Tool; intended users",
+      "observation": "The framework combines governance process checks with complementary technical testing. The May 2025 revision extends coverage to generative AI alongside traditional AI.",
+      "limitation": "Framework availability and self-assessment reports do not establish effective individual remedies, performance of a particular system, or regulatory certification.",
+      "next_check": "Compare explicit process checks against proposed corrective-agency evidence requirements; identify a bounded application and independently inspect its evidence.",
+      "status": "candidate_uncoded",
+      "verification": {
+        "checked": "2026-12-13",
+        "level": "Framework steward web description and FAQ retrieved",
+        "sources": [
+          {
+            "url": "https://aiverifyfoundation.sg/about-aivf/faq/",
+            "locator": "AI Verify Testing Framework and Toolkit, questions 1–2; sandbox certification question"
+          }
+        ]
+      }
     }
   ]
 }
