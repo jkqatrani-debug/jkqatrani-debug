@@ -138,6 +138,11 @@
           "media_type": "application/json",
           "path": "downloads/3gir-accountability-examples-v0.1.json",
           "role": "five positive and three negative synthetic fixtures"
+        },
+        {
+          "media_type": "text/markdown",
+          "path": "downloads/3gir-accountability-research-lab-v0.1.md",
+          "role": "proposed classroom and replication starter guide"
         }
       ],
       "rights": "No additional reuse license is asserted here; check applicable rights before redistribution.",
