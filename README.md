@@ -37,7 +37,8 @@ Independent researcher and founder of the **Third Generation in International Re
 - [Citation metadata (CFF)](CITATION.cff): cite the repository; cite specific works and versions separately.
 - [Selected external citation registry](docs/citation-registry.html): selected scholarly and policy reception, with evidence-status distinctions.
 - [Static data catalogue](docs/api/index.json) and [versioned citation data](docs/downloads/citation-registry-v1.0.json).
-- [Software Heritage save request 2756327](https://archive.softwareheritage.org/api/1/origin/save/2756327/): accepted on 13 December 2026 at 08:58 UTC; archival completion and SWHID were not yet confirmed at the time of this update.
+- [Software Heritage save request 2756327](https://archive.softwareheritage.org/api/1/origin/save/2756327/): completed with full visit on 13 December 2026 at 08:58 UTC; [archived snapshot](https://archive.softwareheritage.org/swh:1:snp:3d2e0d600df657632b42ee208e9837b55a3038c7/) (`swh:1:snp:3d2e0d600df657632b42ee208e9837b55a3038c7`). This identifies the archived snapshot, not subsequent repository updates.
+- [Public integrity check, 13 December 2026](https://github.com/jkqatrani-debug/jkqatrani-debug/actions/runs/49090470822): 19 sitemap URLs reachable, six registry rows consistent, three tool DOIs findable with matching ORCID in DataCite.
 - [IndexNow submission log](https://github.com/jkqatrani-debug/jkqatrani-debug/actions/runs/49089831648): 19 URLs submitted on 13 December 2026, HTTP 202; search indexing is not guaranteed.
 - [Semantic Scholar author profile](https://www.semanticscholar.org/author/Osama-S-Qatrani/2379793042) and [IDEAS/RePEc](https://ideas.repec.org/e/pqa35.html).
 
