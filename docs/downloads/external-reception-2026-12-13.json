@@ -161,6 +161,43 @@
       ],
       "status": "indexed_media_evidence",
       "limitation": "Direct retrieval of Tolerance.ca, My Paper and Arabic Global Voices pages failed in this audit; search-index text supports the reported listings. One original article across copies. Not an independent scholarly citation, endorsement or evidence of government adoption."
+    },
+    {
+      "id": "ER-010",
+      "type": "academic_directory_listing",
+      "country": "Sweden",
+      "title": "Registered Author: Osama S Qatrani",
+      "institution": "EconPapers, hosted by the School of Business at Örebro University",
+      "source": "https://econpapers.repec.org/RAS/pqa35.htm",
+      "locator": "RePEc short-id pqa35; matching ORCID; page updated 2026-08-13.",
+      "status": "indexed_directory_verified",
+      "checked": "2026-12-13",
+      "limitation": "Directory entry from RePEc data, not a Swedish-authored citation or institutional affiliation; no claimed works established by this listing."
+    },
+    {
+      "id": "ER-011",
+      "type": "library_discovery_result",
+      "country": "Greece",
+      "title": "From Plural Palestine to Exclusive Sovereignty: Samaritans, Palestinian Christians, and Jewish Dissent Beyond the Binary",
+      "institution": "University of the Aegean library discovery service",
+      "source": "https://vufind2.lib.aegean.gr/EDS/Search?lookfor=%22Human+Rights+ethics%22&type=SU",
+      "institution_source": "https://www.lib.aegean.gr/en",
+      "locator": "Search engine extract names author Qatrani, Osama S. and points to OpenAIRE.",
+      "status": "search_index_evidence_only",
+      "checked": "2026-12-13",
+      "limitation": "Direct page retrieval failed. Discovery result is not a library acquisition, curriculum adoption, or independent citation."
+    },
+    {
+      "id": "ER-012",
+      "type": "educational_excerpt_listing",
+      "country": null,
+      "title": "العربية في الإعلام ١",
+      "source": "https://world-cultures-education.tunedfly5.chatgpt.site/arabic-media-i/",
+      "locator": "Item 07 includes excerpt from Arabic Global Voices translation of When the lights go out in Libya’s Cyrenaica, with author, translator and source credit.",
+      "related_record": "ER-009",
+      "status": "indexed_text_verified",
+      "checked": "2026-12-13",
+      "limitation": "Site operator, independent authorship and institutional affiliation not established; not evidence of formal teaching adoption or a new original article."
     }
   ]
 }
