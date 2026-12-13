@@ -1,0 +1,70 @@
+name: Research integrity checks
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/research-integrity.yml'
+      - 'docs/api/**'
+      - 'docs/downloads/citation-registry*'
+      - 'docs/sitemap.xml'
+permissions: {}
+jobs:
+  public-checks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - name: Check deployed research records and external identifiers
+        run: |
+          python3 - <<'PY'
+          import urllib.request, json, csv, io, xml.etree.ElementTree as ET
+          base = "https://jkqatrani-debug.github.io/jkqatrani-debug/"
+          errors = []
+          def get(url):
+              req = urllib.request.Request(url, headers={"User-Agent":"Qatrani-research-integrity/1.0","Accept":"*/*"})
+              with urllib.request.urlopen(req, timeout=12) as r:
+                  return r.read()
+          try:
+              d = json.loads(get(base+"api/citations.json"))
+              rows = d["records"]
+              c = list(csv.DictReader(io.StringIO(get(base+"downloads/citation-registry-v1.0.csv").decode())))
+              assert len({x["id"] for x in rows}) == len(rows)
+              assert len({x["citing_id"] for x in rows}) == len(rows)
+              assert c == rows, "CSV and JSON differ"
+              catalogue = json.loads(get(base+"api/index.json"))
+              for dataset in catalogue["datasets"]:
+                  for f in dataset["formats"]:
+                      assert f["path"].startswith(("api/","downloads/")) or f["path"]=="citation-registry.html"
+                      get(base+f["path"])
+              print("Registry and catalogue checks passed:",len(rows))
+              tree = ET.fromstring(get(base+"sitemap.xml"))
+              urls = [x.text for x in tree.findall("{*}url/{*}loc")]
+              assert len(urls)==len(set(urls))
+              for url in urls:
+                  if not url.startswith(base):
+                      errors.append("Unexpected sitemap URL")
+                      continue
+                  try:
+                      get(url)
+                      print("Reachable:",url)
+                  except Exception as e:
+                      errors.append(url+": "+str(e))
+          except Exception as e:
+              errors.append("Site integrity: "+str(e))
+          try:
+              a = json.loads(get("https://archive.softwareheritage.org/api/1/origin/save/2756327/"))
+              print("Archive status:",json.dumps(a))
+          except Exception as e:
+              errors.append("Archive status unavailable: "+str(e))
+          for identifier in ["25136682","25137332","25137584"]:
+              doi="10.5281/zenodo."+identifier
+              try:
+                  record=json.loads(get("https://api.datacite.org/dois/"+doi))["data"]["attributes"]
+                  print("DOI metadata:",doi,json.dumps({"titles":record.get("titles"),"creators":record.get("creators"),"state":record.get("state")}))
+              except Exception as e:
+                  errors.append(doi+": "+str(e))
+          for error in errors:
+              print("CHECK ISSUE:",error)
+          if errors:
+              raise SystemExit(1)
+          PY
