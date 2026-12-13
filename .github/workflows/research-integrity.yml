@@ -10,6 +10,7 @@ on:
       - 'docs/downloads/SHA256SUMS'
       - 'docs/downloads/*v1.0.0.html'
       - 'docs/sitemap.xml'
+      - 'docs/*.html'
 permissions: {}
 jobs:
   public-checks:
@@ -32,18 +33,22 @@ jobs:
               expected_registry = get(raw+"api/citations.json")
               expected_manifest = get(raw+"downloads/SHA256SUMS")
               expected_sitemap = get(raw+"sitemap.xml")
+              expected_home = get(raw+"index.html")
+              expected_hub = get(raw+"research-hub.html")
               for attempt in range(12):
                   try:
                       if (get(base+"api/citations.json") == expected_registry
                           and get(base+"downloads/SHA256SUMS") == expected_manifest
-                          and get(base+"sitemap.xml") == expected_sitemap):
+                          and get(base+"sitemap.xml") == expected_sitemap
+                          and get(base+"index.html") == expected_home
+                          and get(base+"research-hub.html") == expected_hub):
                           break
                   except Exception as e:
                       print("Deployment check:",e)
                   if attempt == 11:
                       raise ValueError("Deployed files do not match the triggering commit")
                   time.sleep(10)
-              print("Deployed registry, manifest and sitemap match commit:",revision)
+              print("Deployed registry, manifest, sitemap, home and hub match commit:",revision)
               d = json.loads(expected_registry)
               rows = d["records"]
               version = d.get("dataset_version", "1.0")
@@ -59,6 +64,29 @@ jobs:
                       assert f["path"].startswith(("api/","downloads/")) or f["path"]=="citation-registry.html"
                       get(base+f["path"])
               print("Registry and catalogue checks passed:",len(rows))
+              from html.parser import HTMLParser
+              class ProjectParser(HTMLParser):
+                  def __init__(self):
+                      super().__init__()
+                      self.ids = set()
+                      self.links = []
+                      self.in_projects = False
+                  def handle_starttag(self, tag, attrs):
+                      a = dict(attrs)
+                      if "id" in a: self.ids.add(a["id"])
+                      if tag == "section" and a.get("id") == "projects": self.in_projects = True
+                      if tag == "a" and self.in_projects: self.links.append(a.get("href",""))
+                  def handle_endtag(self, tag):
+                      if tag == "section": self.in_projects = False
+              hub = ProjectParser()
+              hub.feed(expected_hub.decode("utf-8"))
+              assert "projects" in hub.ids, "Project section missing"
+              assert b'href="research-hub.html#projects"' in expected_home, "Homepage project navigation missing"
+              project_paths = {"toolkit.html","observatory.html","qord.html","qrp.html","qpb.html","qirn.html","qrc.html","qkg.html","citation-registry.html"}
+              assert project_paths.issubset(set(hub.links)), "Project navigation incomplete"
+              for path in sorted(project_paths):
+                  assert get(base+path) == get(raw+path), "Project page differs from triggering revision: "+path
+              print("Project navigation and deployed versions verified:",len(project_paths))
               tree = ET.fromstring(get(base+"sitemap.xml"))
               urls = [x.text for x in tree.findall("{*}url/{*}loc")]
               assert len(urls)==len(set(urls))
