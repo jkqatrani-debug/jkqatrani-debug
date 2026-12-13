@@ -1,0 +1,88 @@
+{
+  "@context": "https://w3id.org/ro/crate/1.1/context",
+  "@graph": [
+    {
+      "@id": "ro-crate-metadata.json",
+      "@type": "CreativeWork",
+      "about": {
+        "@id": "./"
+      },
+      "conformsTo": {
+        "@id": "https://w3id.org/ro/crate/1.1"
+      }
+    },
+    {
+      "@id": "./",
+      "@type": "Dataset",
+      "name": "3GIR selected research tools and evidence files",
+      "description": "Repository-level descriptive crate for selected existing files; not an independently validated dataset, not a new DOI deposit, and not a claim of byte equivalence with external deposits.",
+      "datePublished": "2026-12-13",
+      "license": "No new repository-wide license is granted; consult rights attached to each original resource.",
+      "hasPart": [
+        {
+          "@id": "CITATION.cff"
+        },
+        {
+          "@id": "codemeta.json"
+        },
+        {
+          "@id": "docs/downloads/citation-registry-v1.0.json"
+        },
+        {
+          "@id": "docs/downloads/citation-registry-v1.0.csv"
+        },
+        {
+          "@id": "docs/downloads/dacb-assessment-v1.0.0.html"
+        },
+        {
+          "@id": "docs/downloads/algorithmic-colonialism-diagnostic-v1.0.0.html"
+        },
+        {
+          "@id": "docs/downloads/3gir-mecr-toolkit-v1.0.0.html"
+        }
+      ]
+    },
+    {
+      "@id": "CITATION.cff",
+      "@type": "File",
+      "name": "Citation instructions",
+      "encodingFormat": "text/yaml"
+    },
+    {
+      "@id": "codemeta.json",
+      "@type": "File",
+      "name": "Software metadata",
+      "encodingFormat": "application/json"
+    },
+    {
+      "@id": "docs/downloads/citation-registry-v1.0.json",
+      "@type": "File",
+      "name": "Citation evidence snapshot",
+      "encodingFormat": "application/json"
+    },
+    {
+      "@id": "docs/downloads/citation-registry-v1.0.csv",
+      "@type": "File",
+      "name": "Citation evidence snapshot (CSV)",
+      "encodingFormat": "text/csv"
+    },
+    {
+      "@id": "docs/downloads/dacb-assessment-v1.0.0.html",
+      "@type": "File",
+      "name": "D-A-C-B tool",
+      "encodingFormat": "text/html"
+    },
+    {
+      "@id": "docs/downloads/algorithmic-colonialism-diagnostic-v1.0.0.html",
+      "@type": "File",
+      "name": "Algorithmic colonialism diagnostic",
+      "encodingFormat": "text/html"
+    },
+    {
+      "@id": "docs/downloads/3gir-mecr-toolkit-v1.0.0.html",
+      "@type": "File",
+      "name": "3GIR–MECR toolkit",
+      "encodingFormat": "text/html"
+    }
+  ]
+}
