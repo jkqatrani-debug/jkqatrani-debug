@@ -9,11 +9,29 @@ on:
       - 'docs/downloads/citation-registry*'
       - 'docs/downloads/external-reception*'
       - 'docs/downloads/SHA256SUMS'
+      - 'docs/downloads/3gir-accountability-examples-v0.1.json'
+      - 'scripts/verify-accountability-examples.mjs'
       - 'docs/downloads/*v1.0.0.html'
       - 'docs/sitemap.xml'
       - 'docs/*.html'
 permissions: {}
 jobs:
+  accountability-smoke-test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Run synthetic structural tests at the triggering revision
+        shell: bash
+        run: |
+          set -euo pipefail
+          work=$(mktemp -d)
+          trap 'rm -rf "$work"' EXIT
+          mkdir -p "$work/scripts" "$work/docs/downloads"
+          raw="https://raw.githubusercontent.com/${GITHUB_REPOSITORY}/${GITHUB_SHA}"
+          curl --fail --silent --show-error --retry 3 --max-time 30 "$raw/scripts/verify-accountability-examples.mjs" -o "$work/scripts/verify-accountability-examples.mjs"
+          curl --fail --silent --show-error --retry 3 --max-time 30 "$raw/docs/downloads/3gir-accountability-examples-v0.1.json" -o "$work/docs/downloads/3gir-accountability-examples-v0.1.json"
+          node --version
+          node "$work/scripts/verify-accountability-examples.mjs"
   public-checks:
     runs-on: ubuntu-latest
     timeout-minutes: 8
