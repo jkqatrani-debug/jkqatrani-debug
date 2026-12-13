@@ -1,0 +1,641 @@
+{
+  "spec_version": "0.1",
+  "notice": "All examples are fictional, not empirical evidence, training ratings or scientific validation.",
+  "valid": [
+    {
+      "spec_version": "0.1",
+      "case_id": "S01",
+      "material_type": "synthetic",
+      "arrangement": "Published appeal procedure without observed appeals",
+      "function": "Fictional decision support",
+      "observation_window": "Fictional period T0–T1",
+      "affected_group": "Fictional affected group",
+      "fields": {
+        "A01": {
+          "state": "insufficient",
+          "claim": "The arrangement and actors are bounded.",
+          "rationale": "Not addressed in this synthetic example.",
+          "evidence": [],
+          "rival_explanation": "Not assessed; no inference."
+        },
+        "A02": {
+          "state": "insufficient",
+          "claim": "Material dependency and limited alternatives are evidenced.",
+          "rationale": "Not addressed in this synthetic example.",
+          "evidence": [],
+          "rival_explanation": "Not assessed; no inference."
+        },
+        "A03": {
+          "state": "insufficient",
+          "claim": "Adjustment burdens are asymmetrically allocated.",
+          "rationale": "Not addressed in this synthetic example.",
+          "evidence": [],
+          "rival_explanation": "Not assessed; no inference."
+        },
+        "A04": {
+          "state": "supported",
+          "claim": "A declared route to binding review or override exists.",
+          "rationale": "Declared route is documented in this fictional scenario.",
+          "evidence": [
+            {
+              "evidence_id": "S01-A04-1",
+              "source_reference": "Synthetic scenario S01 (not a real source)",
+              "locator": "Scenario statement 1",
+              "document_date": "Fictional",
+              "actor": "Fictional actor",
+              "observation_window": "Fictional period T0–T1",
+              "applicable_group": "Fictional affected group",
+              "direction": "support",
+              "observation": "Published procedure describes accessible binding review."
+            }
+          ],
+          "rival_explanation": "Not assessed; no inference."
+        },
+        "A05": {
+          "state": "insufficient",
+          "claim": "Exercised corrective authority is evidenced.",
+          "rationale": "No observed challenge: exercised authority is insufficiently evidenced, not contradicted.",
+          "evidence": [],
+          "rival_explanation": "Not assessed; no inference."
+        },
+        "A06": {
+          "state": "insufficient",
+          "claim": "Benefit and burden distribution is evidenced.",
+          "rationale": "Not addressed in this synthetic example.",
+          "evidence": [],
+          "rival_explanation": "Not assessed; no inference."
+        },
+        "A07": {
+          "state": "insufficient",
+          "claim": "Rival explanations and contrary evidence are documented.",
+          "rationale": "Not addressed in this synthetic example.",
+          "evidence": [],
+          "rival_explanation": "Not assessed; no inference."
+        },
+        "A08": {
+          "state": "insufficient",
+          "claim": "A consequential temporal change is evidenced.",
+          "rationale": "Not addressed in this synthetic example.",
+          "evidence": [],
+          "rival_explanation": "Not assessed; no inference."
+        }
+      }
+    },
+    {
+      "spec_version": "0.1",
+      "case_id": "S02",
+      "material_type": "synthetic",
+      "arrangement": "Documented appeal and implemented binding correction",
+      "function": "Fictional decision support",
+      "observation_window": "Fictional period T0–T1",
+      "affected_group": "Fictional affected group",
+      "fields": {
+        "A01": {
+          "state": "insufficient",
+          "claim": "The arrangement and actors are bounded.",
+          "rationale": "Not addressed in this synthetic example.",
+          "evidence": [],
+          "rival_explanation": "Not assessed; no inference."
+        },
+        "A02": {
+          "state": "insufficient",
+          "claim": "Material dependency and limited alternatives are evidenced.",
+          "rationale": "Not addressed in this synthetic example.",
+          "evidence": [],
+          "rival_explanation": "Not assessed; no inference."
+        },
+        "A03": {
+          "state": "insufficient",
+          "claim": "Adjustment burdens are asymmetrically allocated.",
+          "rationale": "Not addressed in this synthetic example.",
+          "evidence": [],
+          "rival_explanation": "Not assessed; no inference."
+        },
+        "A04": {
+          "state": "insufficient",
+          "claim": "A declared route to binding review or override exists.",
+          "rationale": "Not addressed in this synthetic example.",
+          "evidence": [],
+          "rival_explanation": "Not assessed; no inference."
+        },
+        "A05": {
+          "state": "supported",
+          "claim": "Exercised corrective authority is evidenced.",
+          "rationale": "Evidence supports exercise for this fictional decision and period only.",
+          "evidence": [
+            {
+              "evidence_id": "S02-A05-1",
+              "source_reference": "Synthetic scenario S02 (not a real source)",
+              "locator": "Scenario statement 1",
+              "document_date": "Fictional",
+              "actor": "Fictional actor",
+              "observation_window": "Fictional period T0–T1",
+              "applicable_group": "Fictional affected group",
+              "direction": "support",
+              "observation": "Dated review resulted in a binding correction and implementation."
+            }
+          ],
+          "rival_explanation": "Not assessed; no inference."
+        },
+        "A06": {
+          "state": "insufficient",
+          "claim": "Benefit and burden distribution is evidenced.",
+          "rationale": "Not addressed in this synthetic example.",
+          "evidence": [],
+          "rival_explanation": "Not assessed; no inference."
+        },
+        "A07": {
+          "state": "insufficient",
+          "claim": "Rival explanations and contrary evidence are documented.",
+          "rationale": "Not addressed in this synthetic example.",
+          "evidence": [],
+          "rival_explanation": "Not assessed; no inference."
+        },
+        "A08": {
+          "state": "insufficient",
+          "claim": "A consequential temporal change is evidenced.",
+          "rationale": "Not addressed in this synthetic example.",
+          "evidence": [],
+          "rival_explanation": "Not assessed; no inference."
+        }
+      }
+    },
+    {
+      "spec_version": "0.1",
+      "case_id": "S03",
+      "material_type": "synthetic",
+      "arrangement": "Foreign supplier and high switching costs",
+      "function": "Fictional decision support",
+      "observation_window": "Fictional period T0–T1",
+      "affected_group": "Fictional affected group",
+      "fields": {
+        "A01": {
+          "state": "insufficient",
+          "claim": "The arrangement and actors are bounded.",
+          "rationale": "Not addressed in this synthetic example.",
+          "evidence": [],
+          "rival_explanation": "Not assessed; no inference."
+        },
+        "A02": {
+          "state": "supported",
+          "claim": "Material dependency and limited alternatives are evidenced.",
+          "rationale": "Dependency is supported; coloniality is not assessed by this reporting layer.",
+          "evidence": [
+            {
+              "evidence_id": "S03-A02-1",
+              "source_reference": "Synthetic scenario S03 (not a real source)",
+              "locator": "Scenario statement 1",
+              "document_date": "Fictional",
+              "actor": "Fictional actor",
+              "observation_window": "Fictional period T0–T1",
+              "applicable_group": "Fictional affected group",
+              "direction": "support",
+              "observation": "Fictional arrangement has high switching costs and no realistic alternative."
+            }
+          ],
+          "rival_explanation": "Not assessed; no inference."
+        },
+        "A03": {
+          "state": "insufficient",
+          "claim": "Adjustment burdens are asymmetrically allocated.",
+          "rationale": "Not addressed in this synthetic example.",
+          "evidence": [],
+          "rival_explanation": "Not assessed; no inference."
+        },
+        "A04": {
+          "state": "insufficient",
+          "claim": "A declared route to binding review or override exists.",
+          "rationale": "Not addressed in this synthetic example.",
+          "evidence": [],
+          "rival_explanation": "Not assessed; no inference."
+        },
+        "A05": {
+          "state": "insufficient",
+          "claim": "Exercised corrective authority is evidenced.",
+          "rationale": "Not addressed in this synthetic example.",
+          "evidence": [],
+          "rival_explanation": "Not assessed; no inference."
+        },
+        "A06": {
+          "state": "insufficient",
+          "claim": "Benefit and burden distribution is evidenced.",
+          "rationale": "Not addressed in this synthetic example.",
+          "evidence": [],
+          "rival_explanation": "Not assessed; no inference."
+        },
+        "A07": {
+          "state": "insufficient",
+          "claim": "Rival explanations and contrary evidence are documented.",
+          "rationale": "Not addressed in this synthetic example.",
+          "evidence": [],
+          "rival_explanation": "Not assessed; no inference."
+        },
+        "A08": {
+          "state": "insufficient",
+          "claim": "A consequential temporal change is evidenced.",
+          "rationale": "Not addressed in this synthetic example.",
+          "evidence": [],
+          "rival_explanation": "Not assessed; no inference."
+        }
+      }
+    },
+    {
+      "spec_version": "0.1",
+      "case_id": "S04",
+      "material_type": "synthetic",
+      "arrangement": "New interface with unchanged institutional decision rights",
+      "function": "Fictional decision support",
+      "observation_window": "Fictional period T0–T1",
+      "affected_group": "Fictional affected group",
+      "fields": {
+        "A01": {
+          "state": "insufficient",
+          "claim": "The arrangement and actors are bounded.",
+          "rationale": "Not addressed in this synthetic example.",
+          "evidence": [],
+          "rival_explanation": "Not assessed; no inference."
+        },
+        "A02": {
+          "state": "insufficient",
+          "claim": "Material dependency and limited alternatives are evidenced.",
+          "rationale": "Not addressed in this synthetic example.",
+          "evidence": [],
+          "rival_explanation": "Not assessed; no inference."
+        },
+        "A03": {
+          "state": "insufficient",
+          "claim": "Adjustment burdens are asymmetrically allocated.",
+          "rationale": "Not addressed in this synthetic example.",
+          "evidence": [],
+          "rival_explanation": "Not assessed; no inference."
+        },
+        "A04": {
+          "state": "insufficient",
+          "claim": "A declared route to binding review or override exists.",
+          "rationale": "Not addressed in this synthetic example.",
+          "evidence": [],
+          "rival_explanation": "Not assessed; no inference."
+        },
+        "A05": {
+          "state": "insufficient",
+          "claim": "Exercised corrective authority is evidenced.",
+          "rationale": "Not addressed in this synthetic example.",
+          "evidence": [],
+          "rival_explanation": "Not assessed; no inference."
+        },
+        "A06": {
+          "state": "insufficient",
+          "claim": "Benefit and burden distribution is evidenced.",
+          "rationale": "Not addressed in this synthetic example.",
+          "evidence": [],
+          "rival_explanation": "Not assessed; no inference."
+        },
+        "A07": {
+          "state": "insufficient",
+          "claim": "Rival explanations and contrary evidence are documented.",
+          "rationale": "Not addressed in this synthetic example.",
+          "evidence": [],
+          "rival_explanation": "Not assessed; no inference."
+        },
+        "A08": {
+          "state": "contradicted",
+          "claim": "A consequential temporal change is evidenced.",
+          "rationale": "No consequential structural change is supported for this stated claim.",
+          "evidence": [
+            {
+              "evidence_id": "S04-A08-1",
+              "source_reference": "Synthetic scenario S04 (not a real source)",
+              "locator": "Scenario statement 1",
+              "document_date": "Fictional",
+              "actor": "Fictional actor",
+              "observation_window": "Fictional period T0–T1",
+              "applicable_group": "Fictional affected group",
+              "direction": "contradict",
+              "observation": "Comparable before/after fictional records show decision rights unchanged."
+            }
+          ],
+          "rival_explanation": "Not assessed; no inference."
+        }
+      }
+    },
+    {
+      "spec_version": "0.1",
+      "case_id": "S05",
+      "material_type": "synthetic",
+      "arrangement": "Conflicting records about exercised authority",
+      "function": "Fictional decision support",
+      "observation_window": "Fictional period T0–T1",
+      "affected_group": "Fictional affected group",
+      "fields": {
+        "A01": {
+          "state": "insufficient",
+          "claim": "The arrangement and actors are bounded.",
+          "rationale": "Not addressed in this synthetic example.",
+          "evidence": [],
+          "rival_explanation": "Not assessed; no inference."
+        },
+        "A02": {
+          "state": "insufficient",
+          "claim": "Material dependency and limited alternatives are evidenced.",
+          "rationale": "Not addressed in this synthetic example.",
+          "evidence": [],
+          "rival_explanation": "Not assessed; no inference."
+        },
+        "A03": {
+          "state": "insufficient",
+          "claim": "Adjustment burdens are asymmetrically allocated.",
+          "rationale": "Not addressed in this synthetic example.",
+          "evidence": [],
+          "rival_explanation": "Not assessed; no inference."
+        },
+        "A04": {
+          "state": "insufficient",
+          "claim": "A declared route to binding review or override exists.",
+          "rationale": "Not addressed in this synthetic example.",
+          "evidence": [],
+          "rival_explanation": "Not assessed; no inference."
+        },
+        "A05": {
+          "state": "mixed",
+          "claim": "Exercised corrective authority is evidenced.",
+          "rationale": "Reconcile the conflicting implementation records before drawing a conclusion.",
+          "evidence": [
+            {
+              "evidence_id": "S05-A05-1",
+              "source_reference": "Synthetic scenario S05 (not a real source)",
+              "locator": "Scenario statement 1",
+              "document_date": "Fictional",
+              "actor": "Fictional actor",
+              "observation_window": "Fictional period T0–T1",
+              "applicable_group": "Fictional affected group",
+              "direction": "support",
+              "observation": "One fictional record reports an implemented correction."
+            },
+            {
+              "evidence_id": "S05-A05-2",
+              "source_reference": "Synthetic scenario S05 (not a real source)",
+              "locator": "Scenario statement 2",
+              "document_date": "Fictional",
+              "actor": "Fictional actor",
+              "observation_window": "Fictional period T0–T1",
+              "applicable_group": "Fictional affected group",
+              "direction": "contradict",
+              "observation": "Another fictional record disputes implementation for the same decision."
+            }
+          ],
+          "rival_explanation": "Not assessed; no inference."
+        },
+        "A06": {
+          "state": "insufficient",
+          "claim": "Benefit and burden distribution is evidenced.",
+          "rationale": "Not addressed in this synthetic example.",
+          "evidence": [],
+          "rival_explanation": "Not assessed; no inference."
+        },
+        "A07": {
+          "state": "insufficient",
+          "claim": "Rival explanations and contrary evidence are documented.",
+          "rationale": "Not addressed in this synthetic example.",
+          "evidence": [],
+          "rival_explanation": "Not assessed; no inference."
+        },
+        "A08": {
+          "state": "insufficient",
+          "claim": "A consequential temporal change is evidenced.",
+          "rationale": "Not addressed in this synthetic example.",
+          "evidence": [],
+          "rival_explanation": "Not assessed; no inference."
+        }
+      }
+    }
+  ],
+  "invalid": [
+    {
+      "reason": "Mixed state lacks contradictory evidence.",
+      "record": {
+        "spec_version": "0.1",
+        "case_id": "I01",
+        "material_type": "synthetic",
+        "arrangement": "Conflicting records about exercised authority",
+        "function": "Fictional decision support",
+        "observation_window": "Fictional period T0–T1",
+        "affected_group": "Fictional affected group",
+        "fields": {
+          "A01": {
+            "state": "insufficient",
+            "claim": "The arrangement and actors are bounded.",
+            "rationale": "Not addressed in this synthetic example.",
+            "evidence": [],
+            "rival_explanation": "Not assessed; no inference."
+          },
+          "A02": {
+            "state": "insufficient",
+            "claim": "Material dependency and limited alternatives are evidenced.",
+            "rationale": "Not addressed in this synthetic example.",
+            "evidence": [],
+            "rival_explanation": "Not assessed; no inference."
+          },
+          "A03": {
+            "state": "insufficient",
+            "claim": "Adjustment burdens are asymmetrically allocated.",
+            "rationale": "Not addressed in this synthetic example.",
+            "evidence": [],
+            "rival_explanation": "Not assessed; no inference."
+          },
+          "A04": {
+            "state": "insufficient",
+            "claim": "A declared route to binding review or override exists.",
+            "rationale": "Not addressed in this synthetic example.",
+            "evidence": [],
+            "rival_explanation": "Not assessed; no inference."
+          },
+          "A05": {
+            "state": "mixed",
+            "claim": "Exercised corrective authority is evidenced.",
+            "rationale": "Reconcile the conflicting implementation records before drawing a conclusion.",
+            "evidence": [
+              {
+                "evidence_id": "S05-A05-1",
+                "source_reference": "Synthetic scenario S05 (not a real source)",
+                "locator": "Scenario statement 1",
+                "document_date": "Fictional",
+                "actor": "Fictional actor",
+                "observation_window": "Fictional period T0–T1",
+                "applicable_group": "Fictional affected group",
+                "direction": "support",
+                "observation": "One fictional record reports an implemented correction."
+              }
+            ],
+            "rival_explanation": "Not assessed; no inference."
+          },
+          "A06": {
+            "state": "insufficient",
+            "claim": "Benefit and burden distribution is evidenced.",
+            "rationale": "Not addressed in this synthetic example.",
+            "evidence": [],
+            "rival_explanation": "Not assessed; no inference."
+          },
+          "A07": {
+            "state": "insufficient",
+            "claim": "Rival explanations and contrary evidence are documented.",
+            "rationale": "Not addressed in this synthetic example.",
+            "evidence": [],
+            "rival_explanation": "Not assessed; no inference."
+          },
+          "A08": {
+            "state": "insufficient",
+            "claim": "A consequential temporal change is evidenced.",
+            "rationale": "Not addressed in this synthetic example.",
+            "evidence": [],
+            "rival_explanation": "Not assessed; no inference."
+          }
+        }
+      }
+    },
+    {
+      "reason": "Required A08 missing.",
+      "record": {
+        "spec_version": "0.1",
+        "case_id": "I02",
+        "material_type": "synthetic",
+        "arrangement": "Published appeal procedure without observed appeals",
+        "function": "Fictional decision support",
+        "observation_window": "Fictional period T0–T1",
+        "affected_group": "Fictional affected group",
+        "fields": {
+          "A01": {
+            "state": "insufficient",
+            "claim": "The arrangement and actors are bounded.",
+            "rationale": "Not addressed in this synthetic example.",
+            "evidence": [],
+            "rival_explanation": "Not assessed; no inference."
+          },
+          "A02": {
+            "state": "insufficient",
+            "claim": "Material dependency and limited alternatives are evidenced.",
+            "rationale": "Not addressed in this synthetic example.",
+            "evidence": [],
+            "rival_explanation": "Not assessed; no inference."
+          },
+          "A03": {
+            "state": "insufficient",
+            "claim": "Adjustment burdens are asymmetrically allocated.",
+            "rationale": "Not addressed in this synthetic example.",
+            "evidence": [],
+            "rival_explanation": "Not assessed; no inference."
+          },
+          "A04": {
+            "state": "supported",
+            "claim": "A declared route to binding review or override exists.",
+            "rationale": "Declared route is documented in this fictional scenario.",
+            "evidence": [
+              {
+                "evidence_id": "S01-A04-1",
+                "source_reference": "Synthetic scenario S01 (not a real source)",
+                "locator": "Scenario statement 1",
+                "document_date": "Fictional",
+                "actor": "Fictional actor",
+                "observation_window": "Fictional period T0–T1",
+                "applicable_group": "Fictional affected group",
+                "direction": "support",
+                "observation": "Published procedure describes accessible binding review."
+              }
+            ],
+            "rival_explanation": "Not assessed; no inference."
+          },
+          "A05": {
+            "state": "insufficient",
+            "claim": "Exercised corrective authority is evidenced.",
+            "rationale": "No observed challenge: exercised authority is insufficiently evidenced, not contradicted.",
+            "evidence": [],
+            "rival_explanation": "Not assessed; no inference."
+          },
+          "A06": {
+            "state": "insufficient",
+            "claim": "Benefit and burden distribution is evidenced.",
+            "rationale": "Not addressed in this synthetic example.",
+            "evidence": [],
+            "rival_explanation": "Not assessed; no inference."
+          },
+          "A07": {
+            "state": "insufficient",
+            "claim": "Rival explanations and contrary evidence are documented.",
+            "rationale": "Not addressed in this synthetic example.",
+            "evidence": [],
+            "rival_explanation": "Not assessed; no inference."
+          }
+        }
+      }
+    },
+    {
+      "reason": "Supported A05 lacks supporting evidence.",
+      "record": {
+        "spec_version": "0.1",
+        "case_id": "I03",
+        "material_type": "synthetic",
+        "arrangement": "Documented appeal and implemented binding correction",
+        "function": "Fictional decision support",
+        "observation_window": "Fictional period T0–T1",
+        "affected_group": "Fictional affected group",
+        "fields": {
+          "A01": {
+            "state": "insufficient",
+            "claim": "The arrangement and actors are bounded.",
+            "rationale": "Not addressed in this synthetic example.",
+            "evidence": [],
+            "rival_explanation": "Not assessed; no inference."
+          },
+          "A02": {
+            "state": "insufficient",
+            "claim": "Material dependency and limited alternatives are evidenced.",
+            "rationale": "Not addressed in this synthetic example.",
+            "evidence": [],
+            "rival_explanation": "Not assessed; no inference."
+          },
+          "A03": {
+            "state": "insufficient",
+            "claim": "Adjustment burdens are asymmetrically allocated.",
+            "rationale": "Not addressed in this synthetic example.",
+            "evidence": [],
+            "rival_explanation": "Not assessed; no inference."
+          },
+          "A04": {
+            "state": "insufficient",
+            "claim": "A declared route to binding review or override exists.",
+            "rationale": "Not addressed in this synthetic example.",
+            "evidence": [],
+            "rival_explanation": "Not assessed; no inference."
+          },
+          "A05": {
+            "state": "supported",
+            "claim": "Exercised corrective authority is evidenced.",
+            "rationale": "Evidence supports exercise for this fictional decision and period only.",
+            "evidence": [],
+            "rival_explanation": "Not assessed; no inference."
+          },
+          "A06": {
+            "state": "insufficient",
+            "claim": "Benefit and burden distribution is evidenced.",
+            "rationale": "Not addressed in this synthetic example.",
+            "evidence": [],
+            "rival_explanation": "Not assessed; no inference."
+          },
+          "A07": {
+            "state": "insufficient",
+            "claim": "Rival explanations and contrary evidence are documented.",
+            "rationale": "Not addressed in this synthetic example.",
+            "evidence": [],
+            "rival_explanation": "Not assessed; no inference."
+          },
+          "A08": {
+            "state": "insufficient",
+            "claim": "A consequential temporal change is evidenced.",
+            "rationale": "Not addressed in this synthetic example.",
+            "evidence": [],
+            "rival_explanation": "Not assessed; no inference."
+          }
+        }
+      }
+    }
+  ]
+}
