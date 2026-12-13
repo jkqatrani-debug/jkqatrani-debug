@@ -88,16 +88,46 @@ jobs:
                       logic=js("return document.getElementById('testresult').textContent")
                       report("Built-in logic "+str(width),logic)
                       assert logic.startswith("2407 synthetic logic checks passed"),logic
+                      # Additional tool cases: exercise rendered forms, not only pure decision functions.
+                      for tool,fields,result_key,expected in [
+                          ("colonial",["control","link","mediation","contest"],"Algorithmic colonialism threshold","supported"),
+                          ("gir",["IRM","IRE","IRC","IRR","IRrival","IRstage"],"IR track","bounded transition supported; strengthened by reduced reversibility")]:
+                          click("#"+tool+" button[type=submit]")
+                          assert "classification withheld" in js("return document.querySelector('#"+tool+" [role=status]').textContent")
+                          js("const tool="+json.dumps(tool)+";const keys="+json.dumps(fields)+";for(const k of ['case','scope','period','coder','rivals','review']){document.getElementById(tool+'-'+k).value='Synthetic '+k;}for(const k of keys){document.getElementById(tool+'-'+k).value=k.endsWith('stage')?'observed':'yes';document.getElementById(tool+'-'+k+'-e').value='Distinct synthetic evidence '+k;}")
+                          click("#"+tool+" button[type=submit]")
+                          assert result_key+": "+expected in js("return document.querySelector('#"+tool+" [role=status]').textContent")
+                          report("Rendered case "+tool+" "+str(width),expected)
                       if width==1280:
                           wd("/goog/cdp/execute",{"cmd":"Browser.setDownloadBehavior","params":{"behavior":"allow","downloadPath":str(downloads)}})
-                          click("#dacb button:nth-of-type(2)")
-                          audit_path=downloads/"dacb-audit.json"
-                          wait_for(lambda:audit_path.exists() and audit_path.stat().st_size>0)
-                          audit=json.loads(audit_path.read_text())
-                          assert audit["tool"]=="dacb" and audit["metadata"]["case"]=="Synthetic case"
-                          assert audit["results"]["Strong cross-sectional risk"]=="supported"
-                          assert audit["implementation_revision"]==js("return document.querySelector('header .tag').textContent.match(/Web revision ([0-9.]+)/)[1]")
-                          report("JSON export",{"tool":audit["tool"],"revision":audit["implementation_revision"],"risk":audit["results"]["Strong cross-sectional risk"]})
+                          revision=js("return document.querySelector('header .tag').textContent.match(/Web revision ([0-9.]+)/)[1]")
+                          for tool,result_key,expected in [
+                              ("dacb","Strong cross-sectional risk","supported"),
+                              ("colonial","Algorithmic colonialism threshold","supported"),
+                              ("gir","IR track","bounded transition supported; strengthened by reduced reversibility")]:
+                              # An inert markup-looking string must survive as text, not execute.
+                              marker='<img src=x onerror="window.syntheticMarker=1">'
+                              js("document.getElementById("+json.dumps(tool+"-review")+").value="+json.dumps(marker))
+                              click("#"+tool+" button:nth-of-type(2)")
+                              audit_path=downloads/(tool+"-audit.json")
+                              wait_for(lambda:audit_path.exists() and audit_path.stat().st_size>0)
+                              audit=json.loads(audit_path.read_text())
+                              assert audit["tool"]==tool and audit["metadata"]["case"]=="Synthetic case"
+                              assert audit["metadata"]["review"]==marker and audit["results"][result_key]==expected
+                              assert audit["implementation_revision"]==revision
+                              assert js("return !window.syntheticMarker && !document.querySelector('#tools img[src=x]')")
+                              report("JSON export "+tool,{"revision":revision,"result":audit["results"][result_key]})
+                          js("document.getElementById('dacb-A-e').value='Distinct synthetic evidence D'")
+                          click("#dacb button[type=submit]")
+                          result=js("return document.querySelector('#dacb [role=status]').textContent")
+                          assert "Identical evidence text" in result and "Strong cross-sectional risk: indeterminate" in result
+                          js("document.getElementById('dacb-A-e').value=''")
+                          click("#dacb button[type=submit]")
+                          assert "no evidence recorded" in js("return document.querySelector('#dacb [role=status]').textContent")
+                          report("Evidence boundary checks",{"duplicate":"withheld","missing":"withheld"})
+                      privacy=js("return {local:localStorage.length,session:sessionStorage.length,external:performance.getEntriesByType('resource').filter(e=>/^https?:/.test(e.name)&&!e.name.startsWith(location.origin+'/')).map(e=>e.name)}")
+                      report("Limited page storage and resource check "+str(width),privacy)
+                      assert privacy["local"]==0 and privacy["session"]==0 and not privacy["external"]
                   print("Browser smoke checks passed at desktop and mobile viewport; no screen reader, manual accessibility or security certification claimed.")
               finally:
                   if sid:
