@@ -1,0 +1,42 @@
+{
+  "schema_version": "1.0",
+  "updated": "2026-12-13",
+  "publisher": {
+    "name": "Osama S. Qatrani",
+    "orcid": "https://orcid.org/0009-0009-1786-8571"
+  },
+  "base_url": "https://jkqatrani-debug.github.io/jkqatrani-debug/",
+  "description": "Static catalogue of the selected citation evidence register. URLs are relative to the project base URL; availability on the deployed site must be checked separately.",
+  "datasets": [
+    {
+      "id": "selected-citations",
+      "title": "Selected external citation registry",
+      "version": "1.0",
+      "records": 6,
+      "formats": [
+        {
+          "media_type": "application/json",
+          "path": "api/citations.json",
+          "role": "current"
+        },
+        {
+          "media_type": "application/json",
+          "path": "downloads/citation-registry-v1.0.json",
+          "role": "versioned snapshot"
+        },
+        {
+          "media_type": "text/csv",
+          "path": "downloads/citation-registry-v1.0.csv",
+          "role": "versioned snapshot"
+        },
+        {
+          "media_type": "text/html",
+          "path": "citation-registry.html",
+          "role": "human-readable"
+        }
+      ],
+      "rights": "No additional reuse license is asserted by this catalogue. Check applicable rights and source terms.",
+      "limitations": "Selected evidence only. Not a complete citation count; includes one index-reported record pending direct verification."
+    }
+  ]
+}
