@@ -16,6 +16,7 @@ on:
       - 'scripts/test-accountability-validator.mjs'
       - 'scripts/*accountability*-v0.2.mjs'
       - 'scripts/reviewer-agreement.mjs'
+      - 'scripts/test-evidence-direction-matrix.mjs'
       - 'docs/downloads/*v1.0.0.html'
       - 'docs/sitemap.xml'
       - 'docs/*.html'
@@ -56,6 +57,22 @@ jobs:
             curl --fail --silent --show-error --retry 3 --max-time 30 "$raw/$path" -o "$work/$path"
           done
           node "$work/scripts/test-accountability-validator-v0.2.mjs"
+  evidence-direction-matrix-check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Verify 640 synthetic direction-state combinations at the triggering revision
+        shell: bash
+        run: |
+          set -euo pipefail
+          work=$(mktemp -d)
+          trap 'rm -rf "$work"' EXIT
+          mkdir -p "$work/scripts"
+          raw="https://raw.githubusercontent.com/${GITHUB_REPOSITORY}/${GITHUB_SHA}"
+          for path in scripts/validate-accountability-record.mjs scripts/validate-accountability-record-v0.2.mjs scripts/test-evidence-direction-matrix.mjs; do
+            curl --fail --silent --show-error --retry 3 --max-time 30 "$raw/$path" -o "$work/$path"
+          done
+          node "$work/scripts/test-evidence-direction-matrix.mjs"
   reviewer-agreement-check:
     runs-on: ubuntu-latest
     timeout-minutes: 5
