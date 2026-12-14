@@ -19,11 +19,11 @@ Osama S. Qatrani is an independent researcher and founder of the **Third Generat
 
 ## Research profiles
 
-- [Research portfolio](https://jkqatrani-debug.github.io/jkqatrani-debug/) · [Publications and software citations](https://jkqatrani-debug.github.io/jkqatrani-debug/publications.html) · [الملف البحثي بالعربية](https://jkqatrani-debug.github.io/jkqatrani-debug/ar.html)
+- [Research portfolio](https://jkqatrani-debug.github.io/jkqatrani-debug/) · [Publications and software citations](https://jkqatrani-debug.github.io/jkqatrani-debug/publications.html) · [Academic profiles and records](https://jkqatrani-debug.github.io/jkqatrani-debug/#profiles) · [الملف البحثي بالعربية](https://jkqatrani-debug.github.io/jkqatrani-debug/ar.html)
 - [ORCID](https://orcid.org/0009-0009-1786-8571)
 - [SSRN author page](https://papers.ssrn.com/sol3/cf_dev/AbsByAuth.cfm?per_id=7606342)
 - [Figshare archive](https://figshare.com/authors/Osama_S_Qatrani/21440903)
-- [OSF project record](https://osf.io/957t2/)
+- [OSF project record](https://osf.io/957t2/) · [Public registration for the independent evaluation protocol](https://osf.io/ce8dr/overview)
 - [Google Scholar](https://scholar.google.com/citations?user=8wPsOMYAAAAJ&hl=en)
 - [OpenAlex](https://openalex.org/A5117596234)
 - [Academia.edu](https://open.academia.edu/OsamaQatrani)
