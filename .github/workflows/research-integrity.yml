@@ -14,6 +14,7 @@ on:
       - 'scripts/verify-accountability-examples.mjs'
       - 'scripts/validate-accountability-record.mjs'
       - 'scripts/test-accountability-validator.mjs'
+      - 'scripts/*accountability*-v0.2.mjs'
       - 'scripts/reviewer-agreement.mjs'
       - 'docs/downloads/*v1.0.0.html'
       - 'docs/sitemap.xml'
@@ -39,6 +40,22 @@ jobs:
           curl --fail --silent --show-error --retry 3 --max-time 30 "$raw/scripts/validate-accountability-record.mjs" -o "$work/scripts/validate-accountability-record.mjs"
           curl --fail --silent --show-error --retry 3 --max-time 30 "$raw/scripts/test-accountability-validator.mjs" -o "$work/scripts/test-accountability-validator.mjs"
           node "$work/scripts/test-accountability-validator.mjs"
+  accountability-candidate-check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Run v0.2 candidate regression checks
+        shell: bash
+        run: |
+          set -euo pipefail
+          work=$(mktemp -d)
+          trap 'rm -rf "$work"' EXIT
+          mkdir -p "$work/scripts" "$work/docs/downloads" "$work/docs/api"
+          raw="https://raw.githubusercontent.com/${GITHUB_REPOSITORY}/${GITHUB_SHA}"
+          for path in scripts/validate-accountability-record.mjs scripts/validate-accountability-record-v0.2.mjs scripts/test-accountability-validator-v0.2.mjs docs/downloads/3gir-accountability-examples-v0.1.json docs/api/3gir-accountability-v0.2.schema.json; do
+            curl --fail --silent --show-error --retry 3 --max-time 30 "$raw/$path" -o "$work/$path"
+          done
+          node "$work/scripts/test-accountability-validator-v0.2.mjs"
   reviewer-agreement-check:
     runs-on: ubuntu-latest
     timeout-minutes: 5
