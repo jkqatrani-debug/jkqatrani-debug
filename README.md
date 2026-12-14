@@ -27,6 +27,8 @@ Osama S. Qatrani is an independent researcher and founder of the **Third Generat
 - [Google Scholar](https://scholar.google.com/citations?user=8wPsOMYAAAAJ&hl=en)
 - [OpenAlex](https://openalex.org/A5117596234)
 - [Academia.edu](https://open.academia.edu/OsamaQatrani)
+- [ResearchGate](https://www.researchgate.net/profile/Osama-Qatrani-2) · [Knowledge Commons](https://profile.hcommons.org/members/oqatrani/) · [ISNI](https://isni.org/isni/0000000527722625)
+- [GARUDA](https://garuda.kemdiktisaintek.go.id/author/view/11194430) · [Zenodo software citation guide](https://jkqatrani-debug.github.io/jkqatrani-debug/toolkit.html#cite)
 - [Muck Rack](https://muckrack.com/osama-qatrani)
 - [Patreon](https://www.patreon.com/osamaqatrani)
 
