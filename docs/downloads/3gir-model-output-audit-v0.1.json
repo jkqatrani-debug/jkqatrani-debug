@@ -1,0 +1,38 @@
+{
+  "date": "2026-12-15",
+  "version": "0.1",
+  "scope": "Recomputed audit of archived model outputs and public development labels; no new model inference or independent ground truth.",
+  "source": {
+    "run": "https://github.com/jkqatrani-debug/jkqatrani-debug/actions/runs/49620101254",
+    "output_blob": "c7918b42ec37eadb27832c75ada0d84cbe0d745b",
+    "dataset": "3gir-open-lab-balanced-v0.1.json"
+  },
+  "n": 16,
+  "matched_pairs": 8,
+  "deterministic_rule": {
+    "correct": 16,
+    "invalid": 0,
+    "negative_false_accepts": 0,
+    "pairs_both_correct": 8,
+    "limitation": "Rule defines the labels, perfect agreement is by construction."
+  },
+  "models": [
+    {
+      "name": "Qwen/Qwen2.5-0.5B-Instruct",
+      "correct": 8,
+      "invalid": 0,
+      "negative_false_accepts": 8,
+      "pairs_both_correct": 0,
+      "labels_match_dataset": true
+    },
+    {
+      "name": "HuggingFaceTB/SmolLM2-135M-Instruct",
+      "correct": 0,
+      "invalid": 16,
+      "negative_false_accepts": 0,
+      "pairs_both_correct": 0,
+      "labels_match_dataset": true
+    }
+  ],
+  "interpretation": "Separate format failure from substantive false acceptance. For closed-form predicates prefer deterministic checking as an engineering baseline, not a claim about general AI capability. Freeze new independently authored cases for confirmatory comparisons."
+}
