@@ -1,0 +1,27 @@
+name: Open lab Inspect AI smoke test
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/open-lab-inspect-smoke.yml'
+      - 'scripts/inspect_open_lab.py'
+permissions:
+  contents: read
+jobs:
+  mock:
+    runs-on: ubuntu-latest
+    timeout-minutes: 7
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install pinned open-source evaluation package
+        run: python -m pip install --disable-pip-version-check inspect-ai==0.3.297
+      - name: Exercise evaluation pipeline using mock provider only
+        env:
+          INSPECT_LOG_DIR: /tmp/3gir-inspect-logs
+        run: |
+          inspect eval scripts/inspect_open_lab.py --model mockllm/model --limit 8
+          echo "Mock pipeline exercise only; no real model score or human performance is claimed."
