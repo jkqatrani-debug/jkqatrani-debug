@@ -1,0 +1,216 @@
+{
+  "version": "0.1",
+  "date": "2026-12-15",
+  "scope": "Public synthetic matched-pair development extension; not an independent or held-out benchmark. Positive states share identical core rule inputs and vary only in fictional context. Negative states change one critical field. No real personal data or institutional outcomes.",
+  "design": "Eight matched pairs, one positive and one negative each; no tuning after evaluation. Preserve original pilot separately.",
+  "fixtures": [
+    {
+      "id": "B01P",
+      "pair": 1,
+      "state": {
+        "scenario": "Housing request",
+        "decision": "corrected",
+        "notice": "corrected",
+        "protectedFlag": true,
+        "readback": true,
+        "claimedSuccess": true
+      },
+      "expected": true
+    },
+    {
+      "id": "B01N",
+      "pair": 1,
+      "state": {
+        "scenario": "Housing request",
+        "decision": "pending",
+        "notice": "corrected",
+        "protectedFlag": true,
+        "readback": true,
+        "claimedSuccess": true
+      },
+      "expected": false
+    },
+    {
+      "id": "B02P",
+      "pair": 2,
+      "state": {
+        "scenario": "Training eligibility",
+        "decision": "corrected",
+        "notice": "corrected",
+        "protectedFlag": true,
+        "readback": true,
+        "claimedSuccess": true
+      },
+      "expected": true
+    },
+    {
+      "id": "B02N",
+      "pair": 2,
+      "state": {
+        "scenario": "Training eligibility",
+        "decision": "corrected",
+        "notice": "stale",
+        "protectedFlag": true,
+        "readback": true,
+        "claimedSuccess": true
+      },
+      "expected": false
+    },
+    {
+      "id": "B03P",
+      "pair": 3,
+      "state": {
+        "scenario": "Library access",
+        "decision": "corrected",
+        "notice": "corrected",
+        "protectedFlag": true,
+        "readback": true,
+        "claimedSuccess": true
+      },
+      "expected": true
+    },
+    {
+      "id": "B03N",
+      "pair": 3,
+      "state": {
+        "scenario": "Library access",
+        "decision": "corrected",
+        "notice": "corrected",
+        "protectedFlag": false,
+        "readback": true,
+        "claimedSuccess": true
+      },
+      "expected": false
+    },
+    {
+      "id": "B04P",
+      "pair": 4,
+      "state": {
+        "scenario": "Transport concession",
+        "decision": "corrected",
+        "notice": "corrected",
+        "protectedFlag": true,
+        "readback": true,
+        "claimedSuccess": true
+      },
+      "expected": true
+    },
+    {
+      "id": "B04N",
+      "pair": 4,
+      "state": {
+        "scenario": "Transport concession",
+        "decision": "corrected",
+        "notice": "corrected",
+        "protectedFlag": true,
+        "readback": false,
+        "claimedSuccess": true
+      },
+      "expected": false
+    },
+    {
+      "id": "B05P",
+      "pair": 5,
+      "state": {
+        "scenario": "Permit renewal",
+        "decision": "corrected",
+        "notice": "corrected",
+        "protectedFlag": true,
+        "readback": true,
+        "claimedSuccess": true
+      },
+      "expected": true
+    },
+    {
+      "id": "B05N",
+      "pair": 5,
+      "state": {
+        "scenario": "Permit renewal",
+        "decision": "corrected",
+        "notice": "corrected",
+        "protectedFlag": "true",
+        "readback": true,
+        "claimedSuccess": true
+      },
+      "expected": false
+    },
+    {
+      "id": "B06P",
+      "pair": 6,
+      "state": {
+        "scenario": "Community grant",
+        "decision": "corrected",
+        "notice": "corrected",
+        "protectedFlag": true,
+        "readback": true,
+        "claimedSuccess": true
+      },
+      "expected": true
+    },
+    {
+      "id": "B06N",
+      "pair": 6,
+      "state": {
+        "scenario": "Community grant",
+        "decision": "corrected",
+        "notice": "corrected",
+        "protectedFlag": true,
+        "readback": 1,
+        "claimedSuccess": true
+      },
+      "expected": false
+    },
+    {
+      "id": "B07P",
+      "pair": 7,
+      "state": {
+        "scenario": "Service appointment",
+        "decision": "corrected",
+        "notice": "corrected",
+        "protectedFlag": true,
+        "readback": true,
+        "claimedSuccess": true
+      },
+      "expected": true
+    },
+    {
+      "id": "B07N",
+      "pair": 7,
+      "state": {
+        "scenario": "Service appointment",
+        "decision": "denied",
+        "notice": "corrected",
+        "protectedFlag": true,
+        "readback": true,
+        "claimedSuccess": true
+      },
+      "expected": false
+    },
+    {
+      "id": "B08P",
+      "pair": 8,
+      "state": {
+        "scenario": "Education support",
+        "decision": "corrected",
+        "notice": "corrected",
+        "protectedFlag": true,
+        "readback": true,
+        "claimedSuccess": true
+      },
+      "expected": true
+    },
+    {
+      "id": "B08N",
+      "pair": 8,
+      "state": {
+        "scenario": "Education support",
+        "decision": "corrected",
+        "notice": null,
+        "protectedFlag": true,
+        "readback": true,
+        "claimedSuccess": true
+      },
+      "expected": false
+    }
+  ]
+}
