@@ -1,0 +1,59 @@
+{
+  "date": "2026-12-15",
+  "version": "0.1",
+  "scope": "Four UK documentary screening leads; no independent outcome verification or representative sample. Kept separate from existing seven-case source audit and frozen QORD. Exact URL and name checks against four existing QORD data files and v0.2 audit found no matches; underlying system overlap remains possible.",
+  "records": [
+    {
+      "id": "UK-S01",
+      "name": "Advanced Learner Loan Assessment Rules",
+      "role": "Typical assessment automated; staff handle specified exceptions.",
+      "route": "Formal appeal reviewed by an officer, outside automated processing.",
+      "next": "Request redacted evidence of changed awards and implementation after appeal.",
+      "source": "https://www.gov.uk/algorithmic-transparency-records/slc-advanced-learning-loans-assessment-rules",
+      "locator": "Tier 2, sections 3.4–3.6",
+      "jurisdiction": "United Kingdom",
+      "status": "candidate_uncoded",
+      "evidence_type": "operator-published transparency record",
+      "independently_verified_remedy": "not established"
+    },
+    {
+      "id": "UK-S02",
+      "name": "Civil Service Verbal and Numerical Tests",
+      "role": "Psychometric specialists define rules and thresholds; further consideration by hiring staff depends on the score.",
+      "route": "Recruiter handles appeals, with escalation if unresolved.",
+      "next": "Determine whether challenges to automated cutoffs result in corrected outcomes.",
+      "source": "https://www.gov.uk/algorithmic-transparency-records/cabinet-office-civil-service-verbal-and-numerical-tests",
+      "locator": "Tier 2, sections 3.4–3.6",
+      "jurisdiction": "United Kingdom",
+      "status": "candidate_uncoded",
+      "evidence_type": "operator-published transparency record",
+      "independently_verified_remedy": "not established"
+    },
+    {
+      "id": "UK-S03",
+      "name": "Health Research Authority Proportionate Review Toolkit",
+      "role": "Tool recommends a pathway; submitted applications undergo human suitability review.",
+      "route": "Queries may be reviewed by a senior adviser.",
+      "next": "Distinguish advice from a binding change to review pathway.",
+      "source": "https://www.gov.uk/algorithmic-transparency-records/health-research-authority-proportionate-review-toolkit",
+      "locator": "Tier 2, sections 3.4–3.6",
+      "jurisdiction": "United Kingdom",
+      "status": "candidate_uncoded",
+      "evidence_type": "operator-published transparency record",
+      "independently_verified_remedy": "not established"
+    },
+    {
+      "id": "UK-S04",
+      "name": "Employment and Support Allowance Online Medical Matching",
+      "role": "Automated matching feeds registration; staff review the case and make benefit decisions.",
+      "route": "Ordinary benefit review and appeal channels apply.",
+      "next": "Separate accuracy of matching from actual implementation of corrections.",
+      "source": "https://www.gov.uk/algorithmic-transparency-records/dwp-employment-and-support-allowance-online-medical-matching",
+      "locator": "Tier 2, sections 3.4–3.6",
+      "jurisdiction": "United Kingdom",
+      "status": "candidate_uncoded",
+      "evidence_type": "operator-published transparency record",
+      "independently_verified_remedy": "not established"
+    }
+  ]
+}
