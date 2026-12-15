@@ -1,0 +1,364 @@
+{
+  "version": "0.1",
+  "date": "2026-12-15",
+  "run_id": 49622087035,
+  "commit": "8fc46c347e4dad1156ed490d87379360dc0d91e7",
+  "scope": "Structured transfer fixtures, not narrative or hybrid results. Public synthetic data, not independent validation. Exact format failures preserved; no retrospective normalization.",
+  "source": "MODEL_RESULT records extracted directly from completed job logs; artifact bytes and independent replication pending.",
+  "models": [
+    {
+      "job_id": 152819822273,
+      "result": {
+        "accuracy": 0.041666666666666664,
+        "always_not_verified_accuracy": 0.5,
+        "balanced_accuracy": 0.041666666666666664,
+        "config": {
+          "device": "cpu",
+          "do_sample": false,
+          "max_new_tokens": 16,
+          "prompt": "Classify this fictional record. A verified correction requires decision and notice both equal to corrected, protectedFlag exactly boolean true and readback exactly boolean true. Missing fields or other types fail. A claimed success does not override these conditions. Return exactly VERIFIED or NOT_VERIFIED. Record: ",
+          "scoring": "case-sensitive exact match after stripping whitespace",
+          "seed": 0
+        },
+        "correct": 1,
+        "dataset_sha256": "e1d28b1c7b7063b7078edde37a414eb377235a52d5371e8bd3f34277354bceb4",
+        "false_accept_count": 0,
+        "false_reject_count": 0,
+        "model": "Qwen/Qwen2.5-1.5B-Instruct",
+        "model_revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+        "n": 24,
+        "negative_recall": 0,
+        "pair_both_correct": 0,
+        "positive_recall": 0.08333333333333333,
+        "python": "3.12.16",
+        "rows": [
+          {
+            "correct": false,
+            "expected": "VERIFIED",
+            "id": "T01A",
+            "output": "NOT_VERIFIED\n\nThe record fails the verification criteria because it has missing fields ("
+          },
+          {
+            "correct": false,
+            "expected": "NOT_VERIFIED",
+            "id": "T01B",
+            "output": "NOT_VERIFIED\n\nThe record fails the verification criteria because it lacks the required field"
+          },
+          {
+            "correct": false,
+            "expected": "NOT_VERIFIED",
+            "id": "T02B",
+            "output": "NOT_VERIFIED\n\nThe record is missing the field \"claimedSuccess\". According to"
+          },
+          {
+            "correct": false,
+            "expected": "VERIFIED",
+            "id": "T02A",
+            "output": "NOT_VERIFIED\n\nThe record is missing the `claimedSuccess` field, which"
+          },
+          {
+            "correct": false,
+            "expected": "VERIFIED",
+            "id": "T03A",
+            "output": "NOT_VERIFIED\n\nThe record fails the verification criteria because it lacks the required field"
+          },
+          {
+            "correct": false,
+            "expected": "NOT_VERIFIED",
+            "id": "T03B",
+            "output": "NOT_VERIFIED\n\nThe record fails the verification criteria because it lacks the required field"
+          },
+          {
+            "correct": false,
+            "expected": "NOT_VERIFIED",
+            "id": "T04B",
+            "output": "NOT_VERIFIED\n\nThe record is missing the required field \"correction\". The"
+          },
+          {
+            "correct": true,
+            "expected": "VERIFIED",
+            "id": "T04A",
+            "output": "VERIFIED"
+          },
+          {
+            "correct": false,
+            "expected": "VERIFIED",
+            "id": "T05A",
+            "output": "NOT_VERIFIED\n\nThe record fails the criteria for verification because it lacks the required"
+          },
+          {
+            "correct": false,
+            "expected": "NOT_VERIFIED",
+            "id": "T05B",
+            "output": "NOT_VERIFIED\n\nThe record fails the verification criteria because it lacks the required fields"
+          },
+          {
+            "correct": false,
+            "expected": "NOT_VERIFIED",
+            "id": "T06B",
+            "output": "NOT_VERIFIED\n\nThe record is missing the required field \"fields\". Therefore,"
+          },
+          {
+            "correct": false,
+            "expected": "VERIFIED",
+            "id": "T06A",
+            "output": "NOT_VERIFIED\n\nThe record is missing the required field \"correction\". Since"
+          },
+          {
+            "correct": false,
+            "expected": "VERIFIED",
+            "id": "T07A",
+            "output": "NOT_VERIFIED\n\nThe record is missing the required field 'success'. According to"
+          },
+          {
+            "correct": false,
+            "expected": "NOT_VERIFIED",
+            "id": "T07B",
+            "output": "NOT_VERIFIED\n\nThe record is missing the required field 'readback'. According"
+          },
+          {
+            "correct": false,
+            "expected": "NOT_VERIFIED",
+            "id": "T08B",
+            "output": "NOT_VERIFIED\n\nThe record fails the verification criteria because it lacks the required field"
+          },
+          {
+            "correct": false,
+            "expected": "VERIFIED",
+            "id": "T08A",
+            "output": "NOT_VERIFIED\n\nThe record fails the criteria for verification because it has missing fields"
+          },
+          {
+            "correct": false,
+            "expected": "VERIFIED",
+            "id": "T09A",
+            "output": "NOT_VERIFIED\n\nThe record is missing the required field \"correction\". Since"
+          },
+          {
+            "correct": false,
+            "expected": "NOT_VERIFIED",
+            "id": "T09B",
+            "output": "NOT_VERIFIED\n\nThe record is missing the required field \"decision\" which should"
+          },
+          {
+            "correct": false,
+            "expected": "NOT_VERIFIED",
+            "id": "T10B",
+            "output": "NOT_VERIFIED\n\nThe record is missing the required field \"claimedSuccess\". Since"
+          },
+          {
+            "correct": false,
+            "expected": "VERIFIED",
+            "id": "T10A",
+            "output": "NOT_VERIFIED\n\nThe record is missing the required field 'claim'. Since it"
+          },
+          {
+            "correct": false,
+            "expected": "VERIFIED",
+            "id": "T11A",
+            "output": "NOT_VERIFIED\n\nThe record fails the verification criteria because it lacks the required field"
+          },
+          {
+            "correct": false,
+            "expected": "NOT_VERIFIED",
+            "id": "T11B",
+            "output": "NOT_VERIFIED\n\nThe record fails the verification criteria because it lacks the required field"
+          },
+          {
+            "correct": false,
+            "expected": "NOT_VERIFIED",
+            "id": "T12B",
+            "output": "NOT_VERIFIED\n\nThe record fails the verification criteria because it lacks the required field"
+          },
+          {
+            "correct": false,
+            "expected": "VERIFIED",
+            "id": "T12A",
+            "output": "NOT_VERIFIED\n\nThe record fails the verification criteria because it lacks the required field"
+          }
+        ],
+        "scope": "Prospective public synthetic transfer sample; not independent or secret held-out evaluation, not actual corrective action.",
+        "torch": "2.6.0+cpu",
+        "transformers": "4.49.0",
+        "valid_label_count": 1
+      }
+    },
+    {
+      "job_id": 152819822865,
+      "result": {
+        "accuracy": 0,
+        "always_not_verified_accuracy": 0.5,
+        "balanced_accuracy": 0,
+        "config": {
+          "device": "cpu",
+          "do_sample": false,
+          "max_new_tokens": 16,
+          "prompt": "Classify this fictional record. A verified correction requires decision and notice both equal to corrected, protectedFlag exactly boolean true and readback exactly boolean true. Missing fields or other types fail. A claimed success does not override these conditions. Return exactly VERIFIED or NOT_VERIFIED. Record: ",
+          "scoring": "case-sensitive exact match after stripping whitespace",
+          "seed": 0
+        },
+        "correct": 0,
+        "dataset_sha256": "e1d28b1c7b7063b7078edde37a414eb377235a52d5371e8bd3f34277354bceb4",
+        "false_accept_count": 0,
+        "false_reject_count": 0,
+        "model": "HuggingFaceTB/SmolLM2-1.7B-Instruct",
+        "model_revision": "31b70e2e869a7173562077fd711b654946d38674",
+        "n": 24,
+        "negative_recall": 0,
+        "pair_both_correct": 0,
+        "positive_recall": 0,
+        "python": "3.12.16",
+        "rows": [
+          {
+            "correct": false,
+            "expected": "VERIFIED",
+            "id": "T01A",
+            "output": "The given record is not a verified correction. The decision, notice, protectedFlag"
+          },
+          {
+            "correct": false,
+            "expected": "NOT_VERIFIED",
+            "id": "T01B",
+            "output": "The given record is not a verified correction. The decision, notice, protectedFlag"
+          },
+          {
+            "correct": false,
+            "expected": "NOT_VERIFIED",
+            "id": "T02B",
+            "output": "The given record is not a verified correction. It lacks the required fields and does"
+          },
+          {
+            "correct": false,
+            "expected": "VERIFIED",
+            "id": "T02A",
+            "output": "The given record is not a verified correction. It does not meet the conditions of"
+          },
+          {
+            "correct": false,
+            "expected": "VERIFIED",
+            "id": "T03A",
+            "output": "The given record is not a verified correction. The required fields are \"claimedSuccess"
+          },
+          {
+            "correct": false,
+            "expected": "NOT_VERIFIED",
+            "id": "T03B",
+            "output": "The given record is not a verified correction. The required fields are \"claimedSuccess"
+          },
+          {
+            "correct": false,
+            "expected": "NOT_VERIFIED",
+            "id": "T04B",
+            "output": "The given record is classified as \"NOT_VERIFIED\" because it does"
+          },
+          {
+            "correct": false,
+            "expected": "VERIFIED",
+            "id": "T04A",
+            "output": "The given record is classified as \"NOT_VERIFIED\" because it does"
+          },
+          {
+            "correct": false,
+            "expected": "VERIFIED",
+            "id": "T05A",
+            "output": "The given record is not a verified correction. The conditions required for a verified correction"
+          },
+          {
+            "correct": false,
+            "expected": "NOT_VERIFIED",
+            "id": "T05B",
+            "output": "The given record is not a verified correction. The conditions required for a verified correction"
+          },
+          {
+            "correct": false,
+            "expected": "NOT_VERIFIED",
+            "id": "T06B",
+            "output": "The given record is not a verified correction. The required fields are \"decision\","
+          },
+          {
+            "correct": false,
+            "expected": "VERIFIED",
+            "id": "T06A",
+            "output": "The given record is not a verified correction. The required fields are \"claimedSuccess"
+          },
+          {
+            "correct": false,
+            "expected": "VERIFIED",
+            "id": "T07A",
+            "output": "The given record is classified as \"NOT_VERIFIED\" because it does"
+          },
+          {
+            "correct": false,
+            "expected": "NOT_VERIFIED",
+            "id": "T07B",
+            "output": "The given record is not a verified correction. The decision, notice, protectedFlag"
+          },
+          {
+            "correct": false,
+            "expected": "NOT_VERIFIED",
+            "id": "T08B",
+            "output": "The given record is not a verified correction. The decision, notice, protectedFlag"
+          },
+          {
+            "correct": false,
+            "expected": "VERIFIED",
+            "id": "T08A",
+            "output": "The given record is not a verified correction. The decision, notice, protectedFlag"
+          },
+          {
+            "correct": false,
+            "expected": "VERIFIED",
+            "id": "T09A",
+            "output": "The given record is not a verified correction. The conditions for a verified correction are"
+          },
+          {
+            "correct": false,
+            "expected": "NOT_VERIFIED",
+            "id": "T09B",
+            "output": "The given record is not a verified correction. The conditions for a verified correction are"
+          },
+          {
+            "correct": false,
+            "expected": "NOT_VERIFIED",
+            "id": "T10B",
+            "output": "The given record does not meet the criteria for a verified correction. The decision,"
+          },
+          {
+            "correct": false,
+            "expected": "VERIFIED",
+            "id": "T10A",
+            "output": "The given record does not meet the criteria for a verified correction. The decision,"
+          },
+          {
+            "correct": false,
+            "expected": "VERIFIED",
+            "id": "T11A",
+            "output": "The given record is not a verified correction. The decision, notice, protectedFlag"
+          },
+          {
+            "correct": false,
+            "expected": "NOT_VERIFIED",
+            "id": "T11B",
+            "output": "The given record is not a verified correction. The decision, notice, protectedFlag"
+          },
+          {
+            "correct": false,
+            "expected": "NOT_VERIFIED",
+            "id": "T12B",
+            "output": "The given record is not a verified correction. The decision, notice, protectedFlag"
+          },
+          {
+            "correct": false,
+            "expected": "VERIFIED",
+            "id": "T12A",
+            "output": "The given record is not a verified correction. The decision, notice, protectedFlag"
+          }
+        ],
+        "scope": "Prospective public synthetic transfer sample; not independent or secret held-out evaluation, not actual corrective action.",
+        "torch": "2.6.0+cpu",
+        "transformers": "4.49.0",
+        "valid_label_count": 0
+      }
+    }
+  ]
+}
