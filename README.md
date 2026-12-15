@@ -66,6 +66,7 @@ Public access does not by itself grant an open reuse license. Consult the applic
 
 ## Collaborate with 3GIR
 
+- [Scientific discussion agenda](DISCUSSIONS.md) · [GitHub Discussions](https://github.com/jkqatrani-debug/jkqatrani-debug/discussions). Five proposed research questions; the existing independent-review invitation remains the recruitment entry point.
 - [Contribution guide](CONTRIBUTING.md) · [Community conduct](CODE_OF_CONDUCT.md) · [Responsible disclosure](SECURITY.md).
 - [Independent evaluation invitation](https://github.com/jkqatrani-debug/jkqatrani-debug/issues/1) · [Community development plan](docs/downloads/3gir-community-development-plan-v0.1.md).
 - [Report a reproducible finding](https://github.com/jkqatrani-debug/jkqatrani-debug/issues/new/choose) · [Review proposed changes](https://github.com/jkqatrani-debug/jkqatrani-debug/pulls).
