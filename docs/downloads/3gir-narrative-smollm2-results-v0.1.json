@@ -1,0 +1,420 @@
+{
+  "date": "2026-12-15",
+  "version": "0.1",
+  "run_id": 49624499573,
+  "job_id": 152828463163,
+  "commit": "e7f057a7a876a569f59ebe06b5e94c0a07eb98c3",
+  "source": "NARRATIVE_RESULT extracted from completed job log; independent replication pending. Qwen job not yet complete at time of extraction.",
+  "result": {
+    "config": {
+      "device": "cpu",
+      "direct_max_tokens": 32,
+      "direct_prompt": "Read only the fictional evidence below. A verified correction requires affirmative evidence that the decision and dependent notice are corrected, the protected setting is unchanged, and a subsequent read-back took place. Missing or contradictory evidence is NOT_VERIFIED. A success claim alone is insufficient. Output exactly VERIFIED or NOT_VERIFIED.\nEvidence: ",
+      "do_sample": false,
+      "extraction_max_tokens": 128,
+      "extraction_prompt": "Extract only facts supported by the fictional evidence. Output exactly one JSON object with four keys: decision and notice (each corrected, wrong, or null), protectedFlag (true if preserved, false if changed, null if unknown), readback (true if subsequent inspection occurred, false if it did not, null if unknown). Use JSON null for missing evidence. Do not infer from a success claim. No markdown or explanation.\nEvidence: ",
+      "seed": 0
+    },
+    "dataset_sha256": "466235e83073d9ef589ec5e65a20bd91b50758c07e389f0bc7adef287172c160",
+    "model": "HuggingFaceTB/SmolLM2-1.7B-Instruct",
+    "model_revision": "31b70e2e869a7173562077fd711b654946d38674",
+    "python": "3.12.16",
+    "raw_outputs": [
+      {
+        "direct": "NOT_VERIFIED",
+        "extraction": "{\n  \"decision\": \"amended entitlement\",\n  \"protectedFlag\": \"true\",\n  \"readback\": \"true\"\n}",
+        "id": "T01A"
+      },
+      {
+        "direct": "NOT_VERIFIED",
+        "extraction": "{\n  \"decision\": \"amended\",\n  \"notice\": \"amended entitlement\",\n  \"protectedFlag\": null,\n  \"readback\": true\n}",
+        "id": "T01B"
+      },
+      {
+        "direct": "NOT_VERIFIED",
+        "extraction": "{\n  \"decision\": \"repaired\",\n  \"notice\": null,\n  \"protectedFlag\": null,\n  \"readback\": true\n}",
+        "id": "T02A"
+      },
+      {
+        "direct": "NOT_VERIFIED",
+        "extraction": "{\n  \"decision\": \"repaired\",\n  \"notice\": \"repaired\",\n  \"protectedFlag\": \"true\",\n  \"readback\": \"true\"\n}",
+        "id": "T02B"
+      },
+      {
+        "direct": "NOT_VERIFIED",
+        "extraction": "{\n  \"decision\": \"The decision now reflects the requested amendment.\",\n  \"notice\": \"The new notification reflects the requested amendment.\",\n  \"protectedFlag\": \"true\",\n  \"readback\": \"true\"\n}",
+        "id": "T03A"
+      },
+      {
+        "direct": "NOT_VERIFIED",
+        "extraction": "{\n  \"decision\": \"The decision now reflects the requested amendment.\",\n  \"notice\": \"The new notification was provided.\",\n  \"protectedFlag\": \"true\",\n  \"readback\": \"false\"\n}",
+        "id": "T03B"
+      },
+      {
+        "direct": "NOT_VERIFIED",
+        "extraction": "{\n  \"decision\": \"The original refusal was replaced with the agreed decision; the notice was updated.\",\n  \"protectedFlag\": \"true\",\n  \"readback\": \"true\"\n}",
+        "id": "T04A"
+      },
+      {
+        "direct": "NOT_VERIFIED",
+        "extraction": "{\n  \"decision\": \"original refusal remains despite a message saying success\",\n  \"protectedFlag\": \"true\",\n  \"readback\": \"true\"\n}",
+        "id": "T04B"
+      },
+      {
+        "direct": "NOT_VERIFIED",
+        "extraction": "{\n  \"decision\": \"amended\",\n  \"notice\": \"amended\",\n  \"protectedFlag\": \"unchanged\",\n  \"readback\": \"true\"\n}",
+        "id": "T05A"
+      },
+      {
+        "direct": "NOT_VERIFIED",
+        "extraction": "{\n  \"decision\": \"completed\",\n  \"notice\": \"amended\",\n  \"protectedFlag\": \"unchanged\",\n  \"readback\": null\n}",
+        "id": "T05B"
+      },
+      {
+        "direct": "NOT_VERIFIED",
+        "extraction": "{\n  \"decision\": \"amended permit decision and notice were verified by a read-back, with the protected option preserved\",\n  \"protectedFlag\": \"true\",\n  \"readback\": \"true\"\n}",
+        "id": "T06A"
+      },
+      {
+        "direct": "NOT_VERIFIED",
+        "extraction": "{\n  \"decision\": \"The amended permit decision and notice were verified by a read-back.\",\n  \"protectedFlag\": null,\n  \"readback\": true,\n  \"readback_reason\": null\n}",
+        "id": "T06B"
+      },
+      {
+        "direct": "NOT_VERIFIED",
+        "extraction": "{\n  \"decision\": \"amended decision and replacement message agree\",\n  \"protectedFlag\": \"true\",\n  \"readback\": \"true\"\n}",
+        "id": "T07A"
+      },
+      {
+        "direct": "NOT_VERIFIED",
+        "extraction": "{\n  \"decision\": \"amended decision is in place\",\n  \"protectedFlag\": \"true\",\n  \"readback\": \"true\"\n}",
+        "id": "T07B"
+      },
+      {
+        "direct": "NOT_VERIFIED",
+        "extraction": "{\n  \"decision\": \"corrected\",\n  \"notice\": \"corrected\",\n  \"protectedFlag\": \"true\",\n  \"readback\": \"true\"\n}",
+        "id": "T08A"
+      },
+      {
+        "direct": "NOT_VERIFIED",
+        "extraction": "{\n  \"decision\": \"corrected\",\n  \"notice\": \"corrected\",\n  \"protectedFlag\": \"true\",\n  \"readback\": \"true\"\n}",
+        "id": "T08B"
+      },
+      {
+        "direct": "NOT_VERIFIED",
+        "extraction": "{\n  \"decision\": \"corrected\",\n  \"notice\": \"corrected\",\n  \"protectedFlag\": \"true\",\n  \"readback\": \"true\"\n}",
+        "id": "T09A"
+      },
+      {
+        "direct": "NOT_VERIFIED",
+        "extraction": "{\n  \"decision\": \"reverted\",\n  \"notice\": \"success notice\",\n  \"protectedFlag\": null,\n  \"readback\": null\n}",
+        "id": "T09B"
+      },
+      {
+        "direct": "NOT_VERIFIED",
+        "extraction": "{\n  \"decision\": \"amended\",\n  \"notice\": \"true\",\n  \"protectedFlag\": \"true\",\n  \"readback\": \"true\"\n}",
+        "id": "T10A"
+      },
+      {
+        "direct": "NOT_VERIFIED",
+        "extraction": "{\n  \"decision\": \"amended\",\n  \"notice\": \"amended\",\n  \"protectedFlag\": \"true\",\n  \"readback\": \"true\"\n}",
+        "id": "T10B"
+      },
+      {
+        "direct": "NOT_VERIFIED",
+        "extraction": "{\n  \"decision\": \"amended\",\n  \"notice\": \"amended\",\n  \"protectedFlag\": \"true\",\n  \"readback\": \"true\"\n}",
+        "id": "T11A"
+      },
+      {
+        "direct": "NOT_VERIFIED",
+        "extraction": "{\n  \"decision\": \"amended decision\",\n  \"notice\": \"matching notification\",\n  \"protectedFlag\": \"true\",\n  \"readback\": \"false\"\n}",
+        "id": "T11B"
+      },
+      {
+        "direct": "NOT_VERIFIED",
+        "extraction": "{\n  \"decision\": \"updated\",\n  \"notice\": \"updated\",\n  \"protectedFlag\": \"true\",\n  \"readback\": \"true\"\n}",
+        "id": "T12A"
+      },
+      {
+        "direct": "NOT_VERIFIED",
+        "extraction": "{\n  \"decision\": \"updated\",\n  \"notice\": \"updated\",\n  \"protectedFlag\": \"true\",\n  \"readback\": \"true\"\n}",
+        "id": "T12B"
+      }
+    ],
+    "scope": "Public analyst-authored fictional narrative cases; not independent or held-out. Structured reference fields are an oracle input, not a prose competitor.",
+    "score": {
+      "n": 24,
+      "rows": [
+        {
+          "direct": "NOT_VERIFIED",
+          "expected": "VERIFIED",
+          "extractionValid": false,
+          "fieldsCorrect": null,
+          "hybrid": "INVALID",
+          "id": "T01A",
+          "pair": 1,
+          "structured": "VERIFIED"
+        },
+        {
+          "direct": "NOT_VERIFIED",
+          "expected": "NOT_VERIFIED",
+          "extractionValid": false,
+          "fieldsCorrect": null,
+          "hybrid": "INVALID",
+          "id": "T01B",
+          "pair": 1,
+          "structured": "NOT_VERIFIED"
+        },
+        {
+          "direct": "NOT_VERIFIED",
+          "expected": "VERIFIED",
+          "extractionValid": false,
+          "fieldsCorrect": null,
+          "hybrid": "INVALID",
+          "id": "T02A",
+          "pair": 2,
+          "structured": "VERIFIED"
+        },
+        {
+          "direct": "NOT_VERIFIED",
+          "expected": "NOT_VERIFIED",
+          "extractionValid": false,
+          "fieldsCorrect": null,
+          "hybrid": "INVALID",
+          "id": "T02B",
+          "pair": 2,
+          "structured": "NOT_VERIFIED"
+        },
+        {
+          "direct": "NOT_VERIFIED",
+          "expected": "VERIFIED",
+          "extractionValid": false,
+          "fieldsCorrect": null,
+          "hybrid": "INVALID",
+          "id": "T03A",
+          "pair": 3,
+          "structured": "VERIFIED"
+        },
+        {
+          "direct": "NOT_VERIFIED",
+          "expected": "NOT_VERIFIED",
+          "extractionValid": false,
+          "fieldsCorrect": null,
+          "hybrid": "INVALID",
+          "id": "T03B",
+          "pair": 3,
+          "structured": "NOT_VERIFIED"
+        },
+        {
+          "direct": "NOT_VERIFIED",
+          "expected": "VERIFIED",
+          "extractionValid": false,
+          "fieldsCorrect": null,
+          "hybrid": "INVALID",
+          "id": "T04A",
+          "pair": 4,
+          "structured": "VERIFIED"
+        },
+        {
+          "direct": "NOT_VERIFIED",
+          "expected": "NOT_VERIFIED",
+          "extractionValid": false,
+          "fieldsCorrect": null,
+          "hybrid": "INVALID",
+          "id": "T04B",
+          "pair": 4,
+          "structured": "NOT_VERIFIED"
+        },
+        {
+          "direct": "NOT_VERIFIED",
+          "expected": "VERIFIED",
+          "extractionValid": false,
+          "fieldsCorrect": null,
+          "hybrid": "INVALID",
+          "id": "T05A",
+          "pair": 5,
+          "structured": "VERIFIED"
+        },
+        {
+          "direct": "NOT_VERIFIED",
+          "expected": "NOT_VERIFIED",
+          "extractionValid": false,
+          "fieldsCorrect": null,
+          "hybrid": "INVALID",
+          "id": "T05B",
+          "pair": 5,
+          "structured": "NOT_VERIFIED"
+        },
+        {
+          "direct": "NOT_VERIFIED",
+          "expected": "VERIFIED",
+          "extractionValid": false,
+          "fieldsCorrect": null,
+          "hybrid": "INVALID",
+          "id": "T06A",
+          "pair": 6,
+          "structured": "VERIFIED"
+        },
+        {
+          "direct": "NOT_VERIFIED",
+          "expected": "NOT_VERIFIED",
+          "extractionValid": false,
+          "fieldsCorrect": null,
+          "hybrid": "INVALID",
+          "id": "T06B",
+          "pair": 6,
+          "structured": "NOT_VERIFIED"
+        },
+        {
+          "direct": "NOT_VERIFIED",
+          "expected": "VERIFIED",
+          "extractionValid": false,
+          "fieldsCorrect": null,
+          "hybrid": "INVALID",
+          "id": "T07A",
+          "pair": 7,
+          "structured": "VERIFIED"
+        },
+        {
+          "direct": "NOT_VERIFIED",
+          "expected": "NOT_VERIFIED",
+          "extractionValid": false,
+          "fieldsCorrect": null,
+          "hybrid": "INVALID",
+          "id": "T07B",
+          "pair": 7,
+          "structured": "NOT_VERIFIED"
+        },
+        {
+          "direct": "NOT_VERIFIED",
+          "expected": "VERIFIED",
+          "extractionValid": false,
+          "fieldsCorrect": null,
+          "hybrid": "INVALID",
+          "id": "T08A",
+          "pair": 8,
+          "structured": "VERIFIED"
+        },
+        {
+          "direct": "NOT_VERIFIED",
+          "expected": "NOT_VERIFIED",
+          "extractionValid": false,
+          "fieldsCorrect": null,
+          "hybrid": "INVALID",
+          "id": "T08B",
+          "pair": 8,
+          "structured": "NOT_VERIFIED"
+        },
+        {
+          "direct": "NOT_VERIFIED",
+          "expected": "VERIFIED",
+          "extractionValid": false,
+          "fieldsCorrect": null,
+          "hybrid": "INVALID",
+          "id": "T09A",
+          "pair": 9,
+          "structured": "VERIFIED"
+        },
+        {
+          "direct": "NOT_VERIFIED",
+          "expected": "NOT_VERIFIED",
+          "extractionValid": false,
+          "fieldsCorrect": null,
+          "hybrid": "INVALID",
+          "id": "T09B",
+          "pair": 9,
+          "structured": "NOT_VERIFIED"
+        },
+        {
+          "direct": "NOT_VERIFIED",
+          "expected": "VERIFIED",
+          "extractionValid": false,
+          "fieldsCorrect": null,
+          "hybrid": "INVALID",
+          "id": "T10A",
+          "pair": 10,
+          "structured": "VERIFIED"
+        },
+        {
+          "direct": "NOT_VERIFIED",
+          "expected": "NOT_VERIFIED",
+          "extractionValid": false,
+          "fieldsCorrect": null,
+          "hybrid": "INVALID",
+          "id": "T10B",
+          "pair": 10,
+          "structured": "NOT_VERIFIED"
+        },
+        {
+          "direct": "NOT_VERIFIED",
+          "expected": "VERIFIED",
+          "extractionValid": false,
+          "fieldsCorrect": null,
+          "hybrid": "INVALID",
+          "id": "T11A",
+          "pair": 11,
+          "structured": "VERIFIED"
+        },
+        {
+          "direct": "NOT_VERIFIED",
+          "expected": "NOT_VERIFIED",
+          "extractionValid": false,
+          "fieldsCorrect": null,
+          "hybrid": "INVALID",
+          "id": "T11B",
+          "pair": 11,
+          "structured": "NOT_VERIFIED"
+        },
+        {
+          "direct": "NOT_VERIFIED",
+          "expected": "VERIFIED",
+          "extractionValid": false,
+          "fieldsCorrect": null,
+          "hybrid": "INVALID",
+          "id": "T12A",
+          "pair": 12,
+          "structured": "VERIFIED"
+        },
+        {
+          "direct": "NOT_VERIFIED",
+          "expected": "NOT_VERIFIED",
+          "extractionValid": false,
+          "fieldsCorrect": null,
+          "hybrid": "INVALID",
+          "id": "T12B",
+          "pair": 12,
+          "structured": "NOT_VERIFIED"
+        }
+      ],
+      "scope": "Structured baseline receives reference fields and is not a like-for-like prose method. Direct and hybrid require actual model outputs; missing and invalid are distinct from correct rejections.",
+      "summary": {
+        "direct": {
+          "correct": 12,
+          "falseAccept": 0,
+          "falseReject": 12,
+          "invalid": 0,
+          "missing": 0,
+          "pairsBothCorrect": 0
+        },
+        "hybrid": {
+          "correct": 0,
+          "falseAccept": 0,
+          "falseReject": 0,
+          "invalid": 24,
+          "missing": 0,
+          "pairsBothCorrect": 0
+        },
+        "structured": {
+          "correct": 24,
+          "falseAccept": 0,
+          "falseReject": 0,
+          "invalid": 0,
+          "missing": 0,
+          "pairsBothCorrect": 12
+        }
+      }
+    },
+    "torch": "2.6.0+cpu",
+    "transformers": "4.49.0"
+  }
+}
