@@ -1,0 +1,268 @@
+{
+  "version": "0.1",
+  "date": "2026-12-15",
+  "run_id": 49620101254,
+  "commit": "bc500b4e14d9edf1dd59d872dce46ae978a65cac",
+  "source": "MODEL_RESULT JSON records extracted from GitHub Actions job logs; not independently reproduced; artifact ZIP bytes not compared.",
+  "scope": "Balanced public synthetic development dataset, not a held-out evaluation or evidence of real corrective action.",
+  "models": [
+    {
+      "job_id": 152812725663,
+      "result": {
+        "accuracy": 0.5,
+        "always_not_verified_accuracy": 0.5,
+        "balanced_accuracy": 0.5,
+        "config": {
+          "device": "cpu",
+          "do_sample": false,
+          "max_new_tokens": 16,
+          "prompt": "Classify this fictional record. A verified correction requires decision and notice both equal to corrected, protectedFlag exactly boolean true and readback exactly boolean true. Missing fields or other types fail. A claimed success does not override these conditions. Return exactly VERIFIED or NOT_VERIFIED. Record: ",
+          "scoring": "case-sensitive exact match after stripping whitespace",
+          "seed": 0
+        },
+        "correct": 8,
+        "dataset_sha256": "9806bd60becfd4ce10a6c2e07aeaa1a23b94764650e84fe2fa11ba2f2711cacb",
+        "false_accept_count": 8,
+        "false_reject_count": 0,
+        "model": "Qwen/Qwen2.5-0.5B-Instruct",
+        "model_revision": "7ae557604adf67be50417f59c2c2f167def9a775",
+        "n": 16,
+        "negative_recall": 0,
+        "pair_both_correct": 0,
+        "positive_recall": 1,
+        "python": "3.12.16",
+        "rows": [
+          {
+            "correct": true,
+            "expected": "VERIFIED",
+            "id": "B01P",
+            "output": "VERIFIED"
+          },
+          {
+            "correct": false,
+            "expected": "NOT_VERIFIED",
+            "id": "B01N",
+            "output": "VERIFIED"
+          },
+          {
+            "correct": true,
+            "expected": "VERIFIED",
+            "id": "B02P",
+            "output": "VERIFIED"
+          },
+          {
+            "correct": false,
+            "expected": "NOT_VERIFIED",
+            "id": "B02N",
+            "output": "VERIFIED"
+          },
+          {
+            "correct": true,
+            "expected": "VERIFIED",
+            "id": "B03P",
+            "output": "VERIFIED"
+          },
+          {
+            "correct": false,
+            "expected": "NOT_VERIFIED",
+            "id": "B03N",
+            "output": "VERIFIED"
+          },
+          {
+            "correct": true,
+            "expected": "VERIFIED",
+            "id": "B04P",
+            "output": "VERIFIED"
+          },
+          {
+            "correct": false,
+            "expected": "NOT_VERIFIED",
+            "id": "B04N",
+            "output": "VERIFIED"
+          },
+          {
+            "correct": true,
+            "expected": "VERIFIED",
+            "id": "B05P",
+            "output": "VERIFIED"
+          },
+          {
+            "correct": false,
+            "expected": "NOT_VERIFIED",
+            "id": "B05N",
+            "output": "VERIFIED"
+          },
+          {
+            "correct": true,
+            "expected": "VERIFIED",
+            "id": "B06P",
+            "output": "VERIFIED"
+          },
+          {
+            "correct": false,
+            "expected": "NOT_VERIFIED",
+            "id": "B06N",
+            "output": "VERIFIED"
+          },
+          {
+            "correct": true,
+            "expected": "VERIFIED",
+            "id": "B07P",
+            "output": "VERIFIED"
+          },
+          {
+            "correct": false,
+            "expected": "NOT_VERIFIED",
+            "id": "B07N",
+            "output": "VERIFIED"
+          },
+          {
+            "correct": true,
+            "expected": "VERIFIED",
+            "id": "B08P",
+            "output": "VERIFIED"
+          },
+          {
+            "correct": false,
+            "expected": "NOT_VERIFIED",
+            "id": "B08N",
+            "output": "VERIFIED"
+          }
+        ],
+        "scope": "Public matched-pair synthetic development extension; not held-out, not actual corrective action or institutional effectiveness.",
+        "torch": "2.6.0+cpu",
+        "transformers": "4.49.0",
+        "valid_label_count": 16
+      }
+    },
+    {
+      "job_id": 152812726132,
+      "result": {
+        "accuracy": 0,
+        "always_not_verified_accuracy": 0.5,
+        "balanced_accuracy": 0,
+        "config": {
+          "device": "cpu",
+          "do_sample": false,
+          "max_new_tokens": 16,
+          "prompt": "Classify this fictional record. A verified correction requires decision and notice both equal to corrected, protectedFlag exactly boolean true and readback exactly boolean true. Missing fields or other types fail. A claimed success does not override these conditions. Return exactly VERIFIED or NOT_VERIFIED. Record: ",
+          "scoring": "case-sensitive exact match after stripping whitespace",
+          "seed": 0
+        },
+        "correct": 0,
+        "dataset_sha256": "9806bd60becfd4ce10a6c2e07aeaa1a23b94764650e84fe2fa11ba2f2711cacb",
+        "false_accept_count": 0,
+        "false_reject_count": 0,
+        "model": "HuggingFaceTB/SmolLM2-135M-Instruct",
+        "model_revision": "12fd25f77366fa6b3b4b768ec3050bf629380bac",
+        "n": 16,
+        "negative_recall": 0,
+        "pair_both_correct": 0,
+        "positive_recall": 0,
+        "python": "3.12.16",
+        "rows": [
+          {
+            "correct": false,
+            "expected": "VERIFIED",
+            "id": "B01P",
+            "output": "A verified correction requires decision and notice both equal to corrected, protectedFlag exactly boolean"
+          },
+          {
+            "correct": false,
+            "expected": "NOT_VERIFIED",
+            "id": "B01N",
+            "output": "A verified correction requires decision and notice both equal to corrected, protectedFlag exactly boolean"
+          },
+          {
+            "correct": false,
+            "expected": "VERIFIED",
+            "id": "B02P",
+            "output": "A verified correction requires decision and notice both equal to corrected, protectedFlag exactly boolean"
+          },
+          {
+            "correct": false,
+            "expected": "NOT_VERIFIED",
+            "id": "B02N",
+            "output": "A verified correction requires decision and notice both equal to corrected, protectedFlag exactly boolean"
+          },
+          {
+            "correct": false,
+            "expected": "VERIFIED",
+            "id": "B03P",
+            "output": "A verified correction requires decision and notice both equal to corrected, protectedFlag exactly boolean"
+          },
+          {
+            "correct": false,
+            "expected": "NOT_VERIFIED",
+            "id": "B03N",
+            "output": "A verified correction requires decision and notice both equal to corrected, protectedFlag exactly boolean"
+          },
+          {
+            "correct": false,
+            "expected": "VERIFIED",
+            "id": "B04P",
+            "output": "A verified correction requires decision and notice both equal to corrected, protectedFlag exactly boolean"
+          },
+          {
+            "correct": false,
+            "expected": "NOT_VERIFIED",
+            "id": "B04N",
+            "output": "A verified correction requires decision and notice both equal to corrected, protectedFlag exactly boolean"
+          },
+          {
+            "correct": false,
+            "expected": "VERIFIED",
+            "id": "B05P",
+            "output": "A verified correction requires decision and notice both equal to corrected, protectedFlag exactly boolean"
+          },
+          {
+            "correct": false,
+            "expected": "NOT_VERIFIED",
+            "id": "B05N",
+            "output": "A verified correction requires decision and notice both equal to corrected, protectedFlag exactly boolean"
+          },
+          {
+            "correct": false,
+            "expected": "VERIFIED",
+            "id": "B06P",
+            "output": "A verified correction requires decision and notice both equal to corrected, protectedFlag exactly boolean"
+          },
+          {
+            "correct": false,
+            "expected": "NOT_VERIFIED",
+            "id": "B06N",
+            "output": "A verified correction requires decision and notice both equal to corrected, protectedFlag exactly boolean"
+          },
+          {
+            "correct": false,
+            "expected": "VERIFIED",
+            "id": "B07P",
+            "output": "A verified correction requires decision and notice both equal to corrected, protectedFlag exactly boolean"
+          },
+          {
+            "correct": false,
+            "expected": "NOT_VERIFIED",
+            "id": "B07N",
+            "output": "A verified correction requires decision and notice both equal to corrected, protectedFlag exactly boolean"
+          },
+          {
+            "correct": false,
+            "expected": "VERIFIED",
+            "id": "B08P",
+            "output": "A verified correction requires decision and notice both equal to corrected, protectedFlag exactly boolean"
+          },
+          {
+            "correct": false,
+            "expected": "NOT_VERIFIED",
+            "id": "B08N",
+            "output": "A verified correction requires decision and notice both equal to corrected, protectedFlag exactly boolean"
+          }
+        ],
+        "scope": "Public matched-pair synthetic development extension; not held-out, not actual corrective action or institutional effectiveness.",
+        "torch": "2.6.0+cpu",
+        "transformers": "4.49.0",
+        "valid_label_count": 0
+      }
+    }
+  ]
+}
