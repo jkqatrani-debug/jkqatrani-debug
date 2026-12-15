@@ -1,0 +1,25 @@
+name: Open lab structural checks
+on:
+  workflow_dispatch:
+  push:
+    branches: [main, research-lab-v0.1]
+    paths:
+      - '.github/workflows/open-lab-check.yml'
+      - 'scripts/test-open-lab*.mjs'
+      - 'docs/downloads/3gir-open-lab*.json'
+      - 'docs/open-research-lab.html'
+      - 'docs/index.html'
+      - 'docs/api/index.json'
+permissions:
+  contents: read
+jobs:
+  structural:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Run local synthetic and structural checks
+        run: |
+          node --version
+          node scripts/test-open-lab.mjs
+          node scripts/test-open-lab-v02.mjs
