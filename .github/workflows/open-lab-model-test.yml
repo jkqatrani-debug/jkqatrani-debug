@@ -1,0 +1,35 @@
+name: Open lab CPU model pilot
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/open-lab-model-test.yml'
+permissions:
+  contents: read
+jobs:
+  cpu-pilot:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    env:
+      HF_HUB_DISABLE_TELEMETRY: '1'
+      HF_HUB_DISABLE_IMPLICIT_TOKEN: '1'
+      OMP_NUM_THREADS: '2'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install CPU-only dependencies
+        run: |
+          python -m pip install --disable-pip-version-check --index-url https://download.pytorch.org/whl/cpu torch==2.6.0
+          python -m pip install --disable-pip-version-check transformers==4.49.0 huggingface-hub==0.29.3
+      - name: Run real open-weight model on public synthetic development cases
+        run: python scripts/evaluate_open_lab_model.py
+      - name: Preserve complete pilot output
+        uses: actions/upload-artifact@v4
+        with:
+          name: 3gir-cpu-model-pilot
+          path: open-lab-model-results.json
+          if-no-files-found: error
+          retention-days: 7
