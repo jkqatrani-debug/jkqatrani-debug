@@ -58,3 +58,8 @@ Public access does not by itself grant an open reuse license. Consult the applic
 - Archived main revision: [`swh:1:rev:acaec8035b511efda6bc1c9d73d46b3208fffffb`](https://archive.softwareheritage.org/swh:1:rev:acaec8035b511efda6bc1c9d73d46b3208fffffb/), matching [GitHub commit](https://github.com/jkqatrani-debug/jkqatrani-debug/commit/acaec8035b511efda6bc1c9d73d46b3208fffffb) at 08:58:20 UTC; archive branch target and deployed-file integrity verified in the [09:20 UTC run](https://github.com/jkqatrani-debug/jkqatrani-debug/actions/runs/49092036094). Later edits are excluded.
 
 - [International reception directory](docs/external-reception.html): supplementary evidence categories, with deduplication and source-verification limitations. Registry v1.2 includes the ARVAK reference; previous versions retained.
+
+## Open Research & Human Agency Lab (research preview)
+
+- [Lab interface](docs/open-research-lab.html) · [Candidate source audit v0.2](docs/downloads/3gir-open-lab-source-audit-v0.2.json) · [Descriptive results v0.2](docs/downloads/3gir-open-lab-results-v0.2.json) · [Usage and evidence dashboard](docs/research-usage.html).
+- Run `node scripts/test-open-lab.mjs` and `node scripts/test-open-lab-v02.mjs` from a local checkout. These are structural and synthetic software checks, not independent human or model performance results. Seven candidate records are not a representative sample. Website analytics remain unconnected.

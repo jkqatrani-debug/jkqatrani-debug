@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "updated": "2026-12-13",
+  "updated": "2026-12-15",
   "publisher": {
     "name": "Osama S. Qatrani",
     "orcid": "https://orcid.org/0009-0009-1786-8571"
@@ -147,6 +147,36 @@
       ],
       "rights": "No additional reuse license is asserted here; check applicable rights before redistribution.",
       "limitations": "Synthetic examples only; structural checks are not scientific validity, legal conformity or certification."
+    },
+    {
+      "id": "3gir-open-lab",
+      "title": "3GIR Open Research & Human Agency Lab screening supplement",
+      "version": "0.2",
+      "records": 7,
+      "formats": [
+        {
+          "media_type": "application/json",
+          "path": "downloads/3gir-open-lab-source-audit-v0.2.json",
+          "role": "candidate registry"
+        },
+        {
+          "media_type": "application/json",
+          "path": "downloads/3gir-open-lab-results-v0.2.json",
+          "role": "descriptive results"
+        },
+        {
+          "media_type": "application/json",
+          "path": "downloads/3gir-open-lab-v0.1.json",
+          "role": "previous snapshot and synthetic fixtures"
+        },
+        {
+          "media_type": "text/html",
+          "path": "open-research-lab.html",
+          "role": "human-readable"
+        }
+      ],
+      "rights": "Consult original source and repository terms; no new reuse license asserted.",
+      "limitations": "Seven source-screening leads, not independently validated cases. External GAO counts and synthetic fixture checks are separate."
     }
   ]
 }

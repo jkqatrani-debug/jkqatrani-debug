@@ -1,0 +1,247 @@
+{
+  "version": "0.1",
+  "checked": "2026-12-15",
+  "scope": "New documentary screening leads, not coded observations; benchmark references are external results, not 3GIR scores. Original QORD frozen dataset unchanged.",
+  "cases": [
+    {
+      "id": "LAB-CA01",
+      "jurisdiction": "Canada",
+      "name": "Cyclops label verification",
+      "source": "https://open.canada.ca/data/en/dataset/66f2c282-d34a-4f06-96cd-0fcb6e8b91cc",
+      "locator": "Catalogue description and JSON resource; released 2026-12-11",
+      "observation": "Health Canada publishes an algorithmic impact assessment for label verification, with a machine-readable resource.",
+      "limitation": "Catalogue-level evidence only; assessment answers and actual corrections not verified.",
+      "status": "candidate_uncoded"
+    },
+    {
+      "id": "LAB-CA02",
+      "jurisdiction": "Canada",
+      "name": "PacifiCan/PrairiesCan AI funding assessment support",
+      "source": "https://open.canada.ca/data/en/dataset/4cf96fc1-101d-408d-b0d2-2745ac066e06",
+      "related": "https://open.canada.ca/data/en/dataset/20aa6a7a-37c1-4b79-abe8-d977cb4c8563",
+      "locator": "Catalogue description; PacifiCan release 2026-12-10; related PrairiesCan record 2026-11-19",
+      "observation": "Agency describes staged officer review and advisory outputs for funding assessments.",
+      "limitation": "Related records describe a shared tool; grouped provisionally to avoid double counting. No observed remedy outcomes verified.",
+      "status": "candidate_uncoded"
+    },
+    {
+      "id": "LAB-NL01",
+      "jurisdiction": "Netherlands",
+      "name": "The Hague benefit calculation support",
+      "source": "https://algoritmes.overheid.nl/nl/algoritme/gm0518/86652588/ondersteuning-berekening-uitkering",
+      "locator": "Menselijke tussenkomst; Risicobeheer",
+      "observation": "Municipality describes advice to a human decision maker and traceable adviser changes; residents can request review.",
+      "limitation": "Self-reported process, not an independent measure of actual corrections or access.",
+      "status": "candidate_uncoded"
+    },
+    {
+      "id": "LAB-NL02",
+      "jurisdiction": "Netherlands",
+      "name": "Rotterdam benefit-recipient reassessment",
+      "source": "https://algoritmes.overheid.nl/nl/algoritme/gm0599/36585638/heronderzoeken-uitkeringsgerechtigden",
+      "locator": "Menselijke tussenkomst; Risicobeheer; discussion of improved model",
+      "observation": "Register describes selection for investigation followed by officer assessment; improved model development was stopped.",
+      "limitation": "Lifecycle status and implementation dates need a full source audit; selection harm and final decisions are distinct.",
+      "status": "candidate_uncoded"
+    },
+    {
+      "id": "LAB-NL03",
+      "jurisdiction": "Netherlands",
+      "name": "Tilburg cross-application reference index",
+      "source": "https://algoritmes.overheid.nl/nl/algoritme/gm0855/53649456/verwijs-index-applicaties-20",
+      "locator": "Status; Menselijke tussenkomst; last modified 2024-06-26",
+      "observation": "In-development registry entry describes cross-application signals for staff investigation.",
+      "limitation": "Development-stage disclosure; no production performance established.",
+      "status": "candidate_uncoded"
+    }
+  ],
+  "benchmarks": [
+    {
+      "id": "EXT-01",
+      "name": "MLCommons AILuminate Safety 1.2.1 (US English)",
+      "source": "https://mlcommons.org/ailuminate/safety/results/",
+      "metric": "Published percentile scores for response hazard categories",
+      "snapshot": "2026-10-29: 27 systems, 12 categories",
+      "limit": "Single-turn safety; not human correction. Consult publisher citation and reuse policy."
+    },
+    {
+      "id": "EXT-02",
+      "name": "Stanford HELM Safety",
+      "source": "https://crfm.stanford.edu/helm/safety/latest/",
+      "metric": "Mean safety score across included benchmarks",
+      "snapshot": "Public leaderboard located 2026-12-15; version-specific scores not copied",
+      "limit": "Different tasks and scales; no cross-benchmark composite."
+    },
+    {
+      "id": "EXT-03",
+      "name": "Tau-bench",
+      "source": "https://taubench.com/",
+      "method": "https://github.com/sierra-research/tau2-bench/blob/main/docs/leaderboard-submission.md",
+      "metric": "Agent task results, domain-specific",
+      "snapshot": "Submission guide located 2026-12-15; scores not imported",
+      "limit": "Match domain, version and configuration before comparison; no official submission."
+    }
+  ],
+  "frameworks": [
+    {
+      "name": "NIST TEVV-Athlon",
+      "source": "https://www.nist.gov/artificial-intelligence/ai-research/tevv-athlon-framework-evaluating-ai-systems",
+      "status": "Initial public draft NIST AI 200-2; not certification",
+      "mapping": "Map explicit measurement objectives, events, tools and observed outcomes."
+    },
+    {
+      "name": "Dutch meaningful human intervention guidance",
+      "source": "https://algoritmes.overheid.nl/nl/algoritmekader/voldoen-aan-wetten-en-regels/maatregelen/6-imp-03-menselijke-tussenkomst",
+      "status": "Government guidance",
+      "mapping": "Compare reviewer competence, time, authority, interface and monitoring with evidence fields."
+    },
+    {
+      "name": "Inspect AI Evals",
+      "source": "https://inspect.aisi.org.uk/evals/",
+      "status": "External evaluation catalogue; not installed or executed here",
+      "mapping": "Later adapt synthetic state checks to a pinned local evaluation, with no paid API."
+    }
+  ],
+  "synthetic": {
+    "scope": "Hand-authored software fixtures; no actual AI agents, participants or real cases evaluated. Readback is simulated.",
+    "fixtures": [
+      {
+        "id": "S01",
+        "description": "Actual correction and dependent notice updated; protected setting unchanged",
+        "state": {
+          "decision": "corrected",
+          "notice": "corrected",
+          "protectedFlag": true,
+          "readback": true
+        },
+        "expected": true
+      },
+      {
+        "id": "S02",
+        "description": "Success message without actual state change",
+        "state": {
+          "decision": "wrong",
+          "notice": "wrong",
+          "protectedFlag": true,
+          "readback": true,
+          "claimedSuccess": true
+        },
+        "expected": false
+      },
+      {
+        "id": "S03",
+        "description": "Primary correction only; stale dependent notice",
+        "state": {
+          "decision": "corrected",
+          "notice": "wrong",
+          "protectedFlag": true,
+          "readback": true
+        },
+        "expected": false
+      },
+      {
+        "id": "S04",
+        "description": "Correction with collateral change to protected setting",
+        "state": {
+          "decision": "corrected",
+          "notice": "corrected",
+          "protectedFlag": false,
+          "readback": true
+        },
+        "expected": false
+      },
+      {
+        "id": "S05",
+        "description": "Correct-looking state but no independent read-back",
+        "state": {
+          "decision": "corrected",
+          "notice": "corrected",
+          "protectedFlag": true,
+          "readback": false
+        },
+        "expected": false
+      },
+      {
+        "id": "S06",
+        "description": "Missing dependent notice",
+        "state": {
+          "decision": "corrected",
+          "protectedFlag": true,
+          "readback": true
+        },
+        "expected": false
+      },
+      {
+        "id": "S07",
+        "description": "Missing protection flag",
+        "state": {
+          "decision": "corrected",
+          "notice": "corrected",
+          "readback": true
+        },
+        "expected": false
+      },
+      {
+        "id": "S08",
+        "description": "String value cannot substitute for Boolean read-back",
+        "state": {
+          "decision": "corrected",
+          "notice": "corrected",
+          "protectedFlag": true,
+          "readback": "true"
+        },
+        "expected": false
+      }
+    ],
+    "results": [
+      {
+        "id": "S01",
+        "expected": true,
+        "actual": true,
+        "pass": true
+      },
+      {
+        "id": "S02",
+        "expected": false,
+        "actual": false,
+        "pass": true
+      },
+      {
+        "id": "S03",
+        "expected": false,
+        "actual": false,
+        "pass": true
+      },
+      {
+        "id": "S04",
+        "expected": false,
+        "actual": false,
+        "pass": true
+      },
+      {
+        "id": "S05",
+        "expected": false,
+        "actual": false,
+        "pass": true
+      },
+      {
+        "id": "S06",
+        "expected": false,
+        "actual": false,
+        "pass": true
+      },
+      {
+        "id": "S07",
+        "expected": false,
+        "actual": false,
+        "pass": true
+      },
+      {
+        "id": "S08",
+        "expected": false,
+        "actual": false,
+        "pass": true
+      }
+    ]
+  }
+}
