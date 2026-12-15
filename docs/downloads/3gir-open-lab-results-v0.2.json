@@ -1,0 +1,72 @@
+{
+  "version": "0.2",
+  "date": "2026-12-15",
+  "scope": "Descriptive counts calculated from existing seven candidate records; no independent effectiveness validation. Prior source-audit descriptions retained, not freshly confirmed in this session. External GAO figures separate from lab fixtures and candidate cases.",
+  "source": "3gir-open-lab-source-audit-v0.2.json",
+  "summary": {
+    "total": 7,
+    "declaredHumanRole": 6,
+    "declaredReviewRoute": 2,
+    "independentlyVerifiedRemedies": 0,
+    "lifecycle": {
+      "in_development_as_reported": 1,
+      "in_use_as_reported": 3,
+      "not_established": 2,
+      "retired_as_reported": 1
+    }
+  },
+  "external_reports": [
+    {
+      "id": "EXT-GAO-2025",
+      "kind": "external_documentary_report",
+      "source": "https://www.gao.gov/products/gao-25-107653",
+      "published": "2025-07-29",
+      "locator": "What GAO Found; 11 selected agencies with AI inventories",
+      "population": "11 selected U.S. federal agencies",
+      "counts": [
+        {
+          "year": 2023,
+          "all_ai": 571,
+          "generative_ai": 32
+        },
+        {
+          "year": 2024,
+          "all_ai": 1110,
+          "generative_ai": 282
+        }
+      ],
+      "limit": "Reported use cases, not unique models or measures of oversight effectiveness. Not a representative international sample or 3GIR results."
+    }
+  ],
+  "benchmarks": [
+    {
+      "id": "EXT-01",
+      "name": "MLCommons AILuminate Safety 1.2.1 (US English)",
+      "source": "https://mlcommons.org/ailuminate/safety/results/",
+      "metric": "Publisher's safety assessment; consult original for metric definition",
+      "snapshot": "2026-10-29: 27 systems, 12 categories",
+      "limit": "Single-turn safety; not human correction. Consult publisher citation and reuse policy."
+    },
+    {
+      "id": "EXT-02",
+      "name": "Stanford HELM Safety",
+      "source": "https://crfm.stanford.edu/helm/safety/latest/",
+      "metric": "Benchmark-specific safety results; consult original for metric definition",
+      "snapshot": "Public leaderboard located 2026-12-15; version-specific scores not copied",
+      "limit": "Different tasks and scales; no cross-benchmark composite."
+    },
+    {
+      "id": "EXT-03",
+      "name": "Tau-bench",
+      "source": "https://taubench.com/",
+      "method": "https://github.com/sierra-research/tau2-bench/blob/main/docs/leaderboard-submission.md",
+      "metric": "Agent task results, domain-specific",
+      "snapshot": "Submission guide located 2026-12-15; scores not imported",
+      "limit": "Match domain, version and configuration before comparison; no official submission."
+    }
+  ],
+  "synthetic": {
+    "scope": "Deterministic fixture checks; not performance of real models or people.",
+    "fixtureCount": 8
+  }
+}
