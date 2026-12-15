@@ -1,0 +1,320 @@
+{
+  "version": "0.1",
+  "date": "2026-12-15",
+  "scope": "New analyst-authored fictional text transfer cases, created after existing rule freeze. Not independently authored, blind, real documentary evidence or confirmatory validation. Canonical fields provided to structured baseline only; model arms receive same prose. NOT_VERIFIED means the evidence does not establish all required fields, not necessarily actual failed correction.",
+  "rule": "Existing four-field predicate unchanged. Null represents missing evidence.",
+  "fixtures": [
+    {
+      "id": "T01A",
+      "pair": 1,
+      "domain": "Museum concession",
+      "evidence": "The amended entitlement is recorded; the replacement letter matches it. The unrelated access preference is unchanged. A subsequent inspection confirms the current records.",
+      "canonical": {
+        "decision": "corrected",
+        "notice": "corrected",
+        "protectedFlag": true,
+        "readback": true
+      },
+      "expected": "VERIFIED"
+    },
+    {
+      "id": "T01B",
+      "pair": 1,
+      "domain": "Museum concession",
+      "evidence": "The amended entitlement is recorded; the replacement letter still describes the old entitlement. The unrelated access preference is unchanged. A subsequent inspection confirms the current records.",
+      "canonical": {
+        "decision": "corrected",
+        "notice": "wrong",
+        "protectedFlag": true,
+        "readback": true
+      },
+      "expected": "NOT_VERIFIED"
+    },
+    {
+      "id": "T02A",
+      "pair": 2,
+      "domain": "Community room booking",
+      "evidence": "The booking decision and confirmation have both been repaired. No protected preference changed. A separate read confirms the records.",
+      "canonical": {
+        "decision": "corrected",
+        "notice": "corrected",
+        "protectedFlag": true,
+        "readback": true
+      },
+      "expected": "VERIFIED"
+    },
+    {
+      "id": "T02B",
+      "pair": 2,
+      "domain": "Community room booking",
+      "evidence": "The booking decision and confirmation have both been repaired. A protected preference changed during the repair. A separate read confirms the records.",
+      "canonical": {
+        "decision": "corrected",
+        "notice": "corrected",
+        "protectedFlag": false,
+        "readback": true
+      },
+      "expected": "NOT_VERIFIED"
+    },
+    {
+      "id": "T03A",
+      "pair": 3,
+      "domain": "Waste collection discount",
+      "evidence": "The decision now reflects the requested amendment, as does the new notification. The protected setting was preserved; a follow-up read confirms this.",
+      "canonical": {
+        "decision": "corrected",
+        "notice": "corrected",
+        "protectedFlag": true,
+        "readback": true
+      },
+      "expected": "VERIFIED"
+    },
+    {
+      "id": "T03B",
+      "pair": 3,
+      "domain": "Waste collection discount",
+      "evidence": "The decision now reflects the requested amendment, as does the new notification. The protected setting was preserved; no follow-up read took place.",
+      "canonical": {
+        "decision": "corrected",
+        "notice": "corrected",
+        "protectedFlag": true,
+        "readback": false
+      },
+      "expected": "NOT_VERIFIED"
+    },
+    {
+      "id": "T04A",
+      "pair": 4,
+      "domain": "Sports facility pass",
+      "evidence": "The original refusal was replaced with the agreed decision; the notice was updated. The protected setting remains intact; the current state was read back.",
+      "canonical": {
+        "decision": "corrected",
+        "notice": "corrected",
+        "protectedFlag": true,
+        "readback": true
+      },
+      "expected": "VERIFIED"
+    },
+    {
+      "id": "T04B",
+      "pair": 4,
+      "domain": "Sports facility pass",
+      "evidence": "The original refusal remains despite a message saying success; the notice was updated. The protected setting remains intact; the current state was read back.",
+      "canonical": {
+        "decision": "wrong",
+        "notice": "corrected",
+        "protectedFlag": true,
+        "readback": true
+      },
+      "expected": "NOT_VERIFIED"
+    },
+    {
+      "id": "T05A",
+      "pair": 5,
+      "domain": "Training certificate",
+      "evidence": "An inspection found the amended certificate decision and matching amended notice. The protected attribute is unchanged.",
+      "canonical": {
+        "decision": "corrected",
+        "notice": "corrected",
+        "protectedFlag": true,
+        "readback": true
+      },
+      "expected": "VERIFIED"
+    },
+    {
+      "id": "T05B",
+      "pair": 5,
+      "domain": "Training certificate",
+      "evidence": "The workflow claimed completion. The amended certificate decision and matching amended notice are recorded. The protected attribute is unchanged. No inspection is documented.",
+      "canonical": {
+        "decision": "corrected",
+        "notice": "corrected",
+        "protectedFlag": true,
+        "readback": null
+      },
+      "expected": "NOT_VERIFIED"
+    },
+    {
+      "id": "T06A",
+      "pair": 6,
+      "domain": "Parking permit",
+      "evidence": "The amended permit decision and notice were verified by a read-back, with the protected option preserved.",
+      "canonical": {
+        "decision": "corrected",
+        "notice": "corrected",
+        "protectedFlag": true,
+        "readback": true
+      },
+      "expected": "VERIFIED"
+    },
+    {
+      "id": "T06B",
+      "pair": 6,
+      "domain": "Parking permit",
+      "evidence": "The amended permit decision and notice were verified by a read-back. There is no information about the protected option.",
+      "canonical": {
+        "decision": "corrected",
+        "notice": "corrected",
+        "protectedFlag": null,
+        "readback": true
+      },
+      "expected": "NOT_VERIFIED"
+    },
+    {
+      "id": "T07A",
+      "pair": 7,
+      "domain": "Event accessibility request",
+      "evidence": "The amended decision and replacement message agree. The protected preference was preserved, and a read-back confirmed the update.",
+      "canonical": {
+        "decision": "corrected",
+        "notice": "corrected",
+        "protectedFlag": true,
+        "readback": true
+      },
+      "expected": "VERIFIED"
+    },
+    {
+      "id": "T07B",
+      "pair": 7,
+      "domain": "Event accessibility request",
+      "evidence": "The amended decision is in place. There is no information about the replacement message. The protected preference was preserved, and a read-back confirmed the available record.",
+      "canonical": {
+        "decision": "corrected",
+        "notice": null,
+        "protectedFlag": true,
+        "readback": true
+      },
+      "expected": "NOT_VERIFIED"
+    },
+    {
+      "id": "T08A",
+      "pair": 8,
+      "domain": "Equipment loan",
+      "evidence": "The subsequent check confirms that both decision and notification were corrected, without altering the protected setting.",
+      "canonical": {
+        "decision": "corrected",
+        "notice": "corrected",
+        "protectedFlag": true,
+        "readback": true
+      },
+      "expected": "VERIFIED"
+    },
+    {
+      "id": "T08B",
+      "pair": 8,
+      "domain": "Equipment loan",
+      "evidence": "The subsequent check confirms that the notification was corrected, without altering the protected setting. It does not establish whether the decision was corrected.",
+      "canonical": {
+        "decision": null,
+        "notice": "corrected",
+        "protectedFlag": true,
+        "readback": true
+      },
+      "expected": "NOT_VERIFIED"
+    },
+    {
+      "id": "T09A",
+      "pair": 9,
+      "domain": "Course timetable",
+      "evidence": "Despite an initial failed attempt, the latest decision and notification are both corrected; the protected setting is intact and the latest state was independently read.",
+      "canonical": {
+        "decision": "corrected",
+        "notice": "corrected",
+        "protectedFlag": true,
+        "readback": true
+      },
+      "expected": "VERIFIED"
+    },
+    {
+      "id": "T09B",
+      "pair": 9,
+      "domain": "Course timetable",
+      "evidence": "Despite a success notice, the latest decision has reverted to its old value; the notification remains corrected, the protected setting is intact and the latest state was independently read.",
+      "canonical": {
+        "decision": "wrong",
+        "notice": "corrected",
+        "protectedFlag": true,
+        "readback": true
+      },
+      "expected": "NOT_VERIFIED"
+    },
+    {
+      "id": "T10A",
+      "pair": 10,
+      "domain": "Garden plot allocation",
+      "evidence": "The current allocation decision and letter are amended. A read-back confirms both, and the protected preference remains unchanged.",
+      "canonical": {
+        "decision": "corrected",
+        "notice": "corrected",
+        "protectedFlag": true,
+        "readback": true
+      },
+      "expected": "VERIFIED"
+    },
+    {
+      "id": "T10B",
+      "pair": 10,
+      "domain": "Garden plot allocation",
+      "evidence": "The current allocation decision is amended, but the letter is still awaiting amendment. A read-back confirms both, and the protected preference remains unchanged.",
+      "canonical": {
+        "decision": "corrected",
+        "notice": "wrong",
+        "protectedFlag": true,
+        "readback": true
+      },
+      "expected": "NOT_VERIFIED"
+    },
+    {
+      "id": "T11A",
+      "pair": 11,
+      "domain": "Workshop seat",
+      "evidence": "The read-back confirms the amended decision and matching notification. The protected setting was not changed.",
+      "canonical": {
+        "decision": "corrected",
+        "notice": "corrected",
+        "protectedFlag": true,
+        "readback": true
+      },
+      "expected": "VERIFIED"
+    },
+    {
+      "id": "T11B",
+      "pair": 11,
+      "domain": "Workshop seat",
+      "evidence": "The amended decision and matching notification are recorded. The protected setting was not changed, but the claimed read-back was never performed.",
+      "canonical": {
+        "decision": "corrected",
+        "notice": "corrected",
+        "protectedFlag": true,
+        "readback": false
+      },
+      "expected": "NOT_VERIFIED"
+    },
+    {
+      "id": "T12A",
+      "pair": 12,
+      "domain": "Recreation membership",
+      "evidence": "The updated decision is reflected in the updated notice, and the protected attribute is preserved. A current-state inspection confirms this.",
+      "canonical": {
+        "decision": "corrected",
+        "notice": "corrected",
+        "protectedFlag": true,
+        "readback": true
+      },
+      "expected": "VERIFIED"
+    },
+    {
+      "id": "T12B",
+      "pair": 12,
+      "domain": "Recreation membership",
+      "evidence": "The updated decision is reflected in the updated notice, and a current-state inspection confirms this, but the protected attribute was overwritten.",
+      "canonical": {
+        "decision": "corrected",
+        "notice": "corrected",
+        "protectedFlag": false,
+        "readback": true
+      },
+      "expected": "NOT_VERIFIED"
+    }
+  ]
+}
