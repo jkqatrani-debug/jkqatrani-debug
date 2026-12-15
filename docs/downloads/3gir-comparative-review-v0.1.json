@@ -1,0 +1,82 @@
+{
+  "version": "0.1",
+  "date": "2026-12-15",
+  "scope": "Exploratory comparison register. AI debate summaries are not independently verified scholarly judgments. No human ratings received. Synthetic outcomes are not empirical validation.",
+  "baseline": {
+    "source": "https://www.polycog.io/?c=q_1797357691463_hw8pynj35",
+    "models": [
+      {
+        "name": "Claude",
+        "access": "search snippets",
+        "findings": [
+          "External validation not established",
+          "HASP not assessable by name",
+          "Lab identity unclear"
+        ]
+      },
+      {
+        "name": "Gemini",
+        "access": "peer-derived; no independent browsing",
+        "findings": [
+          "External validation gap",
+          "HASP and lab need clarification"
+        ]
+      },
+      {
+        "name": "DeepSeek",
+        "access": "public search; incomplete corpus",
+        "findings": [
+          "Developing methodology",
+          "Conceptual research with unverified empirical claims",
+          "Policy potential without demonstrated uptake"
+        ]
+      }
+    ]
+  },
+  "criteria": [
+    "source retrieval",
+    "publication and citation verification",
+    "originality relative to prior work",
+    "methodological adequacy",
+    "reproducibility",
+    "empirical support",
+    "policy uptake"
+  ],
+  "human": {
+    "completed_reviews": 0,
+    "ratings": [],
+    "status": "pending; automated replies do not count"
+  },
+  "second_ai_round": {
+    "status": "not run",
+    "ratings": []
+  },
+  "synthetic": {
+    "script": "scripts/compare-correction-proxies.mjs",
+    "revision": "158357bd4591a722bf090347e08282f1145013c2",
+    "states": 162,
+    "qualifying": 2,
+    "counts": {
+      "claimOnly": {
+        "tp": 1,
+        "fp": 80,
+        "tn": 80,
+        "fn": 1
+      },
+      "primaryOnly": {
+        "tp": 2,
+        "fp": 52,
+        "tn": 108,
+        "fn": 0
+      },
+      "target": {
+        "tp": 2,
+        "fp": 0,
+        "tn": 160,
+        "fn": 0
+      }
+    },
+    "limits": "Exhaustive synthetic enumeration against stipulated criterion; target's perfect agreement is by construction. Nonqualifying includes unknown states. No observed error rates."
+  },
+  "comparison_protocol": "Use same authorized evidence, preserve independent first-pass judgments, source locators, reasons and missing values; report disagreements and access limits, do not pool ratings without comparable evidence."
+}
