@@ -15,6 +15,21 @@ Inputs: [v0.1 fixtures](3gir-open-lab-v0.1.json), [v0.2 audit](3gir-open-lab-sou
 ## Originality and adversarial review
 Prior art to address includes [EU AI Act Article 14](https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-14) (monitoring, interpretation, override and interruption) and [2019 EU human agency and oversight guidance](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:52019DC0168). Compare practical outcomes and operationalization, not mere terminology. Do not claim originality of oversight or override themselves. This preliminary overlap check does not establish novelty.
 
+## Comparative literature checkpoint (15 December 2026)
+Public sources located and abstracts reviewed; this is a preliminary overlap map, not a systematic review or a disclosure of any unpublished manuscript.
+
+| Prior work | Established overlap | Question for independent reassessment |
+| --- | --- | --- |
+| [Santoni de Sio and van den Hoven (2018)](https://doi.org/10.3389/frobt.2018.00015) | Meaningful human control: responsiveness to reasons and traceable human responsibility. | Does the proposed work provide a distinct operational measure beyond these conditions? |
+| [Alfrink et al. (2022 online; 2023 issue)](https://doi.org/10.1007/s11023-022-09611-z) | Contestability, interactive correction, explanation, review requests and scrutiny across the lifecycle. | Compare like-for-like mechanisms; test incremental explanatory or measurement value rather than renamed features. |
+| [Siebert et al. (2022 online; 2023 issue)](https://doi.org/10.1007/s43681-022-00167-3) | Actionable design properties connecting authority, ability, representations and responsibility. | Can a controlled task distinguish formally available controls from successful use? |
+| [Zhu et al. (2026)](https://doi.org/10.1007/s43681-026-01147-7) | Operative and evaluative agency; verification, steering, substitution and assessment criteria. | Is there a measurable improvement over their design and evaluation approach on the same tasks? |
+| [Mechanism–Institution–Control framework (2026)](https://doi.org/10.1038/s44573-026-00053-7) | Institution-specific accountability, evidence access, reviewer authority and traceable correction. | Compare scopes, outcomes, rival explanations and limitations; avoid conflating a conceptual model with empirical validation. |
+
+**Review decision:** overlap is substantial. A defensible contribution must be stated narrowly and tested against strong alternatives; chronology alone does not establish priority, influence or copying. A full-text, clause-level comparison remains pending.
+
+**Public discovery recheck:** the LAW & PASS publisher record and the BMC Medical Ethics reference 35 were independently retrieved again; [PubMed Central corroborates the citation](https://pmc.ncbi.nlm.nih.gov/articles/PMC13602681/). Public lab and packet URLs and OSF registration were not accessible via the external check; no inference about uptime or registration status is warranted.
+
 ## Reassessment procedure (proposed; not executed)
 1. Run a public discovery test without supplied URLs; report retrieval and dates.
 2. Run evidence-assisted review with the public links above and require source-level verification. Mark inaccessible, contradicted, supported and not assessable separately.
