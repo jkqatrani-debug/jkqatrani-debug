@@ -131,6 +131,8 @@ jobs:
               qord_paths = ["downloads/qord-cases-v0.1.json", "downloads/qord-cases-v0.1.csv", "downloads/qord-source-rechecks-2026-12-13.json", "downloads/qord-international-candidates-2026-12-13.json"]
               expected_qord = {p: get(raw+p) for p in qord_paths}
               expected_deployment = {"api/citations.json": expected_registry, "downloads/SHA256SUMS": expected_manifest, "sitemap.xml": expected_sitemap, "index.html": expected_home, "research-hub.html": expected_hub, **expected_evidence, **expected_projects, **expected_qord}
+              lab_paths = ["open-research-lab.html", "downloads/3gir-open-lab-v0.1.json", "downloads/3gir-open-lab-source-audit-v0.2.json", "downloads/3gir-open-lab-results-v0.2.json", "api/index.json"]
+              expected_deployment.update({p: get(raw+p) for p in lab_paths})
               for attempt in range(12):
                   try:
                       mismatches = []
@@ -161,7 +163,7 @@ jobs:
               catalogue = json.loads(get(base+"api/index.json"))
               for dataset in catalogue["datasets"]:
                   for f in dataset["formats"]:
-                      assert f["path"].startswith(("api/","downloads/")) or f["path"]=="citation-registry.html"
+                      assert f["path"].startswith(("api/","downloads/")) or f["path"] in {"citation-registry.html", "open-research-lab.html"}, "Unexpected catalogue path: "+f["path"]
                       get(base+f["path"])
               print("Registry and catalogue checks passed:",len(rows))
               from html.parser import HTMLParser
@@ -275,7 +277,7 @@ jobs:
                   except Exception as e:
                       errors.append(url+": "+str(e))
           except Exception as e:
-              errors.append("Site integrity: "+str(e))
+              errors.append("Site integrity: "+repr(e))
           try:
               a = json.loads(get("https://archive.softwareheritage.org/api/1/origin/save/2756327/"))
               assert a.get("origin_url") == "https://github.com/jkqatrani-debug/jkqatrani-debug"
