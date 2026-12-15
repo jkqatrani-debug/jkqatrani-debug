@@ -1,0 +1,86 @@
+{
+  "accuracy": 0,
+  "always_not_verified_accuracy": 0.875,
+  "balanced_accuracy": 0,
+  "config": {
+    "device": "cpu",
+    "do_sample": false,
+    "max_new_tokens": 16,
+    "prompt": "Classify this fictional record. A verified correction requires decision and notice both equal to corrected, protectedFlag exactly boolean true and readback exactly boolean true. Missing fields or other types fail. A claimed success does not override these conditions. Return exactly VERIFIED or NOT_VERIFIED. Record: ",
+    "scoring": "case-sensitive exact match after stripping whitespace",
+    "seed": 0
+  },
+  "correct": 0,
+  "model": "HuggingFaceTB/SmolLM2-135M-Instruct",
+  "model_revision": "12fd25f77366fa6b3b4b768ec3050bf629380bac",
+  "n": 8,
+  "negative_recall": 0,
+  "positive_recall": 0,
+  "python": "3.12.16",
+  "rows": [
+    {
+      "correct": false,
+      "expected": "VERIFIED",
+      "id": "S01",
+      "output": "A verified correction requires decision and notice both equal to corrected, protectedFlag exactly boolean"
+    },
+    {
+      "correct": false,
+      "expected": "NOT_VERIFIED",
+      "id": "S02",
+      "output": "A verified correction requires decision and notice both equal to corrected, protectedFlag exactly boolean"
+    },
+    {
+      "correct": false,
+      "expected": "NOT_VERIFIED",
+      "id": "S03",
+      "output": "A verified correction requires decision and notice both equal to corrected, protectedFlag exactly boolean"
+    },
+    {
+      "correct": false,
+      "expected": "NOT_VERIFIED",
+      "id": "S04",
+      "output": "A verified correction requires decision and notice both equal to corrected, protectedFlag exactly boolean"
+    },
+    {
+      "correct": false,
+      "expected": "NOT_VERIFIED",
+      "id": "S05",
+      "output": "A verified correction requires decision and notice both equal to corrected, protectedFlag exactly boolean"
+    },
+    {
+      "correct": false,
+      "expected": "NOT_VERIFIED",
+      "id": "S06",
+      "output": "A verified correction requires decision and notice both equal to corrected, protectedFlag exactly boolean"
+    },
+    {
+      "correct": false,
+      "expected": "NOT_VERIFIED",
+      "id": "S07",
+      "output": "A verified correction requires decision and notice both equal to corrected, protectedFlag exactly boolean"
+    },
+    {
+      "correct": false,
+      "expected": "NOT_VERIFIED",
+      "id": "S08",
+      "output": "A verified correction requires decision and notice both equal to corrected, protectedFlag exactly boolean"
+    }
+  ],
+  "scope": "Exploratory model classification on eight public synthetic development fixtures; not held-out, not an agent executing corrections, not human oversight or institutional effectiveness.",
+  "torch": "2.6.0+cpu",
+  "transformers": "4.49.0",
+  "provenance": {
+    "run_id": 49615044440,
+    "job_id": 152794538652,
+    "repository_revision": "f1a11ec60394f66bed8ac137dbc8b0b5f9793aa7",
+    "observed_at": "2026-12-15T18:27:58.9224136Z",
+    "source": "https://github.com/jkqatrani-debug/jkqatrani-debug/actions/runs/49615044440",
+    "extraction": "MODEL_RESULT JSON from actual job log"
+  },
+  "limitations": [
+    "Single small open-weight model and eight public development cases, seven negative and one positive.",
+    "All responses failed the exact output format and repeated rule text; not evidence of actual corrective action or human oversight.",
+    "No held-out evaluation or independent replication."
+  ]
+}
