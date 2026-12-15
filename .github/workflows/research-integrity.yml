@@ -104,7 +104,7 @@ jobs:
           PY
   public-checks:
     runs-on: ubuntu-latest
-    timeout-minutes: 8
+    timeout-minutes: 12
     steps:
       - name: Check deployed research records and external identifiers
         run: |
@@ -112,10 +112,35 @@ jobs:
           import urllib.request, json, csv, io, hashlib, os, time, re, xml.etree.ElementTree as ET
           base = "https://jkqatrani-debug.github.io/jkqatrani-debug/"
           errors = []
+          import urllib.error, socket, http.client, errno, time
+          def transient(exc):
+              if isinstance(exc, urllib.error.HTTPError):
+                  return exc.code in {408, 429, 500, 502, 503, 504}
+              reason = exc.reason if isinstance(exc, urllib.error.URLError) else exc
+              if isinstance(reason, socket.gaierror):
+                  return reason.errno == socket.EAI_AGAIN
+              return isinstance(reason, (TimeoutError, ConnectionError, http.client.IncompleteRead, http.client.RemoteDisconnected)) or (
+                  isinstance(reason, OSError) and reason.errno in {errno.ETIMEDOUT, errno.ECONNRESET, errno.ECONNREFUSED, errno.EHOSTUNREACH, errno.ENETUNREACH})
           def get(url):
-              req = urllib.request.Request(url, headers={"User-Agent":"Qatrani-research-integrity/1.0","Accept":"*/*"})
-              with urllib.request.urlopen(req, timeout=12) as r:
-                  return r.read()
+              req = urllib.request.Request(url, headers={"User-Agent":"Qatrani-research-integrity/1.0","Accept":"*/*","Cache-Control":"no-cache"})
+              for attempt in range(1, 4):
+                  try:
+                      with urllib.request.urlopen(req, timeout=12) as r:
+                          return r.read()
+                  except (OSError, http.client.HTTPException) as exc:
+                      if not transient(exc):
+                          raise
+                      if attempt == 3:
+                          raise RuntimeError("EXTERNAL_UNVERIFIED after 3 attempts: "+url) from exc
+                      delay = 2 ** attempt
+                      if isinstance(exc, urllib.error.HTTPError):
+                          retry_after = exc.headers.get("Retry-After", "") if exc.headers else ""
+                          if retry_after.isdigit():
+                              if int(retry_after) > 30:
+                                  raise RuntimeError("EXTERNAL_UNVERIFIED: server requested longer retry delay: "+url) from exc
+                              delay = max(delay, int(retry_after))
+                      print("Transient network failure:", url, "attempt", attempt, "of 3:", repr(exc), "retry in", delay, "seconds", flush=True)
+                      time.sleep(delay)
           try:
               revision = os.environ["GITHUB_SHA"]
               raw = "https://raw.githubusercontent.com/jkqatrani-debug/jkqatrani-debug/"+revision+"/docs/"
@@ -302,7 +327,10 @@ jobs:
           try:
               manifest = get(base+"downloads/SHA256SUMS").decode().splitlines()
               expected_names = {"citation-registry-v1.0.json","citation-registry-v1.0.csv","citation-registry-v1.1.json","citation-registry-v1.1.csv","citation-registry-v1.2.json","citation-registry-v1.2.csv","dacb-assessment-v1.0.0.html","algorithmic-colonialism-diagnostic-v1.0.0.html","3gir-mecr-toolkit-v1.0.0.html"}
-              expected_names.update("citation-registry-v"+version+suffix for suffix in (".json", ".csv"))
+              # Read the expected version independently of the deployment check above.
+              manifest_registry = json.loads(get("https://raw.githubusercontent.com/jkqatrani-debug/jkqatrani-debug/"+os.environ["GITHUB_SHA"]+"/docs/api/citations.json"))
+              manifest_version = manifest_registry.get("dataset_version", "1.0")
+              expected_names.update("citation-registry-v"+manifest_version+suffix for suffix in (".json", ".csv"))
               assert len(manifest) == len(expected_names) and {line.split()[1] for line in manifest} == expected_names, "Unexpected manifest entries"
               for line in manifest:
                   digest, filename = line.split()
@@ -318,7 +346,7 @@ jobs:
           PY
   zenodo-file-check:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 8
     steps:
       - name: Compare original deposit files with repository revision (read only)
         run: |
@@ -326,12 +354,37 @@ jobs:
           import os, json, hashlib, urllib.request, urllib.parse
           revision = os.environ["GITHUB_SHA"]
           raw = "https://raw.githubusercontent.com/jkqatrani-debug/jkqatrani-debug/"+revision+"/docs/downloads/"
+          import urllib.error, socket, http.client, errno, time
+          def transient(exc):
+              if isinstance(exc, urllib.error.HTTPError):
+                  return exc.code in {408, 429, 500, 502, 503, 504}
+              reason = exc.reason if isinstance(exc, urllib.error.URLError) else exc
+              if isinstance(reason, socket.gaierror):
+                  return reason.errno == socket.EAI_AGAIN
+              return isinstance(reason, (TimeoutError, ConnectionError, http.client.IncompleteRead, http.client.RemoteDisconnected)) or (
+                  isinstance(reason, OSError) and reason.errno in {errno.ETIMEDOUT, errno.ECONNRESET, errno.ECONNREFUSED, errno.EHOSTUNREACH, errno.ENETUNREACH})
           def get(url):
-              req = urllib.request.Request(url, headers={"User-Agent":"Qatrani-research-integrity/1.0","Accept":"*/*"})
-              with urllib.request.urlopen(req,timeout=20) as r:
-                  data = r.read(20_000_001)
-              if len(data)>20_000_000: raise ValueError("File exceeds audit limit")
-              return data
+              req = urllib.request.Request(url, headers={"User-Agent":"Qatrani-research-integrity/1.0","Accept":"*/*","Cache-Control":"no-cache"})
+              for attempt in range(1, 4):
+                  try:
+                      with urllib.request.urlopen(req, timeout=20) as r:
+                          data = r.read(20_000_001)
+                      if len(data)>20_000_000: raise ValueError("File exceeds audit limit")
+                      return data
+                  except (OSError, http.client.HTTPException) as exc:
+                      if not transient(exc):
+                          raise
+                      if attempt == 3:
+                          raise RuntimeError("EXTERNAL_UNVERIFIED after 3 attempts: "+url) from exc
+                      delay = 2 ** attempt
+                      if isinstance(exc, urllib.error.HTTPError):
+                          retry_after = exc.headers.get("Retry-After", "") if exc.headers else ""
+                          if retry_after.isdigit():
+                              if int(retry_after) > 30:
+                                  raise RuntimeError("EXTERNAL_UNVERIFIED: server requested longer retry delay: "+url) from exc
+                              delay = max(delay, int(retry_after))
+                      print("Transient network failure:", url, "attempt", attempt, "of 3:", repr(exc), "retry in", delay, "seconds", flush=True)
+                      time.sleep(delay)
           problems = []
           for record_id, filename in [("25136682","dacb-assessment-v1.0.0.html"),("25137332","algorithmic-colonialism-diagnostic-v1.0.0.html"),("25137584","3gir-mecr-toolkit-v1.0.0.html")]:
               try:
