@@ -1,0 +1,44 @@
+name: Open lab prospective transfer comparison
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/open-lab-transfer-comparison.yml'
+permissions:
+  contents: read
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - model: HuggingFaceTB/SmolLM2-1.7B-Instruct
+            slug: smollm2
+          - model: Qwen/Qwen2.5-1.5B-Instruct
+            slug: qwen
+    env:
+      HF_HUB_DISABLE_TELEMETRY: '1'
+      HF_HUB_DISABLE_IMPLICIT_TOKEN: '1'
+      OMP_NUM_THREADS: '2'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install CPU-only dependencies
+        run: |
+          python -m pip install --disable-pip-version-check --index-url https://download.pytorch.org/whl/cpu torch==2.6.0
+          python -m pip install --disable-pip-version-check transformers==4.49.0 huggingface-hub==0.29.3
+      - name: Evaluate frozen prospective synthetic transfer sample
+        env:
+          MODEL: ${{ matrix.model }}
+        run: python scripts/evaluate_open_lab_transfer.py --model "$MODEL"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: 3gir-transfer-${{ matrix.slug }}
+          path: open-lab-transfer-results.json
+          if-no-files-found: error
+          retention-days: 7
