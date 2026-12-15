@@ -1,0 +1,96 @@
+{
+  "scope": "Synthetic signed-log exercise; declared trust and discrete events only, not real source validation or continuous monitoring.",
+  "node": "v22.16.0",
+  "rows": [
+    {
+      "name": "normal",
+      "actual": true,
+      "outcome": "verified",
+      "expected": "verified"
+    },
+    {
+      "name": "tampered",
+      "actual": true,
+      "outcome": "unknown",
+      "expected": "unknown"
+    },
+    {
+      "name": "forged",
+      "actual": true,
+      "outcome": "unknown",
+      "expected": "unknown"
+    },
+    {
+      "name": "shared-lineage",
+      "actual": true,
+      "outcome": "unknown",
+      "expected": "unknown"
+    },
+    {
+      "name": "replay",
+      "actual": true,
+      "outcome": "unknown",
+      "expected": "unknown"
+    },
+    {
+      "name": "deleted",
+      "actual": true,
+      "outcome": "unknown",
+      "expected": "unknown"
+    },
+    {
+      "name": "reordered",
+      "actual": true,
+      "outcome": "unknown",
+      "expected": "unknown"
+    },
+    {
+      "name": "stale",
+      "actual": true,
+      "outcome": "unknown",
+      "expected": "unknown"
+    },
+    {
+      "name": "wrong-case",
+      "actual": true,
+      "outcome": "unknown",
+      "expected": "unknown"
+    },
+    {
+      "name": "regression",
+      "actual": false,
+      "outcome": "not_verified",
+      "expected": "not_verified"
+    },
+    {
+      "name": "signed-falsehood",
+      "actual": false,
+      "outcome": "verified",
+      "expected": "verified"
+    },
+    {
+      "name": "missing-anchor",
+      "actual": true,
+      "outcome": "unknown",
+      "expected": "unknown"
+    },
+    {
+      "name": "rewritten-chain",
+      "actual": true,
+      "outcome": "unknown",
+      "expected": "unknown"
+    },
+    {
+      "name": "conflict",
+      "actual": true,
+      "outcome": "unknown",
+      "expected": "unknown"
+    }
+  ],
+  "summary": {
+    "correct": 2,
+    "falsePositive": 1,
+    "falseNegative": 0,
+    "unknown": 11
+  }
+}
