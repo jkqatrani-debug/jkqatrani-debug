@@ -63,3 +63,11 @@ Public access does not by itself grant an open reuse license. Consult the applic
 
 - [Lab interface](docs/open-research-lab.html) · [Candidate source audit v0.2](docs/downloads/3gir-open-lab-source-audit-v0.2.json) · [Descriptive results v0.2](docs/downloads/3gir-open-lab-results-v0.2.json) · [Usage and evidence dashboard](docs/research-usage.html).
 - Run `node scripts/test-open-lab.mjs` and `node scripts/test-open-lab-v02.mjs` from a local checkout. These are structural and synthetic software checks, not independent human or model performance results. Seven candidate records are not a representative sample. Website analytics remain unconnected.
+
+## Collaborate with 3GIR
+
+- [Contribution guide](CONTRIBUTING.md) · [Community conduct](CODE_OF_CONDUCT.md) · [Responsible disclosure](SECURITY.md).
+- [Independent evaluation invitation](https://github.com/jkqatrani-debug/jkqatrani-debug/issues/1) · [Community development plan](docs/downloads/3gir-community-development-plan-v0.1.md).
+- [Report a reproducible finding](https://github.com/jkqatrani-debug/jkqatrani-debug/issues/new/choose) · [Review proposed changes](https://github.com/jkqatrani-debug/jkqatrani-debug/pulls).
+- [GitHub operations and learning record](docs/downloads/3gir-github-operations-v0.1.md) · [Proposed release notes](RELEASE_NOTES.md).
+- Independent critique and negative results are welcome; no external participation or endorsement is claimed.
