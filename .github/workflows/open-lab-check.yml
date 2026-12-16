@@ -1,6 +1,13 @@
 name: Open lab structural checks
 on:
   workflow_dispatch:
+  pull_request:
+    branches: [main]
+    paths:
+      - '.github/workflows/open-lab-*.yml'
+      - 'scripts/test-open-lab*.mjs'
+      - 'docs/downloads/3gir-open-lab*.json'
+      - 'docs/open-research-lab.html'
   push:
     branches: [main, research-lab-v0.1]
     paths:
