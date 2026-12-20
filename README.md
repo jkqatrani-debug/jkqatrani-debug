@@ -8,6 +8,7 @@ Osama S. Qatrani is an independent political and international affairs commentat
 
 - Member, [Internet Society (ISOC)](https://www.internetsociety.org/) (since 18 December 2026).
 - Member, ISOC Africa Working Group and Internet Governance – Middle East group (approved 18 December 2026).
+- Registered community account, [FORCE11](https://force11.org/) (welcome confirmation received 18 December 2026). ReSCORE working group application is pending.
 - Cultural Ambassador, [ICERMediation](https://icermediation.org/) (status confirmed by the organization on 18 July 2026).
 
 These individual memberships and cultural programme roles do not constitute governmental appointments or authority to represent these organizations.
