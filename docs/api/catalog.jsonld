@@ -9,8 +9,29 @@
       "@id": "https://jkqatrani-debug.github.io/jkqatrani-debug/api/catalog.jsonld",
       "@type": "dcat:Catalog",
       "dct:title": "3GIR selected research data catalogue",
-      "dcat:dataset": {
-        "@id": "https://jkqatrani-debug.github.io/jkqatrani-debug/api/catalog.jsonld#citations"
+      "dcat:dataset": [
+        {
+          "@id": "https://jkqatrani-debug.github.io/jkqatrani-debug/api/catalog.jsonld#citations"
+        },
+        {
+          "@id": "https://jkqatrani-debug.github.io/jkqatrani-debug/api/catalog.jsonld#qord-frozen-cases"
+        },
+        {
+          "@id": "https://jkqatrani-debug.github.io/jkqatrani-debug/api/catalog.jsonld#qord-source-rechecks"
+        },
+        {
+          "@id": "https://jkqatrani-debug.github.io/jkqatrani-debug/api/catalog.jsonld#qord-international-candidates"
+        },
+        {
+          "@id": "https://jkqatrani-debug.github.io/jkqatrani-debug/api/catalog.jsonld#3gir-accountability-examples"
+        },
+        {
+          "@id": "https://jkqatrani-debug.github.io/jkqatrani-debug/api/catalog.jsonld#3gir-open-lab"
+        }
+      ],
+      "dct:modified": {
+        "@value": "2026-12-20",
+        "@type": "xsd:date"
       }
     },
     {
@@ -32,6 +53,9 @@
         },
         {
           "@id": "https://jkqatrani-debug.github.io/jkqatrani-debug/downloads/citation-registry-v1.3.csv#distribution"
+        },
+        {
+          "@id": "https://jkqatrani-debug.github.io/jkqatrani-debug/api/citations.json#distribution"
         }
       ]
     },
@@ -113,6 +137,224 @@
       },
       "dcat:mediaType": {
         "@id": "https://www.iana.org/assignments/media-types/text/csv"
+      }
+    },
+    {
+      "@id": "https://jkqatrani-debug.github.io/jkqatrani-debug/api/citations.json#distribution",
+      "@type": "dcat:Distribution",
+      "dct:description": "current",
+      "dcat:downloadURL": {
+        "@id": "https://jkqatrani-debug.github.io/jkqatrani-debug/api/citations.json"
+      },
+      "dcat:mediaType": {
+        "@id": "https://www.iana.org/assignments/media-types/application/json"
+      }
+    },
+    {
+      "@id": "https://jkqatrani-debug.github.io/jkqatrani-debug/api/catalog.jsonld#qord-frozen-cases",
+      "@type": "dcat:Dataset",
+      "dct:title": "QORD documentary training cases",
+      "dct:description": "Selected training cases, not representative or independently validated.",
+      "dct:rights": "No additional reuse license is asserted here; check applicable rights before redistribution.",
+      "dcat:version": "0.1",
+      "dcat:distribution": [
+        {
+          "@id": "https://jkqatrani-debug.github.io/jkqatrani-debug/downloads/qord-cases-v0.1.json#distribution"
+        },
+        {
+          "@id": "https://jkqatrani-debug.github.io/jkqatrani-debug/downloads/qord-cases-v0.1.csv#distribution"
+        }
+      ]
+    },
+    {
+      "@id": "https://jkqatrani-debug.github.io/jkqatrani-debug/downloads/qord-cases-v0.1.json#distribution",
+      "@type": "dcat:Distribution",
+      "dct:description": "frozen snapshot",
+      "dcat:downloadURL": {
+        "@id": "https://jkqatrani-debug.github.io/jkqatrani-debug/downloads/qord-cases-v0.1.json"
+      },
+      "dcat:mediaType": {
+        "@id": "https://www.iana.org/assignments/media-types/application/json"
+      }
+    },
+    {
+      "@id": "https://jkqatrani-debug.github.io/jkqatrani-debug/downloads/qord-cases-v0.1.csv#distribution",
+      "@type": "dcat:Distribution",
+      "dct:description": "frozen snapshot",
+      "dcat:downloadURL": {
+        "@id": "https://jkqatrani-debug.github.io/jkqatrani-debug/downloads/qord-cases-v0.1.csv"
+      },
+      "dcat:mediaType": {
+        "@id": "https://www.iana.org/assignments/media-types/text/csv"
+      }
+    },
+    {
+      "@id": "https://jkqatrani-debug.github.io/jkqatrani-debug/api/catalog.jsonld#qord-source-rechecks",
+      "@type": "dcat:Dataset",
+      "dct:title": "QORD source recheck supplement",
+      "dct:description": "Source rechecks do not change frozen classifications.",
+      "dct:rights": "No additional reuse license is asserted here; check applicable rights before redistribution.",
+      "dcat:version": "1.0",
+      "dcat:distribution": [
+        {
+          "@id": "https://jkqatrani-debug.github.io/jkqatrani-debug/downloads/qord-source-rechecks-2026-12-13.json#distribution"
+        }
+      ]
+    },
+    {
+      "@id": "https://jkqatrani-debug.github.io/jkqatrani-debug/downloads/qord-source-rechecks-2026-12-13.json#distribution",
+      "@type": "dcat:Distribution",
+      "dct:description": "supplement",
+      "dcat:downloadURL": {
+        "@id": "https://jkqatrani-debug.github.io/jkqatrani-debug/downloads/qord-source-rechecks-2026-12-13.json"
+      },
+      "dcat:mediaType": {
+        "@id": "https://www.iana.org/assignments/media-types/application/json"
+      }
+    },
+    {
+      "@id": "https://jkqatrani-debug.github.io/jkqatrani-debug/api/catalog.jsonld#qord-international-candidates",
+      "@type": "dcat:Dataset",
+      "dct:title": "QORD international source-screening candidates",
+      "dct:description": "Uncoded candidates; not empirical findings or part of the frozen dataset.",
+      "dct:rights": "No additional reuse license is asserted here; check applicable rights before redistribution.",
+      "dcat:version": "1.0",
+      "dcat:distribution": [
+        {
+          "@id": "https://jkqatrani-debug.github.io/jkqatrani-debug/downloads/qord-international-candidates-2026-12-13.json#distribution"
+        }
+      ]
+    },
+    {
+      "@id": "https://jkqatrani-debug.github.io/jkqatrani-debug/downloads/qord-international-candidates-2026-12-13.json#distribution",
+      "@type": "dcat:Distribution",
+      "dct:description": "candidate register",
+      "dcat:downloadURL": {
+        "@id": "https://jkqatrani-debug.github.io/jkqatrani-debug/downloads/qord-international-candidates-2026-12-13.json"
+      },
+      "dcat:mediaType": {
+        "@id": "https://www.iana.org/assignments/media-types/application/json"
+      }
+    },
+    {
+      "@id": "https://jkqatrani-debug.github.io/jkqatrani-debug/api/catalog.jsonld#3gir-accountability-examples",
+      "@type": "dcat:Dataset",
+      "dct:title": "3GIR accountability reporting specification and synthetic fixtures",
+      "dct:description": "Synthetic examples only; structural checks are not scientific validity, legal conformity or certification.",
+      "dct:rights": "No additional reuse license is asserted here; check applicable rights before redistribution.",
+      "dcat:version": "0.1",
+      "dcat:distribution": [
+        {
+          "@id": "https://jkqatrani-debug.github.io/jkqatrani-debug/api/3gir-accountability-v0.1.schema.json#distribution"
+        },
+        {
+          "@id": "https://jkqatrani-debug.github.io/jkqatrani-debug/downloads/3gir-accountability-spec-v0.1.md#distribution"
+        },
+        {
+          "@id": "https://jkqatrani-debug.github.io/jkqatrani-debug/downloads/3gir-accountability-examples-v0.1.json#distribution"
+        },
+        {
+          "@id": "https://jkqatrani-debug.github.io/jkqatrani-debug/downloads/3gir-accountability-research-lab-v0.1.md#distribution"
+        }
+      ]
+    },
+    {
+      "@id": "https://jkqatrani-debug.github.io/jkqatrani-debug/api/3gir-accountability-v0.1.schema.json#distribution",
+      "@type": "dcat:Distribution",
+      "dct:description": "record schema",
+      "dcat:downloadURL": {
+        "@id": "https://jkqatrani-debug.github.io/jkqatrani-debug/api/3gir-accountability-v0.1.schema.json"
+      },
+      "dcat:mediaType": {
+        "@id": "https://www.iana.org/assignments/media-types/application/schema+json"
+      }
+    },
+    {
+      "@id": "https://jkqatrani-debug.github.io/jkqatrani-debug/downloads/3gir-accountability-spec-v0.1.md#distribution",
+      "@type": "dcat:Distribution",
+      "dct:description": "draft specification",
+      "dcat:downloadURL": {
+        "@id": "https://jkqatrani-debug.github.io/jkqatrani-debug/downloads/3gir-accountability-spec-v0.1.md"
+      },
+      "dcat:mediaType": {
+        "@id": "https://www.iana.org/assignments/media-types/text/markdown"
+      }
+    },
+    {
+      "@id": "https://jkqatrani-debug.github.io/jkqatrani-debug/downloads/3gir-accountability-examples-v0.1.json#distribution",
+      "@type": "dcat:Distribution",
+      "dct:description": "five positive and three negative synthetic fixtures",
+      "dcat:downloadURL": {
+        "@id": "https://jkqatrani-debug.github.io/jkqatrani-debug/downloads/3gir-accountability-examples-v0.1.json"
+      },
+      "dcat:mediaType": {
+        "@id": "https://www.iana.org/assignments/media-types/application/json"
+      }
+    },
+    {
+      "@id": "https://jkqatrani-debug.github.io/jkqatrani-debug/downloads/3gir-accountability-research-lab-v0.1.md#distribution",
+      "@type": "dcat:Distribution",
+      "dct:description": "proposed classroom and replication starter guide",
+      "dcat:downloadURL": {
+        "@id": "https://jkqatrani-debug.github.io/jkqatrani-debug/downloads/3gir-accountability-research-lab-v0.1.md"
+      },
+      "dcat:mediaType": {
+        "@id": "https://www.iana.org/assignments/media-types/text/markdown"
+      }
+    },
+    {
+      "@id": "https://jkqatrani-debug.github.io/jkqatrani-debug/api/catalog.jsonld#3gir-open-lab",
+      "@type": "dcat:Dataset",
+      "dct:title": "3GIR Open Research & Human Agency Lab screening supplement",
+      "dct:description": "Seven source-screening leads, not independently validated cases. External GAO counts and synthetic fixture checks are separate.",
+      "dct:rights": "Consult original source and repository terms; no new reuse license asserted.",
+      "dcat:version": "0.2",
+      "dcat:distribution": [
+        {
+          "@id": "https://jkqatrani-debug.github.io/jkqatrani-debug/downloads/3gir-open-lab-source-audit-v0.2.json#distribution"
+        },
+        {
+          "@id": "https://jkqatrani-debug.github.io/jkqatrani-debug/downloads/3gir-open-lab-results-v0.2.json#distribution"
+        },
+        {
+          "@id": "https://jkqatrani-debug.github.io/jkqatrani-debug/downloads/3gir-open-lab-v0.1.json#distribution"
+        }
+      ],
+      "dcat:landingPage": {
+        "@id": "https://jkqatrani-debug.github.io/jkqatrani-debug/open-research-lab.html"
+      }
+    },
+    {
+      "@id": "https://jkqatrani-debug.github.io/jkqatrani-debug/downloads/3gir-open-lab-source-audit-v0.2.json#distribution",
+      "@type": "dcat:Distribution",
+      "dct:description": "candidate registry",
+      "dcat:downloadURL": {
+        "@id": "https://jkqatrani-debug.github.io/jkqatrani-debug/downloads/3gir-open-lab-source-audit-v0.2.json"
+      },
+      "dcat:mediaType": {
+        "@id": "https://www.iana.org/assignments/media-types/application/json"
+      }
+    },
+    {
+      "@id": "https://jkqatrani-debug.github.io/jkqatrani-debug/downloads/3gir-open-lab-results-v0.2.json#distribution",
+      "@type": "dcat:Distribution",
+      "dct:description": "descriptive results",
+      "dcat:downloadURL": {
+        "@id": "https://jkqatrani-debug.github.io/jkqatrani-debug/downloads/3gir-open-lab-results-v0.2.json"
+      },
+      "dcat:mediaType": {
+        "@id": "https://www.iana.org/assignments/media-types/application/json"
+      }
+    },
+    {
+      "@id": "https://jkqatrani-debug.github.io/jkqatrani-debug/downloads/3gir-open-lab-v0.1.json#distribution",
+      "@type": "dcat:Distribution",
+      "dct:description": "previous snapshot and synthetic fixtures",
+      "dcat:downloadURL": {
+        "@id": "https://jkqatrani-debug.github.io/jkqatrani-debug/downloads/3gir-open-lab-v0.1.json"
+      },
+      "dcat:mediaType": {
+        "@id": "https://www.iana.org/assignments/media-types/application/json"
       }
     }
   ]
