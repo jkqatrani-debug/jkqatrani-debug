@@ -6,6 +6,12 @@ Osama S. Qatrani is an independent political and international affairs commentat
 
 - Individual participant, [W3C ADORAI Community Group](https://www.w3.org/groups/cg/adorai/) (joined 20 December 2026). Participation is in a personal capacity and does not imply W3C organizational membership or endorsement.
 
+- Member, [Internet Society (ISOC)](https://www.internetsociety.org/) (since 18 December 2026).
+- Member, ISOC Africa Working Group and Internet Governance – Middle East group (approved 18 December 2026).
+- Cultural Ambassador, [ICERMediation](https://icermediation.org/) (status confirmed by the organization on 18 July 2026).
+
+These individual memberships and cultural programme roles do not constitute governmental appointments or authority to represent these organizations.
+
 ## Research interests
 
 - International relations and global power transformations
