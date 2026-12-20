@@ -1,6 +1,6 @@
 # Osama S. Qatrani
 
-Osama S. Qatrani is an independent researcher and founder of the **Third Generation in International Relations (3GIR)** research programme. His work examines how digital systems and algorithmic governance reshape power, sovereignty, and human agency.
+Osama S. Qatrani is an independent political and international affairs commentator and researcher, with interests in diplomacy, geopolitics and public policy, and founder of the **Third Generation in International Relations (3GIR)** research programme. His work examines how digital systems and algorithmic governance reshape power, sovereignty, and human agency.
 
 ## Professional participation
 
