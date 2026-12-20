@@ -30,7 +30,7 @@ These individual memberships and cultural programme roles do not constitute gove
 
 ## Research profiles
 
-- [Research portfolio](https://jkqatrani-debug.github.io/jkqatrani-debug/) · [Publications and software citations](https://jkqatrani-debug.github.io/jkqatrani-debug/publications.html) · [Academic profiles and records](https://jkqatrani-debug.github.io/jkqatrani-debug/#profiles) · [الملف البحثي بالعربية](https://jkqatrani-debug.github.io/jkqatrani-debug/ar.html)
+- [Research portfolio](https://jkqatrani-debug.github.io/jkqatrani-debug/) · [Publications and software citations](https://jkqatrani-debug.github.io/jkqatrani-debug/publications.html) · [Academic profiles and records](https://jkqatrani-debug.github.io/jkqatrani-debug/#profiles)
 - [ORCID](https://orcid.org/0009-0009-1786-8571)
 - [SSRN author page](https://papers.ssrn.com/sol3/cf_dev/AbsByAuth.cfm?per_id=7606342)
 - [Figshare archive](https://figshare.com/authors/Osama_S_Qatrani/21440903)
