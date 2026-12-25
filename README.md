@@ -1,5 +1,7 @@
 <div align="center">
 
+![3GIR Research Lab — independent research programme](docs/assets/3gir-lab-banner.svg)
+
 # 3GIR Research Lab
 
 **Third Generation in International Relations**
@@ -22,6 +24,20 @@ Independent research programme founded by Osama S. Qatrani
 | Algorithmic governance | Decision authority, oversight and accountability |
 | Human agency | Contestability, meaningful exit and human–AI interaction |
 | Open research | Evidence provenance, reproducibility and independent critique |
+
+### Research architecture
+
+```mermaid
+flowchart TD
+ A["3GIR: Power and sovereignty"] --> B["Algorithmic governance"]
+ A --> C["Human agency"]
+ B --> D["Decision authority and accountability"]
+ C --> E["Contestability and meaningful exit"]
+ D --> F["Evidence and independent critique"]
+ E --> F
+```
+
+*Conceptual research map, not an empirically validated causal model.*
 
 ### Research resources
 
