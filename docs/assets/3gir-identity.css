@@ -13,3 +13,14 @@ main p{max-width:85ch}main h2{line-height:1.2;text-wrap:balance}main h3{line-hei
 #lab-gateway>.note,#research>.note{margin-top:20px;border-left:3px solid #c9a66b;padding:14px 18px;background:#eef2f7}
 #lab-gateway .lab-identity{border-radius:12px}
 @media(max-width:600px){#lab-gateway .cards,#research .cards,#toolkit .cards{grid-template-columns:1fr;gap:12px}.hero-mark{padding-inline:0}.navlinks{gap:12px}.lab-identity{margin-block:12px}}
+
+/* Conceptual map: accessible HTML, responsive without scripts */
+.lab-map{margin:32px 0;padding:clamp(16px,3vw,30px);border:1px solid #dce3ec;border-radius:14px;background:#fff;text-align:center}
+.lab-map figcaption{font-weight:750;color:#10243b;margin-bottom:20px}
+.lab-map-root{max-width:620px;margin:auto;background:#10243b;color:#fff;padding:16px;border-radius:8px;font-weight:650}
+.lab-map-branches{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;padding:24px 0;position:relative}
+.lab-map-branches>div{position:relative;border:1px solid #dce3ec;border-top:3px solid #c9a66b;border-radius:8px;padding:16px 10px;background:#f4f6f9}
+.lab-map-branches>div:before{content:"";position:absolute;height:24px;width:1px;background:#a88b55;left:50%;top:-27px}
+.lab-map-branches strong,.lab-map-branches span{display:block}.lab-map-branches span{font-size:.9rem;margin-top:8px;color:#43566b}
+.lab-map-end{background:#e8eef5;color:#10243b;border:1px solid #dce3ec}.lab-map>p{font-size:.85rem;color:#43566b;margin:16px auto 0}
+@media(max-width:650px){.lab-map-branches{grid-template-columns:1fr;gap:10px;padding:16px 0}.lab-map-branches>div:before{display:none}}
