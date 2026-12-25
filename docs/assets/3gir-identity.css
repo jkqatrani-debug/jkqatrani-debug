@@ -1,3 +1,15 @@
 /* 3GIR shared visual identity; presentation only */
 :root{--navy:#10243b;--teal:#205781;--paper:#f4f6f9;--line:#dce3ec}
 body{background:#f4f6f9;color:#182b40}a{color:#205781}header,.top,footer{background:#10243b}header a,.top a,footer a{color:#f1d9a7}header,.top{border-bottom:4px solid #c9a66b}.top .eyebrow,header .kicker{color:#f1d9a7}.top .primary{background:#f1d9a7;color:#10243b}.tile,article{border-radius:10px}.tile{border-color:#dce3ec}thead th{background:#10243b;color:#fff}.lab-identity{display:block;width:100%;max-width:1100px;height:auto;margin:18px auto}.lab-quicklinks{display:flex;flex-wrap:wrap;gap:12px;padding:12px 0}.lab-quicklinks a{font-weight:650;text-underline-offset:4px}a:focus-visible,button:focus-visible{outline:3px solid #b77818;outline-offset:3px}@media print{header,.top,footer{background:white;color:black}header a,.top a,footer a{color:black}.lab-identity{display:none}}
+/* Editorial hierarchy and responsive research cards */
+#lab-gateway>h2,#lab-gateway>.eyebrow,#research>h2,#research>.eyebrow,#toolkit>h2,#toolkit>.eyebrow{text-align:center}
+#lab-gateway>h2,#research>h2,#toolkit>h2{max-width:28ch;margin-inline:auto;text-wrap:balance}
+#lab-gateway .cards,#research .cards,#toolkit .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:18px;align-items:stretch;margin-block:24px}
+#lab-gateway .card,#research .card,#toolkit .card,.tile{background:#fff;border:1px solid #dce3ec;border-top:3px solid #c9a66b;padding:clamp(18px,3vw,26px);border-radius:12px;min-width:0;overflow-wrap:anywhere}
+#lab-gateway .card{display:flex;flex-direction:column;gap:10px}
+#lab-gateway .card>a{margin-top:auto;align-self:flex-start;font-weight:650}
+#lab-gateway .card h3,#research .card h3,#toolkit .card h3,.tile h3{color:#10243b;line-height:1.35;text-wrap:balance}
+main p{max-width:85ch}main h2{line-height:1.2;text-wrap:balance}main h3{line-height:1.35}
+#lab-gateway>.note,#research>.note{margin-top:20px;border-left:3px solid #c9a66b;padding:14px 18px;background:#eef2f7}
+#lab-gateway .lab-identity{border-radius:12px}
+@media(max-width:600px){#lab-gateway .cards,#research .cards,#toolkit .cards{grid-template-columns:1fr;gap:12px}.hero-mark{padding-inline:0}.navlinks{gap:12px}.lab-identity{margin-block:12px}}
