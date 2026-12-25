@@ -1,4 +1,41 @@
-# Osama S. Qatrani
+<div align="center">
+
+# 3GIR Research Lab
+
+**Third Generation in International Relations**
+
+*Power · Sovereignty · Human Agency · Algorithmic Governance*
+
+Independent research programme founded by Osama S. Qatrani
+
+[Research portfolio](https://jkqatrani-debug.github.io/jkqatrani-debug/) · [Open Research Lab](docs/open-research-lab.html) · [Publications](https://jkqatrani-debug.github.io/jkqatrani-debug/publications.html) · [Collaborate](DISCUSSIONS.md)
+
+</div>
+
+---
+
+## Explore the research programme
+
+| Research area | Focus |
+| --- | --- |
+| International relations | Transformations of power, sovereignty and global order |
+| Algorithmic governance | Decision authority, oversight and accountability |
+| Human agency | Contestability, meaningful exit and human–AI interaction |
+| Open research | Evidence provenance, reproducibility and independent critique |
+
+### Research resources
+
+- [Open Research & Human Agency Lab](docs/open-research-lab.html) — research preview
+- [Evidence and usage dashboard](docs/research-usage.html)
+- [Citation registry](docs/citation-registry.html)
+- [Data catalogue](docs/api/index.json)
+- [Independent evaluation invitation](https://github.com/jkqatrani-debug/jkqatrani-debug/issues/1)
+
+> Research previews and software checks are not evidence of independent scientific validation. Unpublished research is not included in this overview.
+
+---
+
+## Founder — Osama S. Qatrani
 
 Osama S. Qatrani is an independent political and international affairs commentator and researcher, with interests in diplomacy, geopolitics and public policy, and founder of the **Third Generation in International Relations (3GIR)** research programme. His work examines how digital systems and algorithmic governance reshape power, sovereignty, and human agency.
 
