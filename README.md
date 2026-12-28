@@ -76,10 +76,9 @@ These individual memberships and cultural programme roles do not constitute gove
 
 ## Academic background
 
-- Master of Arts in International Relations (in progress)
-- Master's degree in Digital Government
-- Computing, information technology, and design studies with The Open University
-- Doctoral research preparation
+- BSc (Honours) in Computing & IT and Design, The Open University (2024).
+- MA International Relations Part 1 (D818), The Open University — completed with Distinction (2026); the full MA award is not claimed.
+- Research interests include digital government; doctoral research preparation.
 
 ## Research profiles
 
