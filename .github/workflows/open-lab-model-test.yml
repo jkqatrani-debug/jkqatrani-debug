@@ -16,8 +16,8 @@ jobs:
       HF_HUB_DISABLE_IMPLICIT_TOKEN: '1'
       OMP_NUM_THREADS: '2'
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
         with:
           python-version: '3.12'
       - name: Install CPU-only dependencies
@@ -27,7 +27,7 @@ jobs:
       - name: Run real open-weight model on public synthetic development cases
         run: python scripts/evaluate_open_lab_model.py
       - name: Preserve complete pilot output
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: 3gir-cpu-model-pilot
           path: open-lab-model-results.json
